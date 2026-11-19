@@ -1,10 +1,10 @@
-# 中文笔画 — Claude Code pointer
+# Chinese Character Strokes — Claude Code pointer
 
 Purpose: a kids' iPad game for practising the characters on the weekly 中文 worksheet. The child sees the pinyin and writes the character with a finger or Apple Pencil, stroke by stroke. A wrong stroke is corrected at once; after a set number of misses the right answer is shown and its stroke order plays.
 
 - Design: `schematic.md`
 - Q&A history: `convo/` (in Chinese, traditional; never compact; start a new version instead)
-- AI notes: `04 AI/中文笔画/brief.md` and `lessons.md`
+- AI notes: `04 AI/chinese-character-strokes/brief.md` and `lessons.md`
 - Shared conventions: root `CLAUDE.md` (Index repo, public, privacy rules) and `02 Refs/Skills/ipad_website.md`
 - Track: A. Family play
 

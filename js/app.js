@@ -1,4 +1,4 @@
-// 中文筆畫: 看拼音，一筆一筆把字寫出來。
+// Chinese Character Strokes: see the pinyin, write the character stroke by stroke.
 // Each weekly batch is a tab (by upload date, newest first). Strokes come from data/strokes.js (hanzi-writer).
 // A wrong stroke is corrected on the spot; after a set number of misses the right answer is shown and
 // its stroke order is played, then the child writes it again. Hints match 中文汉字数独 3.0 (描红).
