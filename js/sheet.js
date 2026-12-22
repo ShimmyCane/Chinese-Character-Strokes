@@ -242,6 +242,13 @@
   $('next').addEventListener('click', () => turn(1));
   $('print').addEventListener('click', () => printPages([sheets()[S.sheet]]));
   $('printLevel').addEventListener('click', () => printPages(sheets()));
+  // the other layout: the school practice page, with this sheet's (or the level's) characters in the sheet's script
+  const otherUrl = (list, title) => {
+    const chars = list.flatMap(s => s.chars).map(glyph).join('');
+    return `practice.html?chars=${encodeURIComponent(chars)}&title=${encodeURIComponent(title)}&script=${S.script}`;
+  };
+  $('printOther').addEventListener('click', () => { const s = sheets()[S.sheet]; window.open(otherUrl([s], s.title), '_blank'); });
+  $('printOtherLevel').addEventListener('click', () => { const l = data.levels.find(x => x.id === S.level); window.open(otherUrl(sheets(), `${Draw.label(S.level)} · ${l.name}`), '_blank'); });
   $('flip').value = get('flip', 'long');
   $('flip').addEventListener('change', e => set('flip', e.target.value));
   // Drawing on the sheet: off by default so taps reach the characters. Strokes are not printed or stored.

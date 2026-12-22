@@ -4,8 +4,9 @@
 // its stroke order is played, then the child writes it again. Hints match 中文汉字数独 3.0 (描红).
 // Shares the look (style.css) with that game; the feedback box follows 02 Refs/Skills/feedback_notes.md.
 
-const APP_VERSION = '0.7.0';
+const APP_VERSION = '0.7.1';
 const CHANGELOG = [
+  '0.7.1 練習紙加「另一種版式」按鈕（學校練習紙版式，可按字或整級打開），頁首統一為 Learning Chinese strokes as kangaroos',
   '0.7.0 設定可選簡體（預設）或繁體，練習紙跟著改；練習紙題頭改為 Learning Chinese strokes as kangaroos；每張一句趣味話；每字一段故事（data/blurbs.json）',
   '0.6.0 分組練習紙：每 60 字分組（groups.html 可改、可選），兩種版式（學校練習紙版式與 Kangaroo 版式），practice.html 按字生成',
   '0.5.0 練習紙：題頭改為 Learning Chinese strokes as kangaroos；每頁底下一句趣味話；新增分級一至五（各 200 字，由易到難）',

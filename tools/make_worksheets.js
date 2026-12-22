@@ -98,11 +98,11 @@ ${sheets.map((s, n) => `<li><b>Sheet ${n + 1}</b><span>${s.chars.join('')}</span
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/sheet.css">
-<title>Learning Kangaroo · 会写字 · Print</title>
+<title>Learning Chinese strokes as kangaroos · 会写字 · Print</title>
 </head>
 <body>
 <header class="top">
-  <h1 class="title">Learning Kangaroo <small>会写字 · worksheets to print</small></h1>
+  <h1 class="title">Learning Chinese strokes as kangaroos <small>会写字 · worksheets to print</small></h1>
   <a class="btn quiet" href="../index.html">✏️ 描红游戏</a>
 </header>
 <main class="wrap">

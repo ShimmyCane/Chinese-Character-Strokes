@@ -74,7 +74,12 @@
   document.head.appendChild(sheetCss);
 
   const CJK = /[\u3400-\u4dbf\u4e00-\u9fff]/g;
-  const data = globalThis.HZ_SHEETS;
+  // ?script=traditional shows the traditional forms (the worksheet's other script); ?title= sets the title
+  const params = new URLSearchParams(location.search);
+  // (the traditional records are stored under their simplified key; re-key them by the traditional character)
+  const data = params.get("script") === "traditional" && globalThis.HZ_SHEETS.trad
+    ? { ...globalThis.HZ_SHEETS, chars: Object.fromEntries(Object.values(globalThis.HZ_SHEETS.trad).map(r => [r.ch, r])) } : globalThis.HZ_SHEETS;
+  if (params.get("title")) titleEl.value = params.get("title");
   const hasStrokes = ch => !!(data && data.chars && data.chars[ch] && data.chars[ch].strokes && data.chars[ch].strokes.length);
 
   function parseChars(text) {
