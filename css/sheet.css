@@ -57,6 +57,14 @@ select { min-height: 44px; font: 15px var(--ui); border: 1px solid var(--line); 
 .flag li { white-space: pre-wrap; margin: 4px 0; }
 .errors { background: #fff0ee; border: 2px solid var(--coral); border-radius: 12px; padding: 8px 12px; white-space: pre-wrap; }
 #printArea { display: none; }
+/* ?view=print: only the sheet's pages, also on screen */
+.print-view { background: #777; }
+.print-view .top, .print-view .wrap { display: none; }
+.print-view #printArea { display: block; }
+@media screen {
+  .print-view .print-sheet { width: min(8.5in, 100%); margin: 0 auto 12px; background: #fff; }
+  .print-view .print-sheet svg { display: block; width: 100%; height: auto; }
+}
 
 @media (max-width: 760px) {
   .anim, .two { grid-template-columns: minmax(0, 1fr); }
@@ -66,7 +74,7 @@ select { min-height: 44px; font: 15px var(--ui); border: 1px solid var(--line); 
 /* ---------- printing: only the sheets, one per Letter portrait page ---------- */
 @page { size: letter portrait; margin: 0; }
 @media print {
-  body { background: #fff; }
+  body, .print-view { background: #fff; }
   .top, .wrap { display: none !important; }
   #printArea { display: block; }
   .print-sheet { width: 8.5in; height: 11in; overflow: hidden; break-after: page; page-break-after: always; }

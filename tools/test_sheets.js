@@ -1,9 +1,12 @@
-// Checks the worksheet data and pages: node tools/test_sheets.js
-// - each level has 60 different characters
-// - every character has pinyin, words that contain it, a sentence that contains it, a tip, 部首 and 结构
+// Checks the worksheet data, pages and catalog: node tools/test_sheets.js
+// - levels 1 and 2 have 60 different characters; no level repeats one
+// - every character has pinyin, 部首 and 结构; its words and sentence, if any, contain it
 // - one stroke name for every stroke, and each name is a real one
 // - 两 matches the school sheet it was copied from (部首 一, 7 画, 独体)
-// - every sheet draws, two sides each, with nothing undefined on it
+// - every sheet draws two sides; each character is on exactly one sheet, with an empty box to write in,
+//   and nothing runs off the page
+// - worksheets.json lists the same sheets
+const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 require(path.join(root, 'data', 'sheets.js'));
@@ -14,24 +17,35 @@ const NAMES = new Set('横 竖 撇 点 捺 提 横折 横钩 横撇 横折钩 �
 let fails = 0;
 const fail = msg => { fails++; console.log('FAIL', msg); };
 
+const codes = [];
 for (const level of data.levels) {
   const chars = [...level.chars];
-  if (chars.length !== 60 || new Set(chars).size !== 60) fail(`level ${level.id}: ${chars.length} characters, ${new Set(chars).size} different`);
+  if (new Set(chars).size !== chars.length) fail(`level ${level.id}: a character appears twice`);
+  if (level.id <= 2 && chars.length !== 60) fail(`level ${level.id}: ${chars.length} characters, not 60`);
   for (const ch of chars) {
     const c = data.chars[ch];
     if (!c) { fail(`${ch}: no data (run tools/build_sheets.js)`); continue; }
-    for (const k of ['py', 'tip', 'say', 'rad', 'struct', 'like']) if (!c[k]) fail(`${ch}: no ${k}`);
-    if (!c.words.length || !c.words.every(w => w.includes(ch))) fail(`${ch}: words ${c.words.join(' ')}`);
-    if (!c.say.includes(ch)) fail(`${ch}: the sentence does not use it`);
+    for (const k of ['py', 'rad', 'struct']) if (!c[k]) fail(`${ch}: no ${k}`);
+    if (!c.words.every(w => w.includes(ch))) fail(`${ch}: words ${c.words.join(' ')}`);
+    if (c.say && !c.say.includes(ch)) fail(`${ch}: the sentence does not use it`);
     if (c.names.length !== c.strokes.length || c.medians.length !== c.strokes.length) fail(`${ch}: ${c.names.length} names, ${c.strokes.length} strokes`);
     c.names.forEach((n, i) => { if (!NAMES.has(n)) fail(`${ch} stroke ${i + 1}: unknown name ${n}`); });
   }
   const sheets = Draw.sheetsOf(data, level.id), pages = Draw.pages(data, sheets);
+  codes.push(...sheets.map(s => s.code));
+  if (sheets.flatMap(s => s.chars).join('') !== level.chars) fail(`level ${level.id}: the sheets do not hold each character once, in order`);
   if (pages.length !== sheets.length * 2) fail(`level ${level.id}: ${pages.length} pages for ${sheets.length} sheets`);
   pages.forEach((p, i) => { if (/undefined|NaN/.test(p)) fail(`level ${level.id} page ${i + 1} has undefined or NaN`); });
+  for (const s of sheets) for (const page of s.pages) {
+    for (const b of page) if (b.rows * 8 <= data.chars[b.ch].strokes.length) fail(`${s.code} ${b.ch}: no empty box`);
+    const height = page.reduce((sum, b) => sum + 18 + b.rows * 97.5 + 4, 0);
+    if (height > 970) fail(`${s.code}: the rows are ${height} units tall, more than the page`);
+  }
   console.log(`level ${level.id}: ${chars.length} characters, ${sheets.length} two-sided sheets`);
 }
 const two = data.chars['两'];
 if (!two || two.rad !== '一' || two.struct !== '独体' || two.names.join(' ') !== '横 竖 横折钩 撇 点 撇 点') fail('两 does not match the school sheet');
+const listed = JSON.parse(fs.readFileSync(path.join(root, 'worksheets.json'), 'utf8')).sheets.map(s => s.code);
+if (listed.join() !== codes.join()) fail('worksheets.json does not match the sheets (run tools/build_sheets.js)');
 if (!fails) console.log('OK: sheet checks passed');
 process.exit(fails ? 1 : 0);

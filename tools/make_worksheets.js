@@ -1,4 +1,4 @@
-// Makes the print-ready worksheets: two-sided Letter portrait, four characters a side (eight a sheet).
+// Makes the print-ready worksheets: two-sided Letter portrait, eight boxes across (see js/sheet-draw.js).
 //
 //   node tools/make_worksheets.js                    every level      -> out/level-1.html, out/level-2.html
 //   node tools/make_worksheets.js --level 1          one level

@@ -1,7 +1,8 @@
 // Builds data/sheets.js (what sheet.html and tools/make_worksheets.js draw) from data/levels.json.
 //
 // data/levels.json is the file to edit: the levels, and for each character its pinyin (py), two words (words),
-// a look-alike (like), a writing tip (tip) and a sentence (say). Everything else is looked up:
+// a look-alike (like), a writing tip (tip) and a sentence (say). Only the character is required: missing
+// pinyin is filled in and listed for checking. Everything else is looked up:
 //   stroke shapes and order  hanzi-writer-data (Make Me a Hanzi, Arphic Public License)
 //   stroke names, 部首, 结构  cnchar, cnchar-order, cnchar-radical (MIT)
 // See research/stroke-order.md for the stroke rules and for why the name fixes below are needed.
@@ -10,9 +11,15 @@
 //   npm install --prefix ~/hz-data hanzi-writer-data@2.0.1 cnchar@3.2.6 cnchar-order@3.2.6 cnchar-radical@3.2.6
 // Run from the project folder:
 //   node tools/build_sheets.js ~/hz-data/node_modules
+//   node tools/build_sheets.js ~/hz-data/node_modules --add 婆医耳 --level 5
+//   node tools/build_sheets.js ~/hz-data/node_modules --add new.json --level 6 --name 第六级
 //   node tools/build_sheets.js ~/hz-data/node_modules --sudoku ../Chinese-Character-Sudoku
-// --sudoku re-reads levels 1 and 2 from the Sudoku game and fills in py and words for new characters.
+// --add puts new characters at the end of a level (made if it is not there). new.json is a list, and only
+// "char" is required:  [{"char":"工","pinyin":"gōng","radical":"工","structure":"独体","similar":"土",
+//                        "tip":"…","words":["工人","木工"],"sentence":"…"}]
+// --sudoku re-reads levels 1 to 4 from the Sudoku game and fills in py and words for new characters.
 // Hand edits in data/levels.json are kept.
+// Also writes worksheets.json, the list of sheets that other apps read.
 const fs = require('fs');
 const path = require('path');
 
@@ -55,13 +62,60 @@ function importSudoku(data, repo) {
   const read = f => JSON.parse(fs.readFileSync(path.join(repo, 'assets', f), 'utf8'));
   const bank = read('characters.json'), phrases = read('phrases.json').phrases;
   const table = Object.entries(bank.categories).find(([k]) => k.startsWith('第4级总字表'))[1];   // 240 characters, in order
-  data.levels.forEach(l => { l.chars = table.slice((l.id - 1) * 60, l.id * 60); });
-  const inLevels = new Set(data.levels.map(l => l.chars).join(''));
+  const fromTable = data.levels.filter(l => l.id <= 4);
+  fromTable.forEach(l => { l.chars = table.slice((l.id - 1) * 60, l.id * 60); });
+  const inLevels = new Set(fromTable.map(l => l.chars).join(''));
   for (const ch of inLevels) {
     const c = data.chars[ch] || (data.chars[ch] = {});
     if (!c.py) c.py = bank.chars[ch][0];
     if (!c.words) c.words = pickWords(ch, phrases, inLevels);
   }
+}
+
+// new characters: a string of them, or a JSON file (the shape is in the header above)
+function addChars(data, what, id, name) {
+  const list = fs.existsSync(what) ? JSON.parse(fs.readFileSync(what, 'utf8'))
+    : [...what].filter(ch => /\p{Script=Han}/u.test(ch)).map(char => ({ char }));
+  if (!list.length) throw new Error('nothing to add in ' + what);
+  let level = data.levels.find(l => l.id === id);
+  if (!level) {
+    level = { id, name: name || `第${'零一二三四五六七八九十'[id] || id}级`, chars: '' };
+    data.levels.push(level);
+    data.levels.sort((a, b) => a.id - b.id);
+  }
+  for (const item of list) {
+    const c = data.chars[item.char] || (data.chars[item.char] = {});
+    const given = { py: item.pinyin, words: item.words, like: item.similar, tip: item.tip, say: item.sentence, rad: item.radical, struct: item.structure };
+    for (const [key, value] of Object.entries(given)) if (value && value.length) c[key] = value;
+    if (!level.chars.includes(item.char)) level.chars += item.char;
+  }
+}
+
+// pinyin for characters that have none; returns what to check, since some have more than one reading
+function fillPinyin(data, cnchar) {
+  const filled = [];
+  for (const ch of new Set(data.levels.map(l => l.chars).join(''))) {
+    const c = data.chars[ch] || (data.chars[ch] = {});
+    if (c.py) continue;
+    c.py = cnchar.spell(ch, 'array', 'tone', 'low')[0];
+    const all = cnchar.spell(ch, 'poly', 'tone', 'low');
+    filled.push(`${ch} ${c.py}${all.includes('|') ? ` (also read ${all.replace(/[()]/g, '').split('|').filter(p => p !== c.py).join(', ')})` : ''}`);
+  }
+  return filled;
+}
+
+// the list other apps read: one entry a sheet, links relative to the file
+function writeCatalog(data) {
+  const Draw = require(path.join(root, 'js', 'sheet-draw.js'));
+  const sheets = data.levels.flatMap(level => Draw.sheetsOf(data, level.id).map((s, i) => ({
+    code: s.code, level: level.id, levelName: level.name, sheet: i + 1,
+    chars: s.chars.join(''), pinyin: s.chars.map(ch => data.chars[ch].py),
+    url: `sheet.html?code=${s.code}`, print: `sheet.html?code=${s.code}&view=print`,
+  })));
+  fs.writeFileSync(path.join(root, 'worksheets.json'),
+    '{\n "about": "Chinese 会写字 stroke-order worksheets, two-sided Letter. Links are relative to this file. Generated by tools/build_sheets.js.",\n "sheets": [\n'
+    + sheets.map(s => '  ' + JSON.stringify(s)).join(',\n') + '\n ]\n}\n');
+  return sheets.length;
 }
 
 // one character per line, so the file stays easy to edit by hand
@@ -74,8 +128,9 @@ function writeLevels(data) {
 
 function main() {
   const args = process.argv.slice(2);
-  const at = args.indexOf('--sudoku');
-  const sudoku = at >= 0 ? args.splice(at, 2)[1] : null;
+  const take = flag => { const at = args.indexOf(flag); return at >= 0 ? args.splice(at, 2)[1] : null; };
+  const sudoku = take('--sudoku'), add = take('--add'), level = Number(take('--level')), name = take('--name');
+  if (add && !level) { console.log('--add needs --level <number>'); process.exit(1); }
   if (!args[0]) { console.log(fs.readFileSync(__filename, 'utf8').split('\nconst fs')[0]); process.exit(1); }
   const modules = path.resolve(args[0]);
   const lib = name => require(path.join(modules, name));
@@ -83,7 +138,10 @@ function main() {
   cnchar.use(lib('cnchar-order'), lib('cnchar-radical'));
 
   const data = JSON.parse(fs.readFileSync(LEVELS_FILE, 'utf8'));
-  if (sudoku) { importSudoku(data, sudoku); writeLevels(data); }
+  if (sudoku) importSudoku(data, sudoku);
+  if (add) addChars(data, add, level, name);
+  const toCheck = fillPinyin(data, cnchar);
+  if (sudoku || add || toCheck.length) writeLevels(data);
 
   const out = { levels: data.levels, chars: {} };
   const problems = [];
@@ -91,7 +149,6 @@ function main() {
     const file = path.join(modules, 'hanzi-writer-data', ch + '.json');
     const c = data.chars[ch];
     if (!fs.existsSync(file)) { problems.push(`${ch}: no stroke data`); continue; }
-    if (!c || !c.py) { problems.push(`${ch}: no pinyin in data/levels.json`); continue; }
     const d = JSON.parse(fs.readFileSync(file, 'utf8'));
     const info = cnchar.radical(ch)[0];
     const rad = c.rad || info.radical;
@@ -109,7 +166,9 @@ function main() {
     '// Stroke shapes: hanzi-writer-data (Arphic Public License, see assets/ARPHICPL.TXT).\n' +
     'globalThis.HZ_SHEETS = ' + JSON.stringify(out) + ';\n');
   console.log(`${out.levels.length} levels, ${Object.keys(out.chars).length} characters -> data/sheets.js`);
+  if (toCheck.length) console.log('Pinyin filled in, please check: ' + toCheck.join(', '));
   if (problems.length) { console.log(problems.join('\n')); process.exit(1); }
+  console.log(`${writeCatalog(out)} sheets -> worksheets.json`);
 }
 
 main();

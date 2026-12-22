@@ -1,4 +1,5 @@
 // sheet.html: the worksheet page. An animated stroke order on screen, and the two sides of the printable sheet.
+// ?ch=两 opens a character, ?code=HZ1-01 a sheet, and &view=print shows just the sheet's two pages.
 // The components (print two-sided, draw on the sheet, timer, flag) follow Learning Kangaroo sheet.html.
 // Data: data/sheets.js (made by tools/build_sheets.js). Pages: js/sheet-draw.js.
 (function () {
@@ -128,7 +129,9 @@
   }
 
   // ---------- the sheet ----------
-  const sheets = () => Draw.sheetsOf(data, S.level);
+  const cache = {};
+  const sheetsFor = id => cache[id] || (cache[id] = Draw.sheetsOf(data, id));
+  const sheets = () => sheetsFor(S.level);
   const inks = [];
   function drawSheet() {
     const s = sheets()[S.sheet];
@@ -142,11 +145,14 @@
     $('sub').textContent = `#LK-${s.code} · ${s.title}`;
     if (window.AppNotes) AppNotes.setContext({ item: S.ch, label: `#LK-${s.code} · ${S.ch}` });
   }
-  function printPages(list) {
+  function fillPrintArea(list) {
     let area = $('printArea');
     if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.append(area); }
     const flip = $('flip').value;
     area.innerHTML = Draw.pages(data, list).map((svg, i) => `<div class="print-sheet${flip === 'short' && i % 2 ? ' rot180' : ''}">${svg}</div>`).join('');
+  }
+  function printPages(list) {
+    fillPrintArea(list);
     setTimeout(() => window.print(), 100);
   }
 
@@ -154,21 +160,22 @@
   function renderPicker() {
     $('levels').innerHTML = data.levels.map(l => `<button class="btn${l.id === S.level ? '' : ' quiet'}" data-level="${l.id}" type="button">Level ${l.id} · ${l.name}</button>`).join('');
     const chars = [...data.levels.find(l => l.id === S.level).chars];
-    $('chars').innerHTML = chars.map((ch, i) => `<button type="button" data-ch="${ch}" class="${ch === S.ch ? 'on' : ''}${Math.floor(i / 8) === S.sheet ? ' here' : ''}">${ch}</button>`).join('');
+    const here = sheets()[S.sheet].chars;
+    $('chars').innerHTML = chars.map(ch => `<button type="button" data-ch="${ch}" class="${ch === S.ch ? 'on' : ''}${here.includes(ch) ? ' here' : ''}">${ch}</button>`).join('');
   }
-  function select(ch, keepSheet) {
-    const level = levelOf(ch), c = data.chars[ch];
+  function select(ch, keepSheet, levelId) {
+    const level = data.levels.find(l => l.id === levelId) || levelOf(ch), c = data.chars[ch];
     if (!level || !c) return;
     const changed = level.id !== S.level || S.sheet === null;
-    const sheet = Math.floor([...level.chars].indexOf(ch) / 8);
+    const sheet = sheetsFor(level.id).findIndex(s => s.chars.includes(ch));
     const newSheet = changed || sheet !== S.sheet;
     S.level = level.id; S.ch = ch; S.sheet = sheet;
     stop();
     A.c = c; A.i = 0; A.t = 0; A.stopAfter = null;
     buildBoard();
     $('py').textContent = `${ch}　${c.py}`;
-    $('meta').textContent = `部首 ${c.rad} · ${c.strokes.length} 画 · ${c.struct}结构 · 组词 ${c.words.join('、')}`;
-    $('tip').textContent = `写法：${c.tip}`;
+    $('meta').textContent = `部首 ${c.rad} · ${c.strokes.length} 画 · ${c.struct}结构${c.words.length ? ' · 组词 ' + c.words.join('、') : ''}`;
+    $('tip').textContent = c.tip ? `写法：${c.tip}` : '';
     renderPicker();
     if (newSheet && !keepSheet) drawSheet();
     else if (window.AppNotes) AppNotes.setContext({ item: ch, label: `#LK-${sheets()[sheet].code} · ${ch}` });
@@ -176,7 +183,7 @@
     paint();
     requestAnimationFrame(run);
   }
-  const turn = d => { const list = sheets(); select(list[(S.sheet + d + list.length) % list.length].chars[0]); };
+  const turn = d => { const list = sheets(); select(list[(S.sheet + d + list.length) % list.length].chars[0], false, S.level); };
 
   // ---------- timer (screen only) ----------
   (function () {
@@ -196,12 +203,12 @@
   // ---------- wiring ----------
   $('levels').addEventListener('click', e => {
     const b = e.target.closest('[data-level]'); if (!b) return;
-    select([...data.levels.find(l => l.id === +b.dataset.level).chars][0]);
+    select([...data.levels.find(l => l.id === +b.dataset.level).chars][0], false, +b.dataset.level);
   });
-  $('chars').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) select(b.dataset.ch); });
+  $('chars').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) select(b.dataset.ch, false, S.level); });
   document.querySelector('.two').addEventListener('click', e => {
     const g = e.target.closest('g[data-ch]'); if (!g) return;
-    select(g.dataset.ch, true);
+    select(g.dataset.ch, true, S.level);
     document.querySelector('.anim').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   $('play').addEventListener('click', play);
@@ -236,7 +243,16 @@
     AppNotes.add();
   });
 
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code');
+  const wanted = data.levels.flatMap(l => sheetsFor(l.id).map(s => ({ level: l.id, sheet: s }))).find(x => x.sheet.code === code);
+  if (params.get('view') === 'print') {   // just the two pages: to print, or to show inside another page
+    document.body.classList.add('print-view');
+    fillPrintArea([(wanted || { sheet: sheetsFor(data.levels[0].id)[0] }).sheet]);
+    return;
+  }
   markSpeed();
-  const asked = new URLSearchParams(location.search).get('ch');
-  select(asked && data.chars[asked] ? asked : '两');
+  const asked = params.get('ch');
+  if (wanted) select(wanted.sheet.chars[0], false, wanted.level);
+  else select(asked && data.chars[asked] ? asked : '两');
 })();

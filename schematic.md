@@ -33,8 +33,10 @@ A kids' iPad game for the characters on the weekly 中文 worksheet. The child s
 ## Worksheets (sheet.html)
 - Asked for: see 两 with its stroke order animated, on a page that looks and prints like the Learning Kangaroo sheets; then worksheets for every character of Sudoku levels 1 and 2, made by a script.
 - Page: level and character pickers; a 米字格 board that animates the strokes (play, pause, one stroke, back, speed, stroke names, 读音); the sheet's two sides; print this sheet or the whole level; draw, timer, flag (saved as a note).
-- Sheet: school 会写字 layout. Per character: pinyin, 部首, 笔画, 结构, 形近字, 笔顺 one stroke at a time, eight boxes (描3 临1 描2 临2), 写法, 组词, 造句. 8 two-sided sheets a level; the last back is free boxes.
-- Files: `data/levels.json` (edit), `data/sheets.js` (generated), `js/sheet-draw.js` (pages, shared with `tools/make_worksheets.js`), `js/sheet.js`, `css/sheet.css`.
+- Sheet (0.3.0, replaces the school-workbook layout): a Learning Kangaroo header, then as much grid as fits. Straight ruled boxes, eight across. Per character a thin label (character, pinyin, two words), then boxes that add one stroke at a time (new stroke black with a start dot, earlier strokes grey), then empty boxes for the child's own writing. Up to 5 strokes: one row of 8; 6 to 15: two rows of 8; more: three. Room left on a page goes to the characters with the fewest empty boxes. The last back of a level, if unused, is all empty boxes.
+- New characters: `tools/build_sheets.js --add` takes a string of characters or a JSON list (the shape of the Sudoku repo's practice-sheet script, which this replaces). Pinyin, stroke shapes and names, 部首 and 结构 are looked up; filled-in pinyin is listed for checking.
+- For other apps (My Curiosities): `worksheets.json` lists every sheet with its links; `sheet.html?code=HZ1-01&view=print` is just the two pages.
+- Files: `data/levels.json` (edit), `data/sheets.js` and `worksheets.json` (generated), `js/sheet-draw.js` (pages, shared with `tools/make_worksheets.js`), `js/sheet.js`, `css/sheet.css`.
 
 ## Feedback notes
 "給我們的改進意見" in ⚙️, built from `02 Refs/Skills/feedback_notes.md`. Each note is saved with the date tab and character it is about. Notes stay on the device and are never sent anywhere.
