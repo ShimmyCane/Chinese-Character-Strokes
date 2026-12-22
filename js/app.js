@@ -4,8 +4,9 @@
 // its stroke order is played, then the child writes it again. Hints match 中文汉字数独 3.0 (描红).
 // Shares the look (style.css) with that game; the feedback box follows 02 Refs/Skills/feedback_notes.md.
 
-const APP_VERSION = '0.6.0';
+const APP_VERSION = '0.7.0';
 const CHANGELOG = [
+  '0.7.0 設定可選簡體（預設）或繁體，練習紙跟著改；練習紙題頭改為 Learning Chinese strokes as kangaroos；每張一句趣味話；每字一段故事（data/blurbs.json）',
   '0.6.0 分組練習紙：每 60 字分組（groups.html 可改、可選），兩種版式（學校練習紙版式與 Kangaroo 版式），practice.html 按字生成',
   '0.5.0 練習紙：題頭改為 Learning Chinese strokes as kangaroos；每頁底下一句趣味話；新增分級一至五（各 200 字，由易到難）',
   '0.4.0 練習紙：五級 310 字，列印頁（每張和每級的 PDF）',
@@ -30,7 +31,7 @@ function save(key, value) {
   try { localStorage.setItem('zhbh.' + key, JSON.stringify(value)); } catch (e) { /* storage full or blocked */ }
 }
 
-const DEFAULTS = { traceGuide: true, showAfter: 2, animSpeed: 'normal', readAloud: true, strokeNames: true, sound: true, showErrors: false };
+const DEFAULTS = { script: 'simplified', traceGuide: true, showAfter: 2, animSpeed: 'normal', readAloud: true, strokeNames: true, sound: true, showErrors: false };
 const S = {
   settings: { ...DEFAULTS, ...load('settings', {}) },
   batches: Array.isArray(window.BATCHES) ? window.BATCHES : [],
@@ -125,7 +126,7 @@ function strokeName(medUp) {
   return overall;
 }
 const nameOf = i => {
-  const d = T.item && S.strokes[T.item.ch];
+  const d = T.item && S.strokes[shown(T.item.ch)];
   return d && d.medians[i] ? strokeName(d.medians[i]) : '';
 };
 const names = () => S.settings.strokeNames !== false;
@@ -141,7 +142,7 @@ function ensureWriter() {
   const key = speed + '|' + S.settings.traceGuide;
   if (T.writer && T.writerKey === key) { T.writer.updateDimensions({ width: w, height: w, padding: pad(w) }); return; }
   $('traceTarget').innerHTML = '';
-  T.writer = HanziWriter.create($('traceTarget'), T.item.ch, {
+  T.writer = HanziWriter.create($('traceTarget'), shown(T.item.ch), {
     width: w, height: w, padding: pad(w),
     charDataLoader: (char, ok, fail) => (S.strokes[char] ? ok(S.strokes[char]) : fail()),
     showCharacter: false, showOutline: S.settings.traceGuide,
@@ -152,7 +153,7 @@ function ensureWriter() {
     leniency: 1.4, showHintAfterMisses: false, markStrokeCorrectAfterMisses: 5, highlightOnComplete: false,
   });
   T.writerKey = key;
-  T.writerCh = T.item.ch;
+  T.writerCh = shown(T.item.ch);
 }
 
 function say(t) { $('message').textContent = t; }
@@ -282,6 +283,8 @@ function redo() {
 }
 
 // ---------- tabs, picking, info ----------
+// the character shown for a stored (traditional) character: simplified unless the script setting says traditional
+const shown = ch => (S.settings.script === 'traditional' ? ch : (window.SIMPLIFIED && window.SIMPLIFIED[ch]) || ch);
 const tabItems = () => (S.batches[S.tab] ? S.batches[S.tab].items : []);
 const tabLabel = () => (S.batches[S.tab] ? `${S.batches[S.tab].date} · ${S.batches[S.tab].lesson}` : '');
 
@@ -295,12 +298,12 @@ function renderPicker() {
   const best = load('stars', {});
   $('pickGrid').innerHTML = tabItems().map(it => {
     const s = best[it.ch] || 0;
-    return `<div class="pick s${s}${T.item && it.ch === T.item.ch ? ' cur' : ''}" data-ch="${it.ch}">${it.ch}${s ? `<small>${'★'.repeat(s)}</small>` : ''}</div>`;
+    return `<div class="pick s${s}${T.item && it.ch === T.item.ch ? ' cur' : ''}" data-ch="${it.ch}">${shown(it.ch)}${s ? `<small>${'★'.repeat(s)}</small>` : ''}</div>`;
   }).join('');
 }
 
 function renderInfo() {
-  $('big').textContent = T.item.ch;
+  $('big').textContent = shown(T.item.ch);
   $('py').textContent = T.item.py;
   $('count').textContent = `${T.n} 筆`;
   $('lessonTag').textContent = S.batches[S.tab].lesson;
@@ -327,13 +330,13 @@ function pickNext() {
 
 function setItem(item) {
   if (!item) { logError('這一課沒有字'); return; }
-  if (!S.strokes[item.ch]) { logError(`「${item.ch}」沒有筆順資料，請重新產生 data/strokes.js`); say('這個字還沒有筆順資料'); return; }
+  if (!S.strokes[shown(item.ch)]) { logError(`「${shown(item.ch)}」沒有筆順資料，請重新產生 data/strokes.js`); say('這個字還沒有筆順資料'); return; }
   T.item = item;
-  T.n = S.strokes[item.ch].strokes.length;
+  T.n = S.strokes[shown(item.ch)].strokes.length;
   T.revealed = false;
   T.busy = false;
   ensureWriter();
-  if (T.writerCh !== item.ch) { T.writer.cancelQuiz(); T.writer.setCharacter(item.ch); T.writerCh = item.ch; }
+  if (T.writerCh !== shown(item.ch)) { T.writer.cancelQuiz(); T.writer.setCharacter(shown(item.ch)); T.writerCh = shown(item.ch); }
   renderInfo();
   renderPicker();
   if (window.AppNotes) AppNotes.setContext({ item: item.ch, label: `${tabLabel()} · ${item.ch}` });
@@ -364,6 +367,8 @@ function setSetting(key, raw) {
   S.settings[key] = v;
   save('settings', S.settings);
   syncSettings();
+  if (key === 'script') { try { localStorage.setItem('zhbh.script', JSON.stringify(v)); } catch (e) { /* storage blocked */ } }   // the worksheets read this
+  if (key === 'script' && T.item) { renderPicker(); renderInfo(); if (T.writer) { T.writer.cancelQuiz(); T.writer = null; } setItem(T.item); }
   if (key === 'traceGuide' || key === 'animSpeed') {
     // The board is rebuilt on the next attempt with the new guide and speed.
     if (T.item) { T.writer = null; T.writerCh = ''; setItem(T.item); }

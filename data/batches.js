@@ -55,3 +55,4 @@ window.BATCHES = [
   ]
  }
 ];
+window.SIMPLIFIED = {"黃":"黄","請":"请","說":"说"};

@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="css/sheet.css">
-<title>Learning Kangaroo · 会写字</title>
+<title>Learning Chinese strokes as kangaroos · 会写字</title>
 </head>
 <body>
 <header class="top">
-  <h1 class="title">Learning Kangaroo <small id="sub">会写字</small></h1>
+  <h1 class="title">Learning Chinese strokes as kangaroos <small id="sub">会写字</small></h1>
   <div class="row">
     <a class="btn quiet" href="./print/index.html">🖨️ 全部练习纸</a>
     <a class="btn quiet" href="./index.html">✏️ 描红游戏</a>
   </div>
 </header>
 <main class="wrap">
+  <div class="row" id="scripts" aria-label="字体">
+    <button class="btn quiet" data-script="simplified" type="button">简体</button>
+    <button class="btn quiet" data-script="traditional" type="button">繁體</button>
+  </div>
   <div class="row" id="levels"></div>
   <div class="chars" id="chars"></div>
 
@@ -38,6 +42,7 @@
       </div>
       <ol class="strokes" id="strokes"></ol>
       <p class="muted" id="tip"></p>
+      <div class="story" id="story" hidden></div>
     </div>
   </section>
 
@@ -78,7 +83,8 @@
   <pre class="errors" id="errors" hidden></pre>
 </main>
 <script src="data/sheets.js"></script>
-<script src="js/sheet-draw.js"></script>
+<script src="data/blurbs.js"></script>
+  <script src="js/sheet-draw.js"></script>
 <script src="js/ink.js"></script>
 <script src="js/family.js"></script>
 <script src="js/notes.js"></script>

@@ -93,7 +93,7 @@
   // one character: a thin label (the character, pinyin, two words), then its rows of boxes
   function block(data, ch, rows, y) {
     const c = data.chars[ch], top = y + LABEL, g = grid(top, rows), pad = 6;
-    let o = text(LEFT + 2, y + 13, ch, { size: 17, weight: 700 }) + text(LEFT + 28, y + 13, c.py, { size: 15, weight: 700 });
+    let o = text(LEFT + 2, y + 13, c.ch || ch, { size: 17, weight: 700 }) + text(LEFT + 28, y + 13, c.py, { size: 15, weight: 700 });
     if (c.words.length) o += text(RIGHT - 2, y + 13, c.words.join("　"), { size: 14, anchor: "end", fill: "#444" });
     o += g.guides;
     c.strokes.forEach((d, k) => { o += step(c, k, LEFT + (k % COLS) * CELL + pad, top + Math.floor(k / COLS) * CELL + pad, CELL - 2 * pad); });
@@ -129,28 +129,34 @@
     });
     return out;
   }
-  // a sheet is one piece of paper: { code, title, chars, pages: [front, back] }
-  function toSheets(data, chars, code, title) {
-    const all = paginate(data, chars), out = [];
+  // the script: "simplified" (the default) or "traditional". The traditional view uses the traditional
+  // records (data.trad, same keys); each script has its own sheets, because a traditional character can
+  // have a different number of strokes and so needs different rows.
+  const view = (data, script) => (script === "traditional" && data.trad ? { ...data, chars: data.trad } : data);
+  const SCRIPT_NAME = { simplified: "简体", traditional: "繁體" };
+  // a sheet is one piece of paper: { code, title, chars, pages: [front, back], script }
+  function toSheets(data, chars, code, title, script) {
+    const all = paginate(view(data, script), chars), out = [];
     for (let i = 0; i < all.length; i += 2) {
       const pages = [all[i], all[i + 1] || []], list = pages.flat().map(b => b.ch), n = out.length + 1;
-      out.push({ code: `${code}-${String(n).padStart(2, "0")}`, title: title(n, list), chars: list, pages });
+      const suffix = script === "traditional" ? "-T" : "";   // simplified keeps its codes; traditional adds -T
+      out.push({ code: `${code}-${String(n).padStart(2, "0")}${suffix}`, title: title(n, list) + " · " + SCRIPT_NAME[script || "simplified"], chars: list, pages, script: script || "simplified" });
     }
     return out;
   }
   const label = id => (String(id)[0] === 'G' ? 'Graded ' + String(id).slice(1) : 'Level ' + id);
-  const sheetsOf = (data, levelId) => toSheets(data, [...data.levels.find(l => l.id === levelId).chars], `HZ${levelId}`, n => `会写字 · ${label(levelId)} · Sheet ${n}`);
+  const sheetsOf = (data, levelId, script) => toSheets(data, [...data.levels.find(l => l.id === levelId).chars], `HZ${levelId}`, n => `会写字 · ${label(levelId)} · Sheet ${n}`, script);
   // sheets for any characters the data has
-  const customSheets = (data, chars) => toSheets(data, [...chars].filter(ch => data.chars[ch]), "HZX", (n, list) => "会写字 · " + list.slice(0, 8).join("") + (list.length > 8 ? "…" : ""));
+  const customSheets = (data, chars, script) => toSheets(data, [...chars].filter(ch => data.chars[ch]), "HZX", (n, list) => "会写字 · " + list.slice(0, 8).join("") + (list.length > 8 ? "…" : ""), script);
   // the fun line at the foot of each page: the sheet's own saying, else one from the bank
   function saying(data, sheet) {
-    const s = (data.sayings && data.sayings.sheets[sheet.code]) || (data.sayings && data.sayings.bank[0]);
+    const s = (data.sayings && data.sayings.sheets[sheet.code.replace(/-T$/, '')]) || (data.sayings && data.sayings.bank[0]);
     if (!s) return "";
     return text(LEFT, 1062, s.zh, { size: 19, weight: 700 }) + text(LEFT, 1084, s.en, { size: 13, fill: "#333" });
   }
-  function page(data, sheet, side) {   // side 1 = front, 2 = back
+  function page(data0, sheet, side) {   // side 1 = front, 2 = back
     seed = 7 + side;
-    const list = sheet.pages[side - 1];
+    const data = view(data0, sheet.script), list = sheet.pages[side - 1];
     let y = TOP, body = "";
     list.forEach(b => { body += block(data, b.ch, b.rows, y); y += tall(b.rows); });
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="8.5in" height="11in">
@@ -161,8 +167,9 @@ ${saying(data, sheet)}
 </svg>`;
   }
   const pages = (data, sheets) => sheets.flatMap(s => [page(data, s, 1), page(data, s, 2)]);
+  // the sheets of a level in one script, with the script's own rows
 
-  const api = { rowsFor, paginate, label, sheetsOf, customSheets, page, pages };
+  const api = { rowsFor, paginate, label, view, SCRIPT_NAME, sheetsOf, customSheets, page, pages };
   root.HZDraw = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

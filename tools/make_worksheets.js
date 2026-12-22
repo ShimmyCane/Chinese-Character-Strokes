@@ -72,18 +72,25 @@ const SETS = [
   { set: 'graded', title: 'Graded levels', note: '200 characters a level, easiest first.' },
   { set: undefined, title: 'School levels', note: 'The order of the 汉字数独 game (the school list).' },
 ];
+// each script has the same sets; simplified is the default
+const SCRIPTS = [
+  { script: 'simplified', title: '简体 · Simplified (default)' },
+  { script: 'traditional', title: '繁體 · Traditional' },
+];
 const inSet = (levels, set) => levels.filter(l => l.level.set === set);
+// traditional sheets are not stored as PDFs (see publish); the page prints them
+const traditional = sheets => sheets.length && sheets[0].script === 'traditional';
 
-function library(levels) {
+function library(byScript) {
   const one = ({ level, sheets }, open) => `<details class="panel lib"${open ? ' open' : ''}>
 <summary>${Draw.label(level.id)} · ${level.name} <small>${[...level.chars].length} characters · ${sheets.length} two-sided sheets</small></summary>
-<p><a class="btn" href="level-${level.id}.pdf">🖨️ Print the whole level (${sheets.length * 2} pages)</a></p>
+${traditional(sheets) ? '<p class="muted">Traditional sheets print from the page: open one and press 🖨️ (they are not stored as PDFs, to keep the repository small).</p>' : `<p><a class="btn" href="level-${level.id}.pdf">🖨️ Print the whole level (${sheets.length * 2} pages)</a></p>`}
 <ul>
-${sheets.map((s, n) => `<li><b>Sheet ${n + 1}</b><span>${s.chars.join('')}</span><a class="btn quiet" href="${s.code}.pdf">🖨️ Open to print</a><a class="btn quiet" href="../sheet.html?code=${s.code}">▶ 笔顺</a></li>`).join('\n')}
+${sheets.map((s, n) => `<li><b>Sheet ${n + 1}</b><span>${s.chars.join('')}</span>${traditional(sheets) ? `<a class="btn quiet" href="../sheet.html?code=${s.code}&view=print">🖨️ Open to print</a>` : `<a class="btn quiet" href="${s.code}.pdf">🖨️ Open to print</a>`}<a class="btn quiet" href="../sheet.html?code=${s.code}">▶ 笔顺</a></li>`).join('\n')}
 </ul>
 </details>`;
-  const list = SETS.map((g, k) => `<h3>${g.title}</h3>\n<p class="muted">${g.note}</p>\n`
-    + inSet(levels, g.set).map((l, i) => one(l, !k && !i)).join('\n')).join('\n');
+  const list = SCRIPTS.map((sc, si) => `<h2>${sc.title}</h2>\n` + SETS.map((g, k) => `<h3>${g.title}</h3>\n<p class="muted">${g.note}</p>\n`
+    + inSet(byScript[sc.script], g.set).map((l, i) => one(l, !si && !k && !i)).join('\n')).join('\n')).join('\n');
   return `<!doctype html>
 <!-- Written by tools/make_worksheets.js --publish. -->
 <html lang="zh-Hans">
@@ -107,9 +114,9 @@ ${list}
 `;
 }
 
-function readme(levels) {
-  const table = set => `| Level | Whole level | One sheet (2 pages) |\n|---|---|---|\n` + inSet(levels, set).map(({ level, sheets }) =>
-    `| ${Draw.label(level.id)} · ${level.name} | [${sheets.length * 2} pages](print/level-${level.id}.pdf) | ${sheets.map((s, n) => `[${n + 1}](print/${s.code}.pdf)`).join(' · ')} |`).join('\n');
+function readme(byScript) {
+  const table = (levels, set) => `| Level | Whole level | One sheet (2 pages) |\n|---|---|---|\n` + inSet(levels, set).map(({ level, sheets }) =>
+    `| ${Draw.label(level.id)} · ${level.name} | ${traditional(sheets) ? 'from the page' : `[${sheets.length * 2} pages](print/level-${level.id}.pdf)`} | ${sheets.map((s, n) => traditional(sheets) ? `[${n + 1}](sheet.html?code=${s.code}&view=print)` : `[${n + 1}](print/${s.code}.pdf)`).join(' · ')} |`).join('\n');
   return `<!-- Written by tools/make_worksheets.js --publish. -->
 # Chinese Character Strokes
 
@@ -118,7 +125,7 @@ function readme(levels) {
 
 Letter paper, two-sided (turn on the long edge), 100% or actual size.
 
-${SETS.map(g => `## ${g.title}\n\n${g.note}\n\n${table(g.set)}`).join('\n\n')}
+${SCRIPTS.map(sc => `# ${sc.title}\n\n` + SETS.map(g => `## ${g.title}\n\n${g.note}\n\n${table(byScript[sc.script], g.set)}`).join('\n\n')).join('\n\n')}
 
 Each box adds one stroke; the empty boxes after it are for writing alone. How they are made: \`CLAUDE.md\`.
 `;
@@ -136,16 +143,23 @@ async function publish() {
     fs.writeFileSync(path.join(dir, name + '.pdf'), undated(await page.pdf({ preferCSSPageSize: true, printBackground: true })));
     written.add(name + '.pdf');
   };
-  const levels = data.levels.map(level => ({ level, sheets: Draw.sheetsOf(data, level.id) }));
-  for (const { level, sheets } of levels) {
-    for (const s of sheets) await write(s.code, [s]);
-    await write('level-' + level.id, sheets);
-    console.log(`level ${level.id}: ${sheets.length} sheets -> print/`);
+  const byScript = {};
+  for (const { script } of SCRIPTS) {
+    byScript[script] = data.levels.map(level => ({ level, sheets: Draw.sheetsOf(data, level.id, script) }));
+    if (script === 'traditional') {   // printed from the page, not stored: only counted here
+      byScript[script].forEach(({ level, sheets }) => console.log(`${script} level ${level.id}: ${sheets.length} sheets (from the page)`));
+      continue;
+    }
+    for (const { level, sheets } of byScript[script]) {
+      for (const s of sheets) await write(s.code, [s]);
+      await write('level-' + level.id, sheets);
+      console.log(`${script} level ${level.id}: ${sheets.length} sheets -> print/`);
+    }
   }
   await browser.close();
   fs.readdirSync(dir).filter(f => f.endsWith('.pdf') && !written.has(f)).forEach(f => fs.unlinkSync(path.join(dir, f)));
-  fs.writeFileSync(path.join(dir, 'index.html'), library(levels));
-  fs.writeFileSync(path.join(root, 'README.md'), readme(levels));
+  fs.writeFileSync(path.join(dir, 'index.html'), library(byScript));
+  fs.writeFileSync(path.join(root, 'README.md'), readme(byScript));
 }
 
 async function main() {
@@ -154,14 +168,14 @@ async function main() {
   if (opt('chars')) {
     const missing = [...opt('chars')].filter(c => !data.chars[c]);
     if (missing.length) console.log('Not in data/levels.json, left out: ' + missing.join(''));
-    const sheets = Draw.customSheets(data, opt('chars'));
+    const sheets = Draw.customSheets(data, opt('chars'), opt('script') || 'simplified');
     if (!sheets.length) { console.log('Nothing to draw.'); process.exit(1); }
     jobs.push({ name: 'custom', sheets });
   } else {
     const wanted = opt('level') ? [/^\d+$/.test(opt('level')) ? Number(opt('level')) : opt('level')] : data.levels.map(l => l.id);
     for (const id of wanted) {
       if (!data.levels.some(l => l.id === id)) { console.log('No level ' + id); process.exit(1); }
-      let sheets = Draw.sheetsOf(data, id), name = 'level-' + id;
+      let sheets = Draw.sheetsOf(data, id, opt('script') || 'simplified'), name = 'level-' + id + (opt('script') === 'traditional' ? '-T' : '');
       if (opt('sheet')) {
         const n = Number(opt('sheet'));
         if (!sheets[n - 1]) { console.log(`Level ${id} has sheets 1 to ${sheets.length}`); process.exit(1); }

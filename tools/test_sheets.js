@@ -63,8 +63,13 @@ for (const [code, s] of Object.entries(sayings.sheets)) {
 }
 const two = data.chars['两'];
 if (!two || two.rad !== '一' || two.struct !== '独体' || two.names.join(' ') !== '横 竖 横折钩 撇 点 撇 点') fail('两 does not match the school sheet');
-const listed = JSON.parse(fs.readFileSync(path.join(root, 'worksheets.json'), 'utf8')).sheets.map(s => s.code);
+const listedAll = JSON.parse(fs.readFileSync(path.join(root, 'worksheets.json'), 'utf8')).sheets;
+const listed = listedAll.filter(s => s.script !== 'traditional').map(s => s.code);
 if (listed.join() !== codes.join()) fail('worksheets.json does not match the sheets (run tools/build_sheets.js)');
+// traditional glyphs can have more strokes, so they can need more sheets; check the list is its own, with -T codes
+const trad = listedAll.filter(s => s.script === 'traditional');
+if (!trad.length || trad.some(s => !s.code.endsWith('-T'))) fail('worksheets.json: traditional sheets must have -T codes');
+if (new Set(trad.flatMap(s => [...s.chars])).size !== new Set(listedAll.filter(s => s.script !== 'traditional').flatMap(s => [...s.chars])).size) fail('worksheets.json: the traditional sheets do not cover the same characters');
 const library = fs.readFileSync(path.join(root, 'print', 'index.html'), 'utf8');
 for (const code of codes) {
   const file = path.join(root, 'print', code + '.pdf');
