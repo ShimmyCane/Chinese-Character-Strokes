@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/sheet.css">
+<style>
+  /* the grouping page only: one row per group */
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .lv h3 small { font-size: 15px; }
+  .grp { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .pick { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font: 16px var(--ui); cursor: pointer; }
+  .pick input { width: 22px; height: 22px; }
+  .grp .name { flex: 1 1 180px; min-height: 44px; font: 16px var(--ui); border: 1px solid var(--line); border-radius: 12px; padding: 4px 10px; }
+  .grp .chars { flex: 2 1 260px; min-height: 44px; font: 24px/1.4 var(--han); border: 1px solid var(--line); border-radius: 12px; padding: 4px 10px; }
+  .grp .cnt { min-width: 48px; color: var(--muted); }
+  .lv .errors { margin: 8px 0; }
+  .json textarea { width: 100%; min-height: 220px; font: 14px/1.4 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+  #status { font-size: 16px; }
+</style>
+<title>Learning Kangaroo · 会写字 · 分组</title>
+</head>
+<body>
+<header class="top">
+  <h1 class="title">Learning Kangaroo <small>会写字 · 分组</small></h1>
+  <div class="row">
+    <a class="btn quiet" href="./sheet.html">📄 练习纸</a>
+    <a class="btn quiet" href="./index.html">✏️ 描红游戏</a>
+  </div>
+</header>
+<main class="wrap">
+  <p class="muted">每一级的字分成若干组。在下面改组名、改字（可以打字或粘贴），每一组的字必须正好各出现一次。勾选要打印的组，再选打印的模板。</p>
+
+  <div class="row">
+    <button class="btn quiet" id="all" type="button">全选</button>
+    <button class="btn quiet" id="none" type="button">清除</button>
+    <button class="btn" id="print1" type="button" disabled>🖨️ 打印：模板 1 (Learning Kangaroo)</button>
+    <button class="btn" id="print2" type="button" disabled>🖨️ 打印：模板 2 (school practice)</button>
+  </div>
+  <div class="row">
+    <button class="btn quiet" id="copy" type="button">📋 复制 JSON</button>
+    <button class="btn quiet" id="reset" type="button">恢复原来的分组</button>
+  </div>
+  <p id="status" class="muted" aria-live="polite"></p>
+  <pre class="errors" id="errors" hidden></pre>
+
+  <div id="levels"></div>
+
+  <section class="panel json" id="jsonBox" hidden>
+    <h3>分组 JSON（复制后粘贴到 data/groups.json）</h3>
+    <textarea id="jsonText" readonly></textarea>
+  </section>
+</main>
+<script src="data/sheets.js"></script>
+<script src="js/groups.js"></script>
+</body>
+</html>
