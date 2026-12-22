@@ -158,10 +158,13 @@
 
   // ---------- choosing ----------
   function renderPicker() {
-    $('levels').innerHTML = data.levels.map(l => `<button class="btn${l.id === S.level ? '' : ' quiet'}" data-level="${l.id}" type="button">Level ${l.id} · ${l.name}</button>`).join('');
+    $('levels').innerHTML = data.levels.map(l => `<button class="btn${l.id === S.level ? '' : ' quiet'}" data-level="${l.id}" type="button">${Draw.label(l.id)} · ${l.name}</button>`).join('');
     const chars = [...data.levels.find(l => l.id === S.level).chars];
     const here = sheets()[S.sheet].chars;
     $('chars').innerHTML = chars.map(ch => `<button type="button" data-ch="${ch}" class="${ch === S.ch ? 'on' : ''}${here.includes(ch) ? ' here' : ''}">${ch}</button>`).join('');
+    // the list scrolls in its own box: bring the character into view without moving the page
+    const box = $('chars'), on = box.querySelector('.on');
+    if (on && (on.offsetTop < box.scrollTop || on.offsetTop + on.offsetHeight > box.scrollTop + box.clientHeight)) box.scrollTop = on.offsetTop - box.clientHeight / 2;
   }
   function select(ch, keepSheet, levelId) {
     const level = data.levels.find(l => l.id === levelId) || levelOf(ch), c = data.chars[ch];
@@ -203,7 +206,8 @@
   // ---------- wiring ----------
   $('levels').addEventListener('click', e => {
     const b = e.target.closest('[data-level]'); if (!b) return;
-    select([...data.levels.find(l => l.id === +b.dataset.level).chars][0], false, +b.dataset.level);
+    const level = data.levels.find(l => String(l.id) === b.dataset.level);
+    select([...level.chars][0], false, level.id);
   });
   $('chars').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) select(b.dataset.ch, false, S.level); });
   document.querySelector('.two').addEventListener('click', e => {

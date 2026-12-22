@@ -7,9 +7,10 @@
 (function (root) {
   "use strict";
   const W = 850, H = 1100, INK = "#111", DONE = "#b4b4b4";
-  const NAME = "Learning Kangaroo";
+  // the header at the top left of every page (one place to change it)
+  const NAME = "Learning Chinese strokes as kangaroos";
   const COLS = 8, LEFT = 35, CELL = 97.5, RIGHT = LEFT + COLS * CELL;
-  const TOP = 96, BOTTOM = 1066, LABEL = 18, GAP = 4;   // the rows go between TOP and BOTTOM
+  const TOP = 96, BOTTOM = 1030, LABEL = 18, GAP = 4;   // the rows go between TOP and BOTTOM; the saying sits under them
   const f = n => Math.round(n * 10) / 10;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -137,9 +138,16 @@
     }
     return out;
   }
-  const sheetsOf = (data, levelId) => toSheets(data, [...data.levels.find(l => l.id === levelId).chars], `HZ${levelId}`, n => `会写字 · Level ${levelId} · Sheet ${n}`);
+  const label = id => (String(id)[0] === 'G' ? 'Graded ' + String(id).slice(1) : 'Level ' + id);
+  const sheetsOf = (data, levelId) => toSheets(data, [...data.levels.find(l => l.id === levelId).chars], `HZ${levelId}`, n => `会写字 · ${label(levelId)} · Sheet ${n}`);
   // sheets for any characters the data has
   const customSheets = (data, chars) => toSheets(data, [...chars].filter(ch => data.chars[ch]), "HZX", (n, list) => "会写字 · " + list.slice(0, 8).join("") + (list.length > 8 ? "…" : ""));
+  // the fun line at the foot of each page: the sheet's own saying, else one from the bank
+  function saying(data, sheet) {
+    const s = (data.sayings && data.sayings.sheets[sheet.code]) || (data.sayings && data.sayings.bank[0]);
+    if (!s) return "";
+    return text(LEFT, 1062, s.zh, { size: 19, weight: 700 }) + text(LEFT, 1084, s.en, { size: 13, fill: "#333" });
+  }
   function page(data, sheet, side) {   // side 1 = front, 2 = back
     seed = 7 + side;
     const list = sheet.pages[side - 1];
@@ -149,11 +157,12 @@
 <rect width="${W}" height="${H}" fill="#fff"/>
 ${head(sheet.code, side, sheet.title, !list.length)}
 ${list.length ? body : freeBoxes()}
+${saying(data, sheet)}
 </svg>`;
   }
   const pages = (data, sheets) => sheets.flatMap(s => [page(data, s, 1), page(data, s, 2)]);
 
-  const api = { rowsFor, paginate, sheetsOf, customSheets, page, pages };
+  const api = { rowsFor, paginate, label, sheetsOf, customSheets, page, pages };
   root.HZDraw = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

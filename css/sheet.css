@@ -30,7 +30,7 @@ h3 { font: 500 22px/1.2 var(--ui); margin: 0 0 6px; }
 .tag.on { background: var(--sun); border-color: var(--ink); }
 select { min-height: 44px; font: 15px var(--ui); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; background: #fff; }
 
-.chars { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.chars { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; position: relative; max-height: 206px; overflow-y: auto; }
 .chars button { width: 44px; height: 44px; font: 26px/1 var(--han); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
 .chars button.here { border-color: var(--ink); }
 .chars button.on { background: var(--sun); border: 2.5px solid var(--ink); }
