@@ -57,6 +57,13 @@ select { min-height: 44px; font: 15px var(--ui); border: 1px solid var(--line); 
 .flag li { white-space: pre-wrap; margin: 4px 0; }
 .errors { background: #fff0ee; border: 2px solid var(--coral); border-radius: 12px; padding: 8px 12px; white-space: pre-wrap; }
 #printArea { display: none; }
+/* the library of sheets to print (print/index.html) */
+.lib summary { font: 500 22px/1.4 var(--ui); cursor: pointer; min-height: 44px; }
+.lib summary small { font-size: 14px; color: var(--muted); }
+.lib ul { list-style: none; padding: 0; margin: 0; }
+.lib li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.lib li b { min-width: 76px; }
+.lib li span { flex: 1; min-width: 200px; font: 22px/1.5 var(--han); overflow-wrap: anywhere; }
 /* ?view=print: only the sheet's pages, also on screen */
 .print-view { background: #777; }
 .print-view .top, .print-view .wrap { display: none; }

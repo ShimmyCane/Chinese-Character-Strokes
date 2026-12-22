@@ -17,6 +17,11 @@
 - `worksheets.json`：所有練習紙的清單和連結，給 My Curiosities 用。
 - 漢字數獨那邊沒有改。以後要拿掉的是 `tools/make_practice_sheet.py` 和 `tools/practice_chars_level5.json`。
 
+## 追加（同一輪）
+
+- 要求：用程式產生全部的字，照 Learning Kangaroo 的架構放好，可以直接從倉庫列印；然後合併。
+- 做了（v0.4.0）：漢字數獨的五級共 310 字，36 張雙面；`print/` 裡每張和每級各有一個 PDF，列印頁是 `print/index.html`，`README.md` 也有連結。合併到 main。
+
 ## 請回答
 
 1. 13 到 15 畫的字（7 個）在 16 格裡只剩 1 到 3 個空格。要不要給它們三排？

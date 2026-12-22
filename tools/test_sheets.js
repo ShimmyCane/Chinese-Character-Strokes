@@ -1,11 +1,11 @@
 // Checks the worksheet data, pages and catalog: node tools/test_sheets.js
-// - levels 1 and 2 have 60 different characters; no level repeats one
+// - levels 1 to 4 have 60 different characters and level 5 has 70, as in the Sudoku game
 // - every character has pinyin, 部首 and 结构; its words and sentence, if any, contain it
 // - one stroke name for every stroke, and each name is a real one
 // - 两 matches the school sheet it was copied from (部首 一, 7 画, 独体)
 // - every sheet draws two sides; each character is on exactly one sheet, with an empty box to write in,
 //   and nothing runs off the page
-// - worksheets.json lists the same sheets
+// - worksheets.json lists the same sheets, and each has its two-page PDF and a link in the library
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -13,7 +13,7 @@ require(path.join(root, 'data', 'sheets.js'));
 const Draw = require(path.join(root, 'js', 'sheet-draw.js'));
 const data = globalThis.HZ_SHEETS;
 
-const NAMES = new Set('横 竖 撇 点 捺 提 横折 横钩 横撇 横折钩 横折提 横折弯钩 横斜钩 横撇弯钩 横折折折钩 竖钩 竖提 竖折 竖弯 竖弯钩 竖折折钩 撇折 撇点 弯钩 斜钩 卧钩'.split(' '));
+const NAMES = new Set('横 竖 撇 点 捺 提 横折 横钩 横撇 横折钩 横折提 横折弯钩 横斜钩 横撇弯钩 横折折折钩 竖钩 竖提 竖折 竖弯 竖弯钩 竖折折钩 横折弯 竖折撇 横折折撇 撇折 撇点 弯钩 斜钩 卧钩'.split(' '));
 let fails = 0;
 const fail = msg => { fails++; console.log('FAIL', msg); };
 
@@ -21,7 +21,8 @@ const codes = [];
 for (const level of data.levels) {
   const chars = [...level.chars];
   if (new Set(chars).size !== chars.length) fail(`level ${level.id}: a character appears twice`);
-  if (level.id <= 2 && chars.length !== 60) fail(`level ${level.id}: ${chars.length} characters, not 60`);
+  const want = [60, 60, 60, 60, 70][level.id - 1];
+  if (want && chars.length !== want) fail(`level ${level.id}: ${chars.length} characters, not ${want}`);
   for (const ch of chars) {
     const c = data.chars[ch];
     if (!c) { fail(`${ch}: no data (run tools/build_sheets.js)`); continue; }
@@ -47,5 +48,12 @@ const two = data.chars['两'];
 if (!two || two.rad !== '一' || two.struct !== '独体' || two.names.join(' ') !== '横 竖 横折钩 撇 点 撇 点') fail('两 does not match the school sheet');
 const listed = JSON.parse(fs.readFileSync(path.join(root, 'worksheets.json'), 'utf8')).sheets.map(s => s.code);
 if (listed.join() !== codes.join()) fail('worksheets.json does not match the sheets (run tools/build_sheets.js)');
+const library = fs.readFileSync(path.join(root, 'print', 'index.html'), 'utf8');
+for (const code of codes) {
+  const file = path.join(root, 'print', code + '.pdf');
+  if (!fs.existsSync(file) || !library.includes(`"${code}.pdf"`)) { fail(`${code}: no PDF or not in the library (run tools/make_worksheets.js --publish)`); continue; }
+  const pages = (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Page\b/g) || []).length;
+  if (pages !== 2) fail(`${code}.pdf has ${pages} pages`);
+}
 if (!fails) console.log('OK: sheet checks passed');
 process.exit(fails ? 1 : 0);

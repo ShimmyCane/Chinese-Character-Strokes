@@ -17,7 +17,7 @@
 // --add puts new characters at the end of a level (made if it is not there). new.json is a list, and only
 // "char" is required:  [{"char":"工","pinyin":"gōng","radical":"工","structure":"独体","similar":"土",
 //                        "tip":"…","words":["工人","木工"],"sentence":"…"}]
-// --sudoku re-reads levels 1 to 4 from the Sudoku game and fills in py and words for new characters.
+// --sudoku re-reads the five levels from the Sudoku game and fills in py and words for new characters.
 // Hand edits in data/levels.json are kept.
 // Also writes worksheets.json, the list of sheets that other apps read.
 const fs = require('fs');
@@ -26,17 +26,19 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const LEVELS_FILE = path.join(root, 'data', 'levels.json');
 
-// cnchar gives one name to some pairs of strokes. These pick the right one (checked on levels 1 and 2).
+// cnchar gives one name to some pairs of strokes. These pick the right one (checked on levels 1 to 5).
 const SHU_WAN = '四西酒';          // here the stroke is 竖弯 (round); everywhere else it is 竖折 (sharp)
-const ZHE_WAN_GOU = '九几吃亮';    // 几 and 乙 end in 横折弯钩; 风 and 飞 keep 横斜钩
-const NAME_FIX = { '饭': { 2: '横钩' } };   // character -> { stroke number: name }, where no rule fits
+const ZHE_WAN_GOU = '九几吃亮机';  // 几 and 乙 end in 横折弯钩; 气, 风 and 飞 keep 横斜钩
+const NAME_FIX = { '欢': { 4: '横钩' } };   // character -> { stroke number: name }, where no rule fits
 
 const length = pts => pts.reduce((sum, p, i) => (i ? sum + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
 
-function strokeName(ch, raw, median, radical, number) {
+function strokeName(ch, raw, median, radical, number, strokes) {
   if (NAME_FIX[ch] && NAME_FIX[ch][number]) return NAME_FIX[ch][number];
   if (raw === '点2') return '点';
   if (raw === '横撇|横钩') {        // 横钩 has a short tail after its corner, 横撇 a long one
+    // the second stroke of 饣 and of 欠 is a 横钩 although its tail is long
+    if ((radical === '饣' && number === 2) || (radical === '欠' && number === strokes.length - 2)) return '横钩';
     let corner = 0;
     median.forEach((p, i) => { if (p[0] > median[corner][0]) corner = i; });
     return length(median.slice(corner)) / length(median) < 0.3 ? '横钩' : '横撇';
@@ -45,7 +47,9 @@ function strokeName(ch, raw, median, radical, number) {
     const xs = median.map(p => p[0]), ys = median.map(p => p[1]);
     return Math.max(...xs) - Math.min(...xs) > Math.max(...ys) - Math.min(...ys) ? '卧钩' : '斜钩';
   }
-  if (raw === '横折折折钩|横撇弯钩') return radical === '阝' ? '横撇弯钩' : '横折折折钩';
+  if (raw === '横折折折钩|横撇弯钩') return strokes[number] === '竖' ? '横撇弯钩' : '横折折折钩';   // 阝 is followed by its 竖
+  if (raw === '横折折|横折弯') return '横折弯';      // 朵, 没, 船
+  if (raw === '竖折撇|竖折折') return '竖折撇';      // 专, 转
   if (raw === '竖弯') return SHU_WAN.includes(ch) ? '竖弯' : '竖折';
   if (raw === '横斜钩') return ZHE_WAN_GOU.includes(ch) ? '横折弯钩' : '横斜钩';
   return raw;
@@ -58,17 +62,23 @@ function pickWords(ch, phrases, inLevels) {
     .sort((a, b) => a.s - b.s || a.i - b.i).slice(0, 2).map(x => x.w);
 }
 
+// the Sudoku game's five levels: 1 to 4 are 60 each from the 第4级 table, 5 is its level5Chars
 function importSudoku(data, repo) {
   const read = f => JSON.parse(fs.readFileSync(path.join(repo, 'assets', f), 'utf8'));
-  const bank = read('characters.json'), phrases = read('phrases.json').phrases;
+  const bank = read('characters.json'), game = read('phrases.json');
   const table = Object.entries(bank.categories).find(([k]) => k.startsWith('第4级总字表'))[1];   // 240 characters, in order
-  const fromTable = data.levels.filter(l => l.id <= 4);
-  fromTable.forEach(l => { l.chars = table.slice((l.id - 1) * 60, l.id * 60); });
-  const inLevels = new Set(fromTable.map(l => l.chars).join(''));
+  [1, 2, 3, 4, 5].forEach(id => {
+    const chars = id === 5 ? game.level5Chars : table.slice((id - 1) * 60, id * 60);
+    const level = data.levels.find(l => l.id === id);
+    if (level) level.chars = chars;
+    else data.levels.push({ id, name: `第${'一二三四五'[id - 1]}级`, chars });
+  });
+  data.levels.sort((a, b) => a.id - b.id);
+  const inLevels = new Set(data.levels.map(l => l.chars).join(''));
   for (const ch of inLevels) {
     const c = data.chars[ch] || (data.chars[ch] = {});
-    if (!c.py) c.py = bank.chars[ch][0];
-    if (!c.words) c.words = pickWords(ch, phrases, inLevels);
+    if (!c.py && bank.chars[ch]) c.py = bank.chars[ch][0];
+    if (!c.words) c.words = pickWords(ch, game.phrases, inLevels);
   }
 }
 
@@ -110,7 +120,7 @@ function writeCatalog(data) {
   const sheets = data.levels.flatMap(level => Draw.sheetsOf(data, level.id).map((s, i) => ({
     code: s.code, level: level.id, levelName: level.name, sheet: i + 1,
     chars: s.chars.join(''), pinyin: s.chars.map(ch => data.chars[ch].py),
-    url: `sheet.html?code=${s.code}`, print: `sheet.html?code=${s.code}&view=print`,
+    url: `sheet.html?code=${s.code}`, print: `sheet.html?code=${s.code}&view=print`, pdf: `print/${s.code}.pdf`,
   })));
   fs.writeFileSync(path.join(root, 'worksheets.json'),
     '{\n "about": "Chinese 会写字 stroke-order worksheets, two-sided Letter. Links are relative to this file. Generated by tools/build_sheets.js.",\n "sheets": [\n'
@@ -157,7 +167,7 @@ function main() {
     out.chars[ch] = {
       py: c.py, words: c.words || [], like: c.like || '', tip: c.tip || '', say: c.say || '',
       rad, struct: (c.struct || info.struct).replace('结构', ''),
-      names: raw.map((n, i) => strokeName(ch, n, d.medians[i], rad, i + 1)),
+      names: raw.map((n, i) => strokeName(ch, n, d.medians[i], rad, i + 1, raw)),
       strokes: d.strokes, medians: d.medians,
     };
   }

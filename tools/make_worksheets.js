@@ -7,6 +7,11 @@
 //   --flip short   if your printer turns the page on the short edge (the backs are turned upside down)
 //   --pdf          also write a PDF (needs Playwright: npm install playwright)
 //
+//   node tools/make_worksheets.js --publish
+// writes what is committed for printing from the repo or the site (needs Playwright): print/<code>.pdf for
+// every sheet, print/level-N.pdf, the library page print/index.html, and README.md. Run it after
+// tools/build_sheets.js whenever the characters or the page drawing change.
+//
 // Open the .html file in a browser and print (two-sided, scale 100%). Each file carries its own fonts.
 // To change characters or wording, edit data/levels.json and run tools/build_sheets.js first.
 const fs = require('fs');
@@ -58,7 +63,88 @@ async function pdf(htmlFile) {
   console.log('  ' + path.relative(root, file));
 }
 
+// ---------- publish: the PDFs and the pages that list them ----------
+const SITE = 'https://shimmycane.github.io/Chinese-Character-Strokes/';
+// Chrome stamps the time into each PDF; a fixed one keeps an unchanged sheet byte for byte the same
+const undated = pdf => Buffer.from(pdf.toString('latin1').replace(/(\/(?:CreationDate|ModDate) \(D:)\d{14}/g, '$120260101000000'), 'latin1');
+
+function library(levels) {
+  const list = levels.map(({ level, sheets }, i) => `<details class="panel lib"${i ? '' : ' open'}>
+<summary>Level ${level.id} · ${level.name} <small>${[...level.chars].length} characters · ${sheets.length} two-sided sheets</small></summary>
+<p><a class="btn" href="level-${level.id}.pdf">🖨️ Print the whole level (${sheets.length * 2} pages)</a></p>
+<ul>
+${sheets.map((s, n) => `<li><b>Sheet ${n + 1}</b><span>${s.chars.join('')}</span><a class="btn quiet" href="${s.code}.pdf">🖨️ Open to print</a><a class="btn quiet" href="../sheet.html?code=${s.code}">▶ 笔顺</a></li>`).join('\n')}
+</ul>
+</details>`).join('\n');
+  return `<!doctype html>
+<!-- Written by tools/make_worksheets.js --publish. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/sheet.css">
+<title>Learning Kangaroo · 会写字 · Print</title>
+</head>
+<body>
+<header class="top">
+  <h1 class="title">Learning Kangaroo <small>会写字 · worksheets to print</small></h1>
+  <a class="btn quiet" href="../index.html">✏️ 描红游戏</a>
+</header>
+<main class="wrap">
+<p class="muted">Open a sheet and print it: Letter paper, two-sided (turn on the long edge), 100% or actual size.</p>
+${list}
+</main>
+</body>
+</html>
+`;
+}
+
+function readme(levels) {
+  const rows = levels.map(({ level, sheets }) => `| ${level.id} · ${level.name} | [${sheets.length * 2} pages](print/level-${level.id}.pdf) | ${sheets.map((s, n) => `[${n + 1}](print/${s.code}.pdf)`).join(' · ')} |`).join('\n');
+  return `<!-- Written by tools/make_worksheets.js --publish. -->
+# Chinese Character Strokes
+
+- **Print the worksheets:** ${SITE}print/
+- The tracing game: ${SITE}
+
+Letter paper, two-sided (turn on the long edge), 100% or actual size.
+
+## Worksheets
+
+| Level | Whole level | One sheet (2 pages) |
+|---|---|---|
+${rows}
+
+Each box adds one stroke; the empty boxes after it are for writing alone. How they are made: \`CLAUDE.md\`.
+`;
+}
+
+async function publish() {
+  const browser = await require('playwright').chromium.launch();
+  const page = await browser.newPage();
+  const dir = path.join(root, 'print');
+  fs.mkdirSync(dir, { recursive: true });
+  const written = new Set();
+  const write = async (name, sheets) => {
+    await page.setContent(html(name, Draw.pages(data, sheets)));
+    await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+    fs.writeFileSync(path.join(dir, name + '.pdf'), undated(await page.pdf({ preferCSSPageSize: true, printBackground: true })));
+    written.add(name + '.pdf');
+  };
+  const levels = data.levels.map(level => ({ level, sheets: Draw.sheetsOf(data, level.id) }));
+  for (const { level, sheets } of levels) {
+    for (const s of sheets) await write(s.code, [s]);
+    await write('level-' + level.id, sheets);
+    console.log(`level ${level.id}: ${sheets.length} sheets -> print/`);
+  }
+  await browser.close();
+  fs.readdirSync(dir).filter(f => f.endsWith('.pdf') && !written.has(f)).forEach(f => fs.unlinkSync(path.join(dir, f)));
+  fs.writeFileSync(path.join(dir, 'index.html'), library(levels));
+  fs.writeFileSync(path.join(root, 'README.md'), readme(levels));
+}
+
 async function main() {
+  if (args.includes('--publish')) return publish();
   const jobs = [];
   if (opt('chars')) {
     const missing = [...opt('chars')].filter(c => !data.chars[c]);

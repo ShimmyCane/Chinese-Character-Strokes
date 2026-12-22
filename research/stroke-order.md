@@ -12,7 +12,7 @@ The current mainland standard is 《通用规范汉字笔顺规范》 (GF 0023-2
 | 竖 | 竖, 竖钩 |
 | 撇 | 撇 |
 | 点 | 点, 捺 |
-| 折 (a turn or a hook) | 横折, 横钩, 横撇, 横折钩, 横折提, 横折弯钩, 横斜钩, 横撇弯钩, 横折折折钩, 竖提, 竖折, 竖弯, 竖弯钩, 竖折折钩, 撇折, 撇点, 弯钩, 斜钩, 卧钩 |
+| 折 (a turn or a hook) | 横折, 横钩, 横撇, 横折钩, 横折提, 横折弯, 横折弯钩, 横折折撇, 横斜钩, 横撇弯钩, 横折折折钩, 竖提, 竖折, 竖弯, 竖弯钩, 竖折折钩, 竖折撇, 撇折, 撇点, 弯钩, 斜钩, 卧钩 |
 
 A turning stroke is one stroke: the pen does not lift. Its name lists the parts in order.
 
@@ -42,7 +42,7 @@ Each character is a set of filled outlines (one per stroke) plus a middle line f
 - Shapes and order: `hanzi-writer-data` 2.0.1.
 - Names, 部首 and 结构: `cnchar` 3.2.6 (MIT), a separate source.
 - All 120 characters (771 strokes): both sources give the same number of strokes. The named direction matches the drawn shape, except that 了 and 好 draw their 竖钩 curved, like a 弯钩.
-- `cnchar` gives one label to some pairs. `tools/build_sheets.js` separates them: 横钩 / 横撇 by the length of the tail; 卧钩 / 斜钩 by whether it lies flat; 横撇弯钩 (阝) / 横折折折钩; 竖折 / 竖弯 (四); 横折弯钩 (九, 几, 吃, 亮) / 横斜钩 (风, 飞). One hand fix: 饭, stroke 2, is 横钩.
+- `cnchar` gives one label to some pairs. `tools/build_sheets.js` separates them: 横钩 / 横撇 by the length of the tail (the second stroke of 饣 and 欠 is always 横钩); 卧钩 / 斜钩 by whether it lies flat; 横撇弯钩 (阝, followed by its 竖) / 横折折折钩; 竖折 / 竖弯 (四); 横折弯钩 (九, 几, 机) / 横斜钩 (气, 风, 飞); 横折弯 (朵, 没, 船); 竖折撇 (转). Checked on levels 1 to 5.
 - 美 is filed under 羊 (cnchar says 八). Dictionaries do not always agree on 部首.
 
 ## Limits

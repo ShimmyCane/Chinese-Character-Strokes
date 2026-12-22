@@ -4,8 +4,9 @@
 // its stroke order is played, then the child writes it again. Hints match 中文汉字数独 3.0 (描红).
 // Shares the look (style.css) with that game; the feedback box follows 02 Refs/Skills/feedback_notes.md.
 
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.4.0';
 const CHANGELOG = [
+  '0.4.0 練習紙：五級 310 字，列印頁（每張和每級的 PDF）',
   '0.3.0 練習紙改版：直線大格子，一格多一筆，其餘自己寫；加第五級',
   '0.2.0 練習紙（📄）：第一、二級 120 字，筆順動畫，雙面列印',
   '0.1.0 第一版：按上傳日期分頁，描紅、筆順提示、寫錯給答案，改進意見',
