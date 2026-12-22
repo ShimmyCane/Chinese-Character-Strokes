@@ -2,7 +2,7 @@
 // Notes are saved on this device only, under one key, inside try/catch. Nothing is sent anywhere.
 (function () {
   var KEY = 'zhbh.notes';          // one key per app
-  var VERSION = '0.8.0';           // the app's version (see app.js)
+  var VERSION = '0.9.0';           // the app's version (see app.js)
   var where = { page: location.pathname.split('/').pop() || 'index.html', item: '', label: '' };
   var notes = [];
   try { notes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { notes = []; }
