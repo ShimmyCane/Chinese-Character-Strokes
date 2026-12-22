@@ -4,10 +4,11 @@
 // its stroke order is played, then the child writes it again. Hints match 中文汉字数独 3.0 (描红).
 // Shares the look (style.css) with that game; the feedback box follows 02 Refs/Skills/feedback_notes.md.
 
-const APP_VERSION = '0.9.0';
+const APP_VERSION = '0.10.0';
 const CHANGELOG = [
-  '0.9.0 生成練習紙頁（generator.html）：按故事組（書）選組，A、B 版式，簡繁，頁數依各組字數而定，可直接列印",
-  '0.8.0 練習紙：A 版式標題為 Writing Chinese Worksheet，其餘英文移除；空格可選 25% 淡影描寫；B 版式每頁底下加一句趣味話；英文行預設關閉",
+  '0.10.0 修正：描紅遊戲打不開、答案只示範一次、換字時動畫沒停、設定排版、畫筆、繁體連結、瀏覽器列印；打印頁重新排版（現成練習紙和自己挑選兩個分頁）',
+  '0.9.0 生成練習紙頁（generator.html）：按故事組（書）選組，A、B 版式，簡繁，頁數依各組字數而定，可直接列印',
+  '0.8.0 練習紙：A 版式標題為 Writing Chinese Worksheet，其餘英文移除；空格可選 25% 淡影描寫；B 版式每頁底下加一句趣味話；英文行預設關閉',
   '0.7.2 練習紙版式改由 data/layout.json 設定（node tools/build_layout.js），輸出不變',
   '0.7.1 練習紙加「另一種版式」按鈕（學校練習紙版式，可按字或整級打開），頁首統一為 Learning Chinese strokes as kangaroos',
   '0.7.0 設定可選簡體（預設）或繁體，練習紙跟著改；練習紙題頭改為 Learning Chinese strokes as kangaroos；每張一句趣味話；每字一段故事（data/blurbs.json）',
@@ -190,7 +191,7 @@ function startQuiz() {
       sfx.bad();
       say(s.isBackwards ? '這一筆寫反了，換個方向' : `不對哦，現在該寫第 ${s.strokeNum + 1} 筆`);
       renderDots();
-      if (!T.revealed && T.mistakes >= S.settings.showAfter) reveal();
+      if (T.mistakes >= S.settings.showAfter) reveal();
     },
     onCorrectStroke: s => {
       T.marks[s.strokeNum] = T.slips[s.strokeNum] ? 'slip' : 'ok';
@@ -206,7 +207,7 @@ function startQuiz() {
 
 // Wrong too many times (or 👀 pressed): show the right answer, play its stroke order, then write it again.
 async function reveal() {
-  if (T.revealed || T.busy || !T.writer) return;
+  if (T.busy || T.finished || !T.writer) return;
   T.revealed = true;
   T.writer.cancelQuiz();
   say('沒關係，看看正確的寫法');
@@ -244,6 +245,7 @@ function finish() {
 async function animate() {
   if (!T.writer || T.busy) return;
   T.busy = true;
+  const run = T.run = (T.run || 0) + 1;   // setItem moves T.run on, which ends this loop
   T.writer.cancelQuiz();
   $('done').hidden = true;
   await T.writer.hideCharacter({ duration: 0 });
@@ -255,12 +257,16 @@ async function animate() {
     say(`第 ${i + 1} 筆`);
     sfx.pick();
     await T.writer.animateStroke(i);
+    if (run !== T.run) return;
     T.marks[i] = 'ok';
     await sleep(250);
+    if (run !== T.run) return;
   }
   await sleep(500);
+  if (run !== T.run) return;
   T.busy = false;
   await T.writer.hideCharacter({ duration: 0 });
+  if (run !== T.run) return;
   startQuiz();
   say('現在你來寫！');
 }
@@ -339,6 +345,7 @@ function setItem(item) {
   T.n = S.strokes[shown(item.ch)].strokes.length;
   T.revealed = false;
   T.busy = false;
+  T.run = (T.run || 0) + 1;
   ensureWriter();
   if (T.writerCh !== shown(item.ch)) { T.writer.cancelQuiz(); T.writer.setCharacter(shown(item.ch)); T.writerCh = shown(item.ch); }
   renderInfo();

@@ -73,7 +73,7 @@ if (new Set(trad.flatMap(s => [...s.chars])).size !== new Set(listedAll.filter(s
 const library = fs.readFileSync(path.join(root, 'print', 'index.html'), 'utf8');
 for (const code of codes) {
   const file = path.join(root, 'print', code + '.pdf');
-  if (!fs.existsSync(file) || !library.includes(`"${code}.pdf"`)) { fail(`${code}: no PDF or not in the library (run tools/make_worksheets.js --publish)`); continue; }
+  if (!fs.existsSync(file) || !library.includes(`"print/${code}.pdf"`)) { fail(`${code}: no PDF or not in the library (run tools/make_worksheets.js --publish)`); continue; }
   const pages = (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Page\b/g) || []).length;
   if (pages !== 2) fail(`${code}.pdf has ${pages} pages`);
 }

@@ -27,9 +27,14 @@
   }
   async function load() {
     try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && Array.isArray(saved.groups)) return normalize(saved); } catch (e) { /* nothing saved */ }
-    const res = await fetch('data/groups.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error('data/groups.json ' + res.status);
-    return normalize(await res.json());
+    try {
+      const res = await fetch('data/groups.json', { cache: 'no-store' });
+      if (res.ok) return normalize(await res.json());
+      throw new Error('data/groups.json ' + res.status);
+    } catch (e) {   // opened as a file: the same groups as a script (data/groups.js)
+      if (window.HZ_GROUPS) return normalize({ groups: window.HZ_GROUPS });
+      throw e;
+    }
   }
 
   // ---------- checks: each character of a level exactly once ----------
@@ -87,7 +92,7 @@
   function printUrl(kind) {
     const list = ordered(), all = list.map(g => g.chars).join('');
     if (kind === 1) return `print.html?chars=${encodeURIComponent(all)}`;
-    const title = list.map(g => g.name).join('、');
+    const title = list.length === 1 ? list[0].name : '汉字练习';   // many names would not fit the page
     return `practice.html?chars=${encodeURIComponent(all)}&title=${encodeURIComponent(title)}`;
   }
 

@@ -117,7 +117,7 @@ async function main() {
     if (!chars) { console.log(`${g.id}: no characters to print, skipped`); continue; }
 
     // template 1
-    const sheets = Draw.customSheets(data, chars);
+    const sheets = Draw.customSheets(data, chars, undefined, g.id);   // the group's own code, not HZX
     const pages = Draw.pages(data, sheets);
     await page.setContent(kangarooHtml(g.name, pages));
     const kangaroo = `${g.id}-kangaroo.pdf`;

@@ -159,10 +159,15 @@
   const cnLabel = id => (String(id)[0] === 'G' ? '分级' + ['零', '一', '二', '三', '四', '五'][Number(String(id).slice(1))] : '第' + ['零', '一', '二', '三', '四', '五'][Number(id)] + '级');
   const sheetsOf = (data, levelId, script) => toSheets(data, [...data.levels.find(l => l.id === levelId).chars], `HZ${levelId}`, n => `会写字 · ${cnLabel(levelId)} · 第${n}张`, script);
   // sheets for any characters the data has
-  const customSheets = (data, chars, script) => toSheets(data, [...chars].filter(ch => data.chars[ch]), "HZX", (n, list) => "会写字 · " + list.slice(0, 8).join("") + (list.length > 8 ? "…" : ""), script);
+  const customSheets = (data, chars, script, code) => {
+    const shown = ch => view(data, script).chars[ch].ch || ch;   // the title names the characters as printed
+    return toSheets(data, [...chars].filter(ch => data.chars[ch]), code || "HZX", (n, list) => "会写字 · " + list.slice(0, 8).map(shown).join("") + (list.length > 8 ? "…" : ""), script);
+  };
   // the fun line at the foot of each page: the sheet's own saying, else one from the bank
   function saying(data, sheet) {
-    const s = (data.sayings && data.sayings.sheets[sheet.code.replace(/-T$/, '')]) || (data.sayings && data.sayings.bank[0]);
+    const code = sheet.code.replace(/-T$/, ''), all = data.sayings;
+    // a sheet without its own saying (a picked set) takes one from the bank by its code, so sheets differ
+    const s = all && (all.sheets[code] || all.bank[[...code].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 100003, 7) % all.bank.length]);
     if (!s) return "";
     return text(LEFT, 1062, s.zh, { size: 19, weight: 700 }) + (options.english ? text(LEFT, 1084, s.en, { size: 13, fill: "#333" }) : "");
   }

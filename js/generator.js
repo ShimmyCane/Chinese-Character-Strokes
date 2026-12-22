@@ -11,7 +11,12 @@
   // the characters of a set, in order, unique, and the ones with stroke data
   const charsOf = g => [...new Set([...g.chars].filter(ch => /[\u3400-\u4dbf\u4e00-\u9fff]/.test(ch)))];
   // the simplified keys of a set's characters that have data (the traditional forms are keyed the same way)
-  const usable = g => charsOf(g).filter(ch => data.chars[ch]);
+  // (a traditional character typed into a set counts as its simplified one)
+  const fromTrad = new Map(Object.entries(data.trad || {}).map(([k, r]) => [r.ch, k]));
+  const keyOf = ch => (data.chars[ch] ? ch : fromTrad.get(ch));
+  const usable = g => [...new Set(charsOf(g).map(keyOf).filter(Boolean))];
+  const unknown = g => charsOf(g).filter(ch => !keyOf(ch));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // the character as printed: simplified, or the traditional form
   const fmt = () => document.querySelector('input[name=fmt]:checked').value;
   const script = () => document.querySelector('input[name=script]:checked').value;
@@ -22,8 +27,7 @@
 
   // A: sheets for one set, coded by the set (so each set's sheets are its own)
   function sheetsA(g, sc) {
-    const base = Draw.customSheets(data, usable(g), sc);   // the script's view is applied inside the drawing
-    return base.map((s, i) => ({ ...s, code: `${g.id}-${String(i + 1).padStart(2, '0')}` }));
+    return Draw.customSheets(data, usable(g), sc, g.id);   // the script's view is applied inside the drawing
   }
   // pages for a set: A pages from its sheets, B pages from the school document
   function pageCount(g) {
@@ -35,15 +39,16 @@
   function renderSets() {
     $('sets').innerHTML = S.groups.map(g => {
       const n = usable(g).length, p = pageCount(g);
-      return `<label class="set"><input type="checkbox" value="${g.id}"${S.pick.has(g.id) ? ' checked' : ''}>` +
-        `<span><b>${g.name}</b><small>${n} 字 · ${p} 页</small></span></label>`;
+      const miss = unknown(g);
+      return `<label class="set"><input type="checkbox" value="${esc(g.id)}"${S.pick.has(g.id) ? ' checked' : ''}>` +
+        `<span><b>${esc(g.name)}</b><small>${n} 字 · ${p} 页${miss.length ? `<br>没有数据，略去：${esc(miss.join(''))}` : ''}</small></span></label>`;
     }).join('');
     const lv = [...new Set(S.groups.map(g => g.level))];
     $('levelBtns').innerHTML = lv.map(l => `<button class="btn quiet" type="button" data-level="${l}">第${l}级</button>`).join(' ');
     summary();
   }
   function summary() {
-    const picked = S.groups.filter(g => S.pick.has(g.id));
+    const picked = S.groups.filter(g => S.pick.has(g.id) && usable(g).length);   // empty sets print nothing
     const pages = picked.reduce((sum, g) => sum + pageCount(g), 0);
     $('sum').textContent = picked.length
       ? `已选 ${picked.length} 组 · 共 ${pages} 页${fmt() === 'A' ? '（每张正反两页）' : '（每页一张，单面打印）'}`
@@ -56,7 +61,7 @@
     const sc = script(), english = $('english').checked;
     Draw.options.english = english;
     Draw.options.ghost = $('ghost').checked && fmt() === 'A';
-    const picked = S.groups.filter(g => S.pick.has(g.id));
+    const picked = S.groups.filter(g => S.pick.has(g.id) && usable(g).length);
     if (fmt() === 'A') {
       const svgs = picked.flatMap(g => Draw.pages(dataFor(sc), sheetsA(g, sc)));
       return svgs.map(svg => `<div class="print-sheet">${svg}</div>`).join('');
@@ -74,16 +79,23 @@
     return sheets.map(s => s.pages).join('');
   }
 
-  function print() {
+  // The sheets go in #printArea, which only shows on paper; body.sheets says "print those, not the page".
+  function fill() {
     const html = build();
-    if (!html) { status('没有可打印的页。', true); return; }
     $('printArea').innerHTML = html;
-    $('printArea').style.display = 'block';
-    const done = () => { $('printArea').style.display = 'none'; };
-    window.addEventListener('afterprint', done, { once: true });
+    document.body.classList.toggle('sheets', !!html);
+    return html;
+  }
+  function print() {
+    if (!fill()) { status('没有可打印的页。', true); return; }
+    status('');
     const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     fonts.then(() => setTimeout(() => window.print(), 150));
   }
+  // the browser's own Print: the chosen sheets when this tab is showing, else the page as it is
+  window.addEventListener('beforeprint', () => {
+    if ($('make') && $('make').hidden) document.body.classList.remove('sheets'); else fill();
+  });
 
   // wiring
   document.addEventListener('change', e => {
@@ -108,6 +120,8 @@
       const saved = JSON.parse(localStorage.getItem('zhbh.groups'));
       if (saved && Array.isArray(saved.groups)) { S.groups = saved.groups; return; }
     } catch (e) { /* nothing saved */ }
+    const built = (globalThis.LIBRARY && globalThis.LIBRARY.groups) || globalThis.HZ_GROUPS;   // works from a file too
+    if (built) { S.groups = built; return; }
     const res = await fetch('data/groups.json', { cache: 'no-store' });
     S.groups = (await res.json()).groups;
   }
