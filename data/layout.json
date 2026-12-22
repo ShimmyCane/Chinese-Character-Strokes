@@ -1,0 +1,13 @@
+{
+  "about": "The school practice layout (practice.html, print/groups school PDFs). Change a value here, then run node tools/build_layout.js; it writes js/practice-layout.js, which js/practice-draw.js reads.",
+  "colors": { "green": "#2f7a52", "red": "#c0452f", "blue": "#3a62a8", "ink": "#22262b", "grey": "#a3a6aa" },
+  "traceBoxes": [0, 1, 2, 4, 5],
+  "perPage": 5,
+  "wordsPerPage": 6,
+  "box": 60,
+  "strip": 29,
+  "wordBox": 55,
+  "halo": 62,
+  "haloWidth": 17,
+  "font": "assets/fonts/wenkai-subset.woff2"
+}

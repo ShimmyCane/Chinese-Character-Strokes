@@ -16,7 +16,10 @@
   const get = (k, d) => { try { const v = localStorage.getItem('zhbh.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem('zhbh.' + k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } };
 
-  const S = { level: data.levels[0].id, sheet: null, ch: '' };
+  const S = { level: data.levels[0].id, sheet: null, ch: '', script: get('script', 'simplified') };
+  // the same setting as the game (zhbh.script): simplified unless traditional is chosen
+  const cdata = ch => (S.script === 'traditional' && data.trad && data.trad[ch]) || data.chars[ch];
+  const glyph = ch => (cdata(ch) && cdata(ch).ch) || ch;
   const levelOf = ch => data.levels.find(l => l.chars.includes(ch));
 
   // ---------- read aloud: Mandarin, never a Cantonese voice ----------
@@ -130,7 +133,7 @@
 
   // ---------- the sheet ----------
   const cache = {};
-  const sheetsFor = id => cache[id] || (cache[id] = Draw.sheetsOf(data, id));
+  const sheetsFor = id => cache[id + '|' + S.script] || (cache[id + '|' + S.script] = Draw.sheetsOf(data, id, S.script));
   const sheets = () => sheetsFor(S.level);
   const inks = [];
   function drawSheet() {
@@ -161,13 +164,14 @@
     $('levels').innerHTML = data.levels.map(l => `<button class="btn${l.id === S.level ? '' : ' quiet'}" data-level="${l.id}" type="button">${Draw.label(l.id)} · ${l.name}</button>`).join('');
     const chars = [...data.levels.find(l => l.id === S.level).chars];
     const here = sheets()[S.sheet].chars;
-    $('chars').innerHTML = chars.map(ch => `<button type="button" data-ch="${ch}" class="${ch === S.ch ? 'on' : ''}${here.includes(ch) ? ' here' : ''}">${ch}</button>`).join('');
+    $('chars').innerHTML = chars.map(ch => `<button type="button" data-ch="${ch}" class="${ch === S.ch ? 'on' : ''}${here.includes(ch) ? ' here' : ''}">${glyph(ch)}</button>`).join('');
+    $('scripts').querySelectorAll('[data-script]').forEach(b => b.classList.toggle('on', b.dataset.script === S.script));
     // the list scrolls in its own box: bring the character into view without moving the page
     const box = $('chars'), on = box.querySelector('.on');
     if (on && (on.offsetTop < box.scrollTop || on.offsetTop + on.offsetHeight > box.scrollTop + box.clientHeight)) box.scrollTop = on.offsetTop - box.clientHeight / 2;
   }
   function select(ch, keepSheet, levelId) {
-    const level = data.levels.find(l => l.id === levelId) || levelOf(ch), c = data.chars[ch];
+    const level = data.levels.find(l => l.id === levelId) || levelOf(ch), c = cdata(ch);
     if (!level || !c) return;
     const changed = level.id !== S.level || S.sheet === null;
     const sheet = sheetsFor(level.id).findIndex(s => s.chars.includes(ch));
@@ -176,9 +180,13 @@
     stop();
     A.c = c; A.i = 0; A.t = 0; A.stopAfter = null;
     buildBoard();
-    $('py').textContent = `${ch}　${c.py}`;
+    $('py').textContent = `${glyph(ch)}　${c.py}`;
     $('meta').textContent = `部首 ${c.rad} · ${c.strokes.length} 画 · ${c.struct}结构${c.words.length ? ' · 组词 ' + c.words.join('、') : ''}`;
     $('tip').textContent = c.tip ? `写法：${c.tip}` : '';
+    // the longer story behind the word (data/blurbs.json), when there is one
+    const bl = window.BLURBS && window.BLURBS.chars[ch];
+    $('story').hidden = !bl;
+    $('story').innerHTML = bl ? `<b>${bl.kind === 'everyday' ? '小故事' : '故事'}</b>　${bl.story}${bl.source ? `<small>出处：${bl.source}</small>` : ''}` : '';
     renderPicker();
     if (newSheet && !keepSheet) drawSheet();
     else if (window.AppNotes) AppNotes.setContext({ item: ch, label: `#LK-${sheets()[sheet].code} · ${ch}` });
@@ -210,6 +218,13 @@
     select([...level.chars][0], false, level.id);
   });
   $('chars').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) select(b.dataset.ch, false, S.level); });
+  // simplified or traditional: the whole worksheet changes (its sheets, titles and printed pages)
+  $('scripts').addEventListener('click', e => {
+    const b = e.target.closest('[data-script]'); if (!b || b.dataset.script === S.script) return;
+    S.script = b.dataset.script; set('script', S.script);
+    S.sheet = null;   // a different script has its own rows, so the sheet is found again
+    select(S.ch || [...data.levels[0].chars][0], false, S.level);
+  });
   document.querySelector('.two').addEventListener('click', e => {
     const g = e.target.closest('g[data-ch]'); if (!g) return;
     select(g.dataset.ch, true, S.level);
@@ -227,6 +242,24 @@
   $('next').addEventListener('click', () => turn(1));
   $('print').addEventListener('click', () => printPages([sheets()[S.sheet]]));
   $('printLevel').addEventListener('click', () => printPages(sheets()));
+  // the other layout: the school practice page, with this sheet's (or the level's) characters in the sheet's script
+  const otherUrl = (list, title) => {
+    const chars = list.flatMap(s => s.chars).map(glyph).join('');
+    return `practice.html?chars=${encodeURIComponent(chars)}&title=${encodeURIComponent(title)}&script=${S.script}`;
+  };
+  $('printOther').addEventListener('click', () => { const s = sheets()[S.sheet]; window.open(otherUrl([s], s.title), '_blank'); });
+  $('printOtherLevel').addEventListener('click', () => { const l = data.levels.find(x => x.id === S.level); window.open(otherUrl(sheets(), `${Draw.label(S.level)} · ${l.name}`), '_blank'); });
+  // options for the printed pages: the English line (off) and the 25% ghost in empty boxes (off)
+  Draw.options.english = !!get('optEnglish', false);
+  Draw.options.ghost = !!get('optGhost', false);
+  $('optEnglish').checked = Draw.options.english;
+  $('optGhost').checked = Draw.options.ghost;
+  const optChange = (key, id) => $(id).addEventListener('change', e => {
+    Draw.options[key] = e.target.checked; set(id === 'optEnglish' ? 'optEnglish' : 'optGhost', e.target.checked);
+    drawSheet();
+  });
+  optChange('english', 'optEnglish');
+  optChange('ghost', 'optGhost');
   $('flip').value = get('flip', 'long');
   $('flip').addEventListener('change', e => set('flip', e.target.value));
   // Drawing on the sheet: off by default so taps reach the characters. Strokes are not printed or stored.
@@ -249,6 +282,8 @@
 
   const params = new URLSearchParams(location.search);
   const code = params.get('code');
+  if (code && /-T$/.test(code)) S.script = 'traditional';   // a link to a traditional sheet shows it in traditional
+  Object.keys(cache).forEach(k => delete cache[k]);
   const wanted = data.levels.flatMap(l => sheetsFor(l.id).map(s => ({ level: l.id, sheet: s }))).find(x => x.sheet.code === code);
   if (params.get('view') === 'print') {   // just the two pages: to print, or to show inside another page
     document.body.classList.add('print-view');

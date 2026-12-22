@@ -89,3 +89,8 @@ select { min-height: 44px; font: 15px var(--ui); border: 1px solid var(--line); 
   .print-sheet svg { display: block; width: 8.5in; height: 11in; }
   .rot180 svg { transform: rotate(180deg); }
 }
+
+/* the longer story behind a character (data/blurbs.json) */
+.story { margin: 10px 0 0; padding: 12px 14px; border-left: 4px solid var(--ink, #3b3248); background: #fffdf7; font-size: 16px; line-height: 1.7; }
+.story small { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+.story b { font-weight: 700; margin-right: 4px; }

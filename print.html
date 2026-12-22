@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/sheet.css">
+<style>
+  /* print.html only: the pages on screen (scaled to fit), and the same pages on paper */
+  @media screen {
+    body { background: #777; }
+    #printArea { display: block; }
+    .print-sheet { width: min(8.5in, 100%); margin: 0 auto 12px; background: #fff; }
+    .print-sheet svg { display: block; width: 100%; height: auto; }
+  }
+</style>
+<title>Learning Chinese strokes as kangaroos · 会写字 · 打印</title>
+</head>
+<body>
+<header class="top">
+  <h1 class="title">Learning Chinese strokes as kangaroos <small>会写字 · 打印</small></h1>
+  <div class="row">
+    <a class="btn quiet" href="./groups.html">← 分组</a>
+    <button class="btn" id="print" type="button">🖨️ 打印（双面，长边翻页）</button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="muted" id="info"></p>
+  <pre class="errors" id="errors" hidden></pre>
+</main>
+<div id="printArea"></div>
+<script src="data/sheets.js"></script>
+<script src="js/sheet-draw.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const data = window.HZ_SHEETS, Draw = window.HZDraw;
+  const fail = msg => { $('errors').hidden = false; $('errors').textContent += msg + '\n'; };
+  if (!data || !Draw) { fail('没有资料 (data/sheets.js 或 js/sheet-draw.js)'); return; }
+
+  const chars = [...(new URLSearchParams(location.search).get('chars') || '')].filter(c => !/\s/.test(c));
+  const missing = [...new Set(chars.filter(c => !data.chars[c]))];   // no stroke data: left out
+  const sheets = Draw.customSheets(data, chars.join(''));
+  const pages = Draw.pages(data, sheets);
+  $('printArea').innerHTML = pages.map(svg => `<div class="print-sheet">${svg}</div>`).join('');
+  $('info').textContent = sheets.length
+    ? `${chars.length - chars.filter(c => !data.chars[c]).length} 字 · ${sheets.length} 张纸 · ${pages.length} 页`
+    : '';
+  if (missing.length) fail('没有笔顺资料，已略去：' + missing.join('、'));
+  if (!sheets.length) fail('没有可以打印的字。');
+  $('print').disabled = !sheets.length;
+  $('print').addEventListener('click', () => window.print());
+})();
+</script>
+</body>
+</html>
