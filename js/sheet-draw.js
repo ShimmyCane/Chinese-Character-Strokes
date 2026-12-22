@@ -82,13 +82,18 @@
     };
   }
 
+  // ---------- options (set by the page; the defaults are the printed defaults) ----------
+  //   english: show the English line under the blurb (off by default)
+  //   ghost:   the character drawn at 25% in every empty box, to trace from (off by default)
+  const options = { english: false, ghost: false };
+
   // ---------- page parts ----------
   function head(code, side, title, blank) {
-    return text(LEFT, 40, `${NAME} #LK-${code} · ${side === 1 ? "front" : "back"}`, { size: 19, weight: 700 })
-      + text(RIGHT, 40, "Name ____________", { size: 18, anchor: "end" })
+    return text(LEFT, 40, `Writing Chinese Worksheet #LK-${code} · ${side === 1 ? "正面" : "背面"}`, { size: 19, weight: 700 })
+      + text(RIGHT, 40, "姓名 ____________", { size: 18, anchor: "end" })
       + kangaroo(52, 88, 40)
       + text(82, 80, title, { size: 22, weight: 700 })
-      + text(RIGHT, 80, blank ? "写一写你喜欢的字。Write any characters you like." : "看笔顺，自己写。Follow the strokes, then write.", { size: 13, anchor: "end", fill: "#333" });
+      + text(RIGHT, 80, blank ? "写一写你喜欢的字。" : "看笔顺，自己写。", { size: 13, anchor: "end", fill: "#333" });
   }
   // one character: a thin label (the character, pinyin, two words), then its rows of boxes
   function block(data, ch, rows, y) {
@@ -97,6 +102,12 @@
     if (c.words.length) o += text(RIGHT - 2, y + 13, c.words.join("　"), { size: 14, anchor: "end", fill: "#444" });
     o += g.guides;
     c.strokes.forEach((d, k) => { o += step(c, k, LEFT + (k % COLS) * CELL + pad, top + Math.floor(k / COLS) * CELL + pad, CELL - 2 * pad); });
+    if (options.ghost) {   // the rest of the boxes: the character at 25%, to trace from
+      for (let k = c.strokes.length; k < rows * COLS; k++) {
+        const x = LEFT + (k % COLS) * CELL + pad, yy = top + Math.floor(k / COLS) * CELL + pad;
+        o += `<g opacity="0.25">` + `<g transform="${place(x, yy, CELL - 2 * pad)}">${paths(c.strokes, INK)}</g></g>`;
+      }
+    }
     o += g.lines;
     o += `<rect x="${LEFT}" y="${f(y)}" width="${COLS * CELL}" height="${f(LABEL + rows * CELL)}" fill="transparent"/>`;   // a tap plays it on screen
     return `<g data-ch="${esc(ch)}">${o}</g>`;
@@ -145,14 +156,15 @@
     return out;
   }
   const label = id => (String(id)[0] === 'G' ? 'Graded ' + String(id).slice(1) : 'Level ' + id);
-  const sheetsOf = (data, levelId, script) => toSheets(data, [...data.levels.find(l => l.id === levelId).chars], `HZ${levelId}`, n => `会写字 · ${label(levelId)} · Sheet ${n}`, script);
+  const cnLabel = id => (String(id)[0] === 'G' ? '分级' + ['零', '一', '二', '三', '四', '五'][Number(String(id).slice(1))] : '第' + ['零', '一', '二', '三', '四', '五'][Number(id)] + '级');
+  const sheetsOf = (data, levelId, script) => toSheets(data, [...data.levels.find(l => l.id === levelId).chars], `HZ${levelId}`, n => `会写字 · ${cnLabel(levelId)} · 第${n}张`, script);
   // sheets for any characters the data has
   const customSheets = (data, chars, script) => toSheets(data, [...chars].filter(ch => data.chars[ch]), "HZX", (n, list) => "会写字 · " + list.slice(0, 8).join("") + (list.length > 8 ? "…" : ""), script);
   // the fun line at the foot of each page: the sheet's own saying, else one from the bank
   function saying(data, sheet) {
     const s = (data.sayings && data.sayings.sheets[sheet.code.replace(/-T$/, '')]) || (data.sayings && data.sayings.bank[0]);
     if (!s) return "";
-    return text(LEFT, 1062, s.zh, { size: 19, weight: 700 }) + text(LEFT, 1084, s.en, { size: 13, fill: "#333" });
+    return text(LEFT, 1062, s.zh, { size: 19, weight: 700 }) + (options.english ? text(LEFT, 1084, s.en, { size: 13, fill: "#333" }) : "");
   }
   function page(data0, sheet, side) {   // side 1 = front, 2 = back
     seed = 7 + side;
@@ -169,7 +181,7 @@ ${saying(data, sheet)}
   const pages = (data, sheets) => sheets.flatMap(s => [page(data, s, 1), page(data, s, 2)]);
   // the sheets of a level in one script, with the script's own rows
 
-  const api = { rowsFor, paginate, label, view, SCRIPT_NAME, sheetsOf, customSheets, page, pages };
+  const api = { rowsFor, paginate, label, view, SCRIPT_NAME, sheetsOf, customSheets, page, pages, options };
   root.HZDraw = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

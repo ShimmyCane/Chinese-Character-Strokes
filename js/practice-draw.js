@@ -154,6 +154,12 @@
     return out.slice(0, WORDS_PER_PAGE);
   }
 
+  // the blurb at the foot of a page: the Chinese line; the English under it only when asked for (off by default)
+  function blurbHtml(b, english) {
+    if (!b) return "";
+    return `<p style="margin:0;text-align:center;font-size:18px;line-height:24px">${esc(b.zh)}` +
+      (english ? `<br><span style="font-size:12px;color:${INK}">${esc(b.en)}</span>` : "") + `</p>`;
+  }
   function sheetHtml(chunk, idx, opts, first, last, ctx) {
     const rows = chunk.map(c => charRow(c, ctx)).join("");
     const words = practiceWords(chunk, ctx).map(w => wordBox(w, ctx)).join("");
@@ -168,6 +174,7 @@
       `<section style="display:flex;flex-direction:column;gap:8px">` +
       `<h2 style="margin:0;font-size:20px;line-height:24px;font-weight:400">词语练习</h2>` +
       `<div style="display:flex;justify-content:space-between">${words}</div></section>` +
+      blurbHtml(opts.blurb, opts.english) +
       `<footer style="text-align:center;font-size:15px;line-height:16px;color:${GREEN}">${idx}</footer>` +
       `</div>`;
   }
@@ -180,7 +187,10 @@
       level: opts.level || "",
       start: Number.isFinite(Number(opts.start)) && Number(opts.start) >= 1 ? Math.floor(Number(opts.start)) : 1,
       fontUrl: opts.fontUrl || DEFAULT_FONT,
+      english: !!opts.english,
     };
+    // one blurb a page from the bank (data/sayings.json), in turn, unless the caller gives one
+    const bank = (data.sayings && data.sayings.bank) || [];
     const list = typeof chars === "string" ? Array.from(chars) : Array.from(chars || []);
     if (!list.length) throw new Error("HZPractice.document: no characters");
     const missing = list.filter(ch => !hasStrokes(data, ch));
@@ -206,7 +216,8 @@
         };
       });
       const first = o.start + s, last = first + chunk.length - 1;
-      pages.push(sheetHtml(chunk, pages.length + 1, o, first, last, ctx));
+      const blurb = opts.blurb || (bank.length ? bank[pages.length % bank.length] : null);
+      pages.push(sheetHtml(chunk, pages.length + 1, Object.assign({}, o, { blurb }), first, last, ctx));
     }
 
     const css = `@font-face{font-family:'WenKai Sheet';src:url("${esc(o.fontUrl)}") format('woff2')}` +

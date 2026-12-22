@@ -48,6 +48,7 @@
     <textarea id="chars" spellcheck="false" aria-label="汉字" placeholder="例如：两个大人了蝶工方文本石金朋友叔娃"></textarea>
     <div class="opts">
       <label>标题<input id="title" type="text" value="汉字练习"></label>
+      <label><input id="english" type="checkbox"> 显示英文</label>
       <label>级别<input id="level" type="text" placeholder="例如 第5级"></label>
       <label>起始编号<input id="start" type="number" min="1" value="1"></label>
     </div>
@@ -122,6 +123,7 @@
         title: titleEl.value.trim() || "汉字练习",
         level: levelEl.value.trim(),
         start: Number(startEl.value) || 1,
+        english: $("english").checked,
       });
       const doc = new DOMParser().parseFromString(html, "text/html");
       sheetCss.textContent = doc.querySelector("style").textContent;
