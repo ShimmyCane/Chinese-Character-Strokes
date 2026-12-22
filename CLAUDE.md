@@ -16,6 +16,12 @@ Weekly upload (the one file to edit):
 - Run `node tools/test_data.js` (checks one character per item, pinyin, no repeats in a batch, and stroke data for every character).
 - If a new character is added, run `python3 tools/build_font.py path/to/lxgw-wenkai-webfont/files` so the big character uses the Kai font (`tools/build_font.py` needs `pip install fonttools brotli`).
 
+Worksheets (`sheet.html`, Learning Kangaroo look): animated 笔顺 and two-sided 会写字 pages, four characters a side, eight boxes each. Levels 1 and 2 are the Sudoku game's (60 each).
+- Edit `data/levels.json`, then `node tools/build_sheets.js <node_modules>` (packages listed in its header), `python3 tools/build_font.py ...`, `node tools/test_sheets.js`.
+- `node tools/make_worksheets.js` writes print-ready pages to `out/` (not committed). `--level`, `--sheet`, `--chars`, `--pdf`.
+- Stroke rules, sources and the name fixes: `research/stroke-order.md`.
+- These pages are simplified, like the school sheet and the Sudoku levels (an exception to the traditional rule below).
+
 Project rules:
 - Characters come from the worksheet photos only (traditional). Readings are checked by Jimmy before they go in.
 - All page text is traditional Chinese.

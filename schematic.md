@@ -30,6 +30,12 @@ A kids' iPad game for the characters on the weekly 中文 worksheet. The child s
 - 1 star: more misses or hints, or the answer was shown.
 - Stored per character on the device (local storage, in try/catch). ⚙️ can clear them.
 
+## Worksheets (sheet.html)
+- Asked for: see 两 with its stroke order animated, on a page that looks and prints like the Learning Kangaroo sheets; then worksheets for every character of Sudoku levels 1 and 2, made by a script.
+- Page: level and character pickers; a 米字格 board that animates the strokes (play, pause, one stroke, back, speed, stroke names, 读音); the sheet's two sides; print this sheet or the whole level; draw, timer, flag (saved as a note).
+- Sheet: school 会写字 layout. Per character: pinyin, 部首, 笔画, 结构, 形近字, 笔顺 one stroke at a time, eight boxes (描3 临1 描2 临2), 写法, 组词, 造句. 8 two-sided sheets a level; the last back is free boxes.
+- Files: `data/levels.json` (edit), `data/sheets.js` (generated), `js/sheet-draw.js` (pages, shared with `tools/make_worksheets.js`), `js/sheet.js`, `css/sheet.css`.
+
 ## Feedback notes
 "給我們的改進意見" in ⚙️, built from `02 Refs/Skills/feedback_notes.md`. Each note is saved with the date tab and character it is about. Notes stay on the device and are never sent anywhere.
 
