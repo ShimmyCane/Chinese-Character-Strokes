@@ -1,12 +1,12 @@
 """Build assets/fonts/wenkai-subset.woff2: a small LXGW WenKai (霞鹜文楷, a Kai-style calligraphy font)
-holding only the characters this page shows (the weekly batches, plus the title and cheer text),
+holding only the characters the pages show (the weekly batches, the worksheets, plus the title and cheer text),
 so it works offline and looks the same on every iPad.
 
 Needs: pip install fonttools brotli
 Get the font slices once:  npm pack lxgw-wenkai-webfont && tar xzf lxgw-wenkai-webfont-*.tgz
 Run from the project folder:  python3 tools/build_font.py path/to/lxgw-wenkai-webfont/files
 """
-import glob, json, logging, os, sys, tempfile
+import glob, json, logging, os, re, sys, tempfile
 from fontTools import subset, merge
 from fontTools.ttLib import TTFont
 
@@ -16,12 +16,20 @@ ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'assets', 'fonts', 'wenkai-subset.woff2')
 # Characters in the page itself that use the Kai font (title, tab, celebration text) plus punctuation.
 UI_CHARS = '中文筆畫第課太棒了！寫完答案好下一個字'
+# The worksheets: every Chinese character in these files.
+SHEET_FILES = ['data/levels.json', 'js/sheet-draw.js', 'js/sheet.js', 'sheet.html']
+CJK = re.compile(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]')
 
 
 def needed_chars():
     src = json.load(open(os.path.join(ROOT, 'data', 'batches.json'), encoding='utf-8'))
     chars = {i['ch'] for b in src['batches'] for i in b['items']}
-    return sorted(chars | set(UI_CHARS))
+    for name in SHEET_FILES:
+        path = os.path.join(ROOT, name)
+        if os.path.exists(path):
+            chars |= set(CJK.findall(open(path, encoding='utf-8').read()))
+    # stroke names spoken and shown by the worksheet page
+    return sorted(chars | set(UI_CHARS) | set('横竖撇点捺提折钩弯斜卧') | set('“”—…·'))
 
 
 def main():

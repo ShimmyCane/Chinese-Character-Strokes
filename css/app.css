@@ -29,3 +29,4 @@
 #familyForm input {
   min-height: 48px; font: 500 17px var(--ui); border: var(--line); border-radius: 12px; padding: 0 12px; background: #fff;
 }
+.sheetLink { color: var(--ink); text-decoration: none; }

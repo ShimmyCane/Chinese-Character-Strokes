@@ -16,6 +16,14 @@ Weekly upload (the one file to edit):
 - Run `node tools/test_data.js` (checks one character per item, pinyin, no repeats in a batch, and stroke data for every character).
 - If a new character is added, run `python3 tools/build_font.py path/to/lxgw-wenkai-webfont/files` so the big character uses the Kai font (`tools/build_font.py` needs `pip install fonttools brotli`).
 
+Worksheets (`sheet.html`): animated 笔顺 and two-sided printable pages with a Learning Kangaroo header. Keep the pages minimal: a straight ruled grid, eight big boxes across, each box adds one stroke, then empty boxes for the child's own writing (16 boxes past 5 strokes). No school-workbook columns, tracing outlines or hand-drawn grid lines. Levels 1 to 5 are the Sudoku game's (60, 60, 60, 60, 70).
+- New characters: `node tools/build_sheets.js <node_modules> --add 婆医耳 --level 5` (or a JSON list; see its header), check the pinyin it prints, then `python3 tools/build_font.py ...` and `node tools/test_sheets.js`. Hand edits go in `data/levels.json`.
+- After any change to characters or pages, run `node tools/make_worksheets.js --publish` (needs Playwright) and commit what it writes: `print/*.pdf`, the library `print/index.html` (the page to print from) and `README.md`.
+- `node tools/make_worksheets.js` without it writes one-off pages to `out/` (not committed). `--level`, `--sheet`, `--chars`, `--pdf`.
+- Other apps (My Curiosities) read `worksheets.json`: each sheet's code, characters, pinyin and links (`sheet.html?code=HZ1-01`, add `&view=print` for just the two pages).
+- Stroke rules, sources and the name fixes: `research/stroke-order.md`.
+- These pages are simplified, like the school sheet and the Sudoku levels (an exception to the traditional rule below).
+
 Project rules:
 - Characters come from the worksheet photos only (traditional). Readings are checked by Jimmy before they go in.
 - All page text is traditional Chinese.

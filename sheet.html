@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/sheet.css">
+<title>Learning Kangaroo · 会写字</title>
+</head>
+<body>
+<header class="top">
+  <h1 class="title">Learning Kangaroo <small id="sub">会写字</small></h1>
+  <div class="row">
+    <a class="btn quiet" href="./print/index.html">🖨️ 全部练习纸</a>
+    <a class="btn quiet" href="./index.html">✏️ 描红游戏</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="row" id="levels"></div>
+  <div class="chars" id="chars"></div>
+
+  <!-- the animated stroke order (screen only) -->
+  <section class="panel anim">
+    <div class="paper board"><svg id="board" viewBox="0 0 1024 1024" role="img" aria-label="笔顺动画"></svg></div>
+    <div class="info">
+      <div class="py" id="py"></div>
+      <div class="meta" id="meta"></div>
+      <div class="now" id="now" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn quiet" id="back" type="button" aria-label="上一笔">⏮</button>
+        <button class="btn ok" id="play" type="button">▶ 笔顺</button>
+        <button class="btn quiet" id="step" type="button" aria-label="下一笔">⏭ 一笔</button>
+        <button class="btn quiet" id="say" type="button">🔊 读音</button>
+      </div>
+      <div class="row" id="speed" aria-label="动画速度">
+        <button class="tag" data-v="slow" type="button">慢</button>
+        <button class="tag" data-v="normal" type="button">中</button>
+        <button class="tag" data-v="fast" type="button">快</button>
+      </div>
+      <ol class="strokes" id="strokes"></ol>
+      <p class="muted" id="tip"></p>
+    </div>
+  </section>
+
+  <!-- Digital only: a time limit for the child on screen. -->
+  <div class="row" id="timerRow">
+    <button class="btn quiet" id="timerBtn" type="button">⏱ Start a 5-minute timer</button>
+    <span id="timerTxt" aria-live="polite"></span>
+  </div>
+  <div class="row">
+    <button class="btn quiet" id="prev" type="button" aria-label="上一张">◀</button>
+    <button class="btn" id="print" type="button">🖨️ Print this sheet (two-sided)</button>
+    <button class="btn quiet" id="printLevel" type="button">🖨️ Print the whole level</button>
+    <button class="btn quiet" id="next" type="button" aria-label="下一张">▶</button>
+    <label class="muted">Turn the page on the
+      <select id="flip"><option value="long">long edge</option><option value="short">short edge</option></select>
+    </label>
+    <button class="btn quiet" id="draw" type="button" aria-pressed="false">✏️ Draw</button>
+    <button class="btn quiet" id="clearDraw" type="button">Clear drawing</button>
+  </div>
+  <p class="muted">Tap a character’s row on the page to watch how it is written.</p>
+  <div class="two">
+    <div><h3>Front</h3><div class="paper" id="p1"></div></div>
+    <div><h3>Back</h3><div class="paper" id="p2"></div></div>
+  </div>
+
+  <div class="panel flag">
+    <h3>🚩 Flag this worksheet</h3>
+    <div class="row" id="reasons"></div>
+    <textarea id="noteText" rows="2" placeholder="哪里可以更好？ Which character, and what's wrong?"></textarea>
+    <div class="row">
+      <button class="btn quiet" id="noteSave" type="button">储存意见 Save</button>
+      <button class="btn quiet" id="noteCopy" type="button">复制意见 Copy</button>
+      <select id="noteFilter"><option value="open">未处理</option><option value="all">全部</option></select>
+    </div>
+    <ul id="noteList"></ul>
+    <p class="muted">Notes stay on this device, and also go to the family database when you are signed in on the game page.</p>
+  </div>
+  <pre class="errors" id="errors" hidden></pre>
+</main>
+<script src="data/sheets.js"></script>
+<script src="js/sheet-draw.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/family.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>
