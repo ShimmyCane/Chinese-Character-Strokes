@@ -19,16 +19,13 @@
   "use strict";
 
   // the colours and sizes of the script (keep in step with make_practice_sheet.py)
-  const GREEN = "#2f7a52", RED = "#c0452f", BLUE = "#3a62a8", INK = "#22262b", GREY = "#a3a6aa";
-  const TRACE_BOXES = new Set([0, 1, 2, 4, 5]);   // the nine practice boxes: these are traced, the rest are outlines
-  const PER_PAGE = 5;        // characters per page
-  const WORDS_PER_PAGE = 6;  // 词语练习 boxes per page
-  const BOX = 60;            // practice box size (px)
-  const TOP = 29;            // height of the stroke-order strip (px)
-  const WORD_BOX = 55;       // size of one character in 词语练习 (px)
-  const HALO = 62;           // how far the outline guide sits from the character (1024-unit box)
-  const HALO_W = 17;         // width of the outline guide line (1024-unit box)
-  const DEFAULT_FONT = "assets/fonts/wenkai-subset.woff2";
+  // the layout (sizes, colours): data/layout.json -> js/practice-layout.js (tools/build_layout.js)
+  const LAY = (typeof window !== "undefined" && window.PRACTICE_LAYOUT) || require("./practice-layout.js");
+  const { GREEN, RED, BLUE, INK, GREY } = { GREEN: LAY.colors.green, RED: LAY.colors.red, BLUE: LAY.colors.blue, INK: LAY.colors.ink, GREY: LAY.colors.grey };
+  const TRACE_BOXES = new Set(LAY.traceBoxes);
+  const PER_PAGE = LAY.perPage, WORDS_PER_PAGE = LAY.wordsPerPage, BOX = LAY.box, TOP = LAY.strip, WORD_BOX = LAY.wordBox;
+  const HALO = LAY.halo, HALO_W = LAY.haloWidth;
+  const DEFAULT_FONT = LAY.font;
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const num = n => String(Math.round(n * 1000) / 1000);
