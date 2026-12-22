@@ -1,0 +1,1423 @@
+{
+ "about": "Fun lines printed at the foot of each worksheet: one per sheet (by code), and a bank of extra ones (zh: simplified Chinese; en: English).",
+ "sheets": {
+  "HZ1-01": {
+   "zh": "一二三，数来数，十个手指头。",
+   "en": "One, two, three: count on, ten fingers on your hands."
+  },
+  "HZ1-02": {
+   "zh": "大山小山，白云天上飘。",
+   "en": "Big hills, small hills, white clouds float up high."
+  },
+  "HZ1-03": {
+   "zh": "小马小牛，小羊小兔，都是好朋友。",
+   "en": "Little horse, calf, lamb and rabbit are all good friends."
+  },
+  "HZ1-04": {
+   "zh": "小草在地上，树木慢慢长，小鸟来看看。",
+   "en": "Grass grows on the ground, trees grow slowly, birds come to look."
+  },
+  "HZ1-05": {
+   "zh": "小鸟会飞，小兔会跑会跳，快快乐乐。",
+   "en": "Birds fly, rabbits run and jump, and we are happy and quick."
+  },
+  "HZ1-06": {
+   "zh": "爸爸妈妈和我，是好的一家人。",
+   "en": "Dad, Mum and me: a good family."
+  },
+  "HZ2-01": {
+   "zh": "人口有几个？手心里数一数。",
+   "en": "How many people in your family? Count on your palm."
+  },
+  "HZ2-02": {
+   "zh": "出去玩，回家来，家里爷爷奶奶等你。",
+   "en": "Go out to play, come back home; grandpa and grandma wait for you."
+  },
+  "HZ2-03": {
+   "zh": "清水里有小鱼，坐下来听听它们玩。",
+   "en": "Clear water holds little fish; sit down and listen to them play."
+  },
+  "HZ2-04": {
+   "zh": "河水流到海，风吹雨雪，像一趟旅行。",
+   "en": "River water flows to the sea through wind, rain and snow."
+  },
+  "HZ2-05": {
+   "zh": "春天花开，夏天鱼游，秋天叶黄，冬天雪白。",
+   "en": "Spring flowers, summer fish, autumn leaves, winter snow."
+  },
+  "HZ2-06": {
+   "zh": "蝴蝶和蜜蜂，红花蓝花都爱。",
+   "en": "Butterflies and bees love red flowers and blue flowers too."
+  },
+  "HZ2-07": {
+   "zh": "绿叶美丽，花儿也美丽。",
+   "en": "Green leaves are lovely, and flowers are lovely too."
+  },
+  "HZ3-01": {
+   "zh": "一木成林，百千万棵树，数也数不完。",
+   "en": "One tree becomes a forest; hundreds of thousands, too many to count."
+  },
+  "HZ3-02": {
+   "zh": "早起的鸟儿，爱在森林里学习画画。",
+   "en": "The early bird loves to study and paint in the forest."
+  },
+  "HZ3-03": {
+   "zh": "老师前面走，哥哥姐姐弟弟后面跟。",
+   "en": "Teacher walks ahead; big brothers, sisters and little brothers follow."
+  },
+  "HZ3-04": {
+   "zh": "幼儿园里的小妹妹，爬上滑梯真快乐。",
+   "en": "The little sister at nursery climbs the slide and is so happy."
+  },
+  "HZ3-05": {
+   "zh": "想要做什么？说一说，写一写，做一做。",
+   "en": "What do you want to do? Say it, write it, then do it."
+  },
+  "HZ3-06": {
+   "zh": "小猫想一想，黄的黑的，都很可爱啊。",
+   "en": "The kitten thinks: yellow, black, both are so cute!"
+  },
+  "HZ3-07": {
+   "zh": "做完了吗？做完就好吧，得到一颗小星星。",
+   "en": "Done yet? Finish and you earn a little star."
+  },
+  "HZ4-01": {
+   "zh": "土里有宝贝，自己去找，力气要用对。",
+   "en": "Treasure is in the soil; go find it yourself, use your strength wisely."
+  },
+  "HZ4-02": {
+   "zh": "今年长了一岁，吃饱米面包瓜果，身体更好。",
+   "en": "I grew one year older; eating rice, bread and fruit makes the body strong."
+  },
+  "HZ4-03": {
+   "zh": "孩子们一笔一画写字，互相比一比。",
+   "en": "Children write characters stroke by stroke and compare them."
+  },
+  "HZ4-04": {
+   "zh": "会站、会走、会叫，一关过了我喜欢。",
+   "en": "Can stand, walk and call out; I love passing each level."
+  },
+  "HZ4-05": {
+   "zh": "不怕不怕，跟着明月走，青青草地亮堂堂。",
+   "en": "Don't be afraid; follow the bright moon over the green grass."
+  },
+  "HZ4-06": {
+   "zh": "东西借来要还，错了要认，这样真好。",
+   "en": "Return what you borrow, own up to mistakes; that is truly good."
+  },
+  "HZ4-07": {
+   "zh": "她也来了，还有我呢，大家一起玩。",
+   "en": "She came too, and me as well; let's all play together."
+  },
+  "HZ5-01": {
+   "zh": "我的好朋友，像石头一样结实，像金子一样宝贵。",
+   "en": "A good friend is as firm as stone and as precious as gold."
+  },
+  "HZ5-02": {
+   "zh": "耳朵听，眼睛看，蛙鸡鸭都在说话。",
+   "en": "Ears listen, eyes look; frogs, chickens and ducks are talking."
+  },
+  "HZ5-03": {
+   "zh": "苹果桃子小球笔灯，语文课上唱歌。",
+   "en": "Apple, peach, ball, pen, lamp: we sing in language class."
+  },
+  "HZ5-04": {
+   "zh": "声音从哪边来？问一问，时间会告诉你。",
+   "en": "Which side does the sound come from? Ask, and time will tell you."
+  },
+  "HZ5-05": {
+   "zh": "用心做事，动作慢慢变成习惯。",
+   "en": "Do things with care; actions slowly turn into habits."
+  },
+  "HZ5-06": {
+   "zh": "读书放一放，唱歌停一停，游戏数一数。",
+   "en": "Read, then rest; sing, then pause; play, then count."
+  },
+  "HZ5-07": {
+   "zh": "天空飘来一朵云，正反看都一样好。",
+   "en": "A cloud drifts across the sky; it looks good from any side."
+  },
+  "HZ5-08": {
+   "zh": "向南走，向北走，谁才是对的方向？",
+   "en": "Walk south, walk north: which way is the right direction?"
+  },
+  "HZ5-09": {
+   "zh": "学字就像爬山，一步一步就到顶。",
+   "en": "Learning characters is like climbing a hill: step by step you reach the top."
+  },
+  "HZG1-01": {
+   "zh": "一八二几九七十，数一数，我会算。",
+   "en": "One, eight, two, how many, nine, seven, ten: count, and I can do it."
+  },
+  "HZG1-02": {
+   "zh": "上下左右，前后中外边，我站在中间。",
+   "en": "Up, down, left, right, inside, outside: I stand in the middle."
+  },
+  "HZG1-03": {
+   "zh": "家里人真多：妈妈、爷爷、奶奶，还有弟弟。",
+   "en": "So many people at home: Mum, Grandpa, Grandma, and little brother."
+  },
+  "HZG1-04": {
+   "zh": "你我他，都是好朋友，手拉手，名字各不同。",
+   "en": "You, me and him: good friends holding hands, each with a different name."
+  },
+  "HZG1-05": {
+   "zh": "牙、头、耳、肚，身体各有名字，认一认，乐一乐。",
+   "en": "Teeth, head, ears, tummy: each body part has a name. Learn, then smile."
+  },
+  "HZG1-06": {
+   "zh": "记住马牛龙鸡龟，欢欢喜喜，尾巴摇。",
+   "en": "Remember horse, cow, dragon, chicken, turtle; wag your tail happily."
+  },
+  "HZG1-07": {
+   "zh": "禾叶竹豆花，山土火月天，太阳照大地。",
+   "en": "Rice, leaf, bamboo, bean, flower; hill, earth, fire, moon, sky; sun shines."
+  },
+  "HZG1-08": {
+   "zh": "木田玉石地，阳光沙云风，冰冰凉凉。",
+   "en": "Wood, field, jade, stone, ground; sun, sand, cloud, wind: cool ice."
+  },
+  "HZG1-09": {
+   "zh": "红瓜汁，白米饭，热汤冷水都好喝。",
+   "en": "Red melon juice, white rice, hot soup and cold water: all tasty."
+  },
+  "HZG1-10": {
+   "zh": "门户开，厅里灯亮，床上有布巾，衣服整齐。",
+   "en": "Doors open, the hall light is on; a cloth on the bed, neat clothes."
+  },
+  "HZG1-11": {
+   "zh": "书本、纸片、卡片，尺子伞包礼物，都是好伙伴。",
+   "en": "Books, paper, cards, rulers, umbrellas, bags and gifts: good friends all."
+  },
+  "HZG1-12": {
+   "zh": "老师让我写字，我想长大去飞。",
+   "en": "The teacher asks me to write; I dream of growing up and flying."
+  },
+  "HZG1-13": {
+   "zh": "用心听，闭上嘴，讲完话，动一动，回座位。",
+   "en": "Listen with care, close your mouth, talk, move, and return to your seat."
+  },
+  "HZG1-14": {
+   "zh": "交作业，考一考，买来吹泡泡，收好伸懒腰。",
+   "en": "Hand in work, take a test, buy and blow bubbles, then stretch."
+  },
+  "HZG1-15": {
+   "zh": "听一听，找一找，走一走，坐一坐，大人小孩都开心。",
+   "en": "Listen, look, walk, sit: grown-ups and children are all happy."
+  },
+  "HZG1-16": {
+   "zh": "又快又好，心安最重要。",
+   "en": "Fast and good, but a calm heart matters most."
+  },
+  "HZG1-17": {
+   "zh": "什么车跑得快，载我们去公园？",
+   "en": "What car runs fast and takes us to the park?"
+  },
+  "HZG1-18": {
+   "zh": "它也不说话，只用心听。",
+   "en": "It says nothing, but it listens with its whole heart."
+  },
+  "HZG2-01": {
+   "zh": "一支笔，千万字，一笔一划慢慢写。",
+   "en": "One pen, many characters, one stroke at a time."
+  },
+  "HZG2-02": {
+   "zh": "夜里钟声响，提醒我明天早起。",
+   "en": "The night bell rings, reminding me to wake early tomorrow."
+  },
+  "HZG2-03": {
+   "zh": "姐姐和妹妹，都是家里的小宝贝。",
+   "en": "Big and little sisters are the family's treasures."
+  },
+  "HZG2-04": {
+   "zh": "小朋友多运动，身体足，笑声多。",
+   "en": "Friends, move a lot, keep your body strong, and laugh."
+  },
+  "HZG2-05": {
+   "zh": "吃饱饭，好好休息，伤口很快就好。",
+   "en": "Eat your fill, rest well, and cuts heal quickly."
+  },
+  "HZG2-06": {
+   "zh": "刷牙洗手，干干净净，乖乖不忘。",
+   "en": "Brush your teeth and wash your hands; be clean, be good."
+  },
+  "HZG2-07": {
+   "zh": "小虫有壳，小羊有角，各有各的本领。",
+   "en": "Bugs have shells, sheep have horns; each has its own gift."
+  },
+  "HZG2-08": {
+   "zh": "小蚂蚁手拉手，团结力量大。",
+   "en": "Little ants hold hands; teamwork makes them strong."
+  },
+  "HZG2-09": {
+   "zh": "小芽破土而出，慢慢长成大树。",
+   "en": "A little sprout breaks the soil and grows into a tree."
+  },
+  "HZG2-10": {
+   "zh": "下雨后的泥坑里，映着一颗小星星。",
+   "en": "After rain, a little star shines in the muddy puddle."
+  },
+  "HZG2-11": {
+   "zh": "苹果甜，饺子香，你最喜欢哪种味道？",
+   "en": "Apples are sweet, dumplings smell good. Which do you like?"
+  },
+  "HZG2-12": {
+   "zh": "衣服叠好，杯子放好，房间就整齐。",
+   "en": "Fold your clothes and put your cup back; the room is tidy."
+  },
+  "HZG2-13": {
+   "zh": "每天学一页，学习也像玩一样好玩。",
+   "en": "Learn one page a day; learning can be as fun as play."
+  },
+  "HZG2-14": {
+   "zh": "看图画，听故事，图画里有好多事。",
+   "en": "Look at the picture; many stories live inside it."
+  },
+  "HZG2-15": {
+   "zh": "划一划，冲一冲，每个字都有自己的路。",
+   "en": "Draw a stroke, dash on; every character has its own path."
+  },
+  "HZG2-16": {
+   "zh": "扶一扶，抱一抱，朋友之间互相帮。",
+   "en": "Help a friend up, give a hug: friends help each other."
+  },
+  "HZG2-17": {
+   "zh": "拉拉手，拍拍手，大家一起去游泳。",
+   "en": "Hold hands, clap hands, and all go swimming together."
+  },
+  "HZG2-18": {
+   "zh": "多练习，多试试，成功就在前面。",
+   "en": "Practise often, try again; success waits ahead."
+  },
+  "HZG2-19": {
+   "zh": "举手看一看，拼拼贴贴，手工最有趣。",
+   "en": "Raise, look, piece together, stick on: crafts are fun."
+  },
+  "HZG2-20": {
+   "zh": "旧东西修一修，还能再用，不算坏。",
+   "en": "Mend an old thing and it can be used again; not broken."
+  },
+  "HZG2-21": {
+   "zh": "农场、商店和公园，你最喜欢去哪里？",
+   "en": "Farm, shop, or park: where do you most like to go?"
+  },
+  "HZG2-22": {
+   "zh": "有问题要多问，字要自己写，你会吗？",
+   "en": "Ask questions often; write your own characters. Can you?"
+  },
+  "HZG2-23": {
+   "zh": "说话之前，再想一想，那才好。",
+   "en": "Before you speak, think once more; then it is good."
+  },
+  "HZG3-01": {
+   "zh": "时间比钱更珍贵，每天都要用心过。",
+   "en": "Time is worth more than money; spend each day with care."
+  },
+  "HZG3-02": {
+   "zh": "有针没有线，每天走不停，不迟到。",
+   "en": "It has hands but no thread, never stops, never late."
+  },
+  "HZG3-03": {
+   "zh": "亲人的爱，像顶温暖的帽子。",
+   "en": "Family love is like a warm hat on your head."
+  },
+  "HZG3-04": {
+   "zh": "好邻居像伴侣，肩并肩一起走。",
+   "en": "A good neighbour is a companion; walk side by side."
+  },
+  "HZG3-05": {
+   "zh": "眉毛弯弯，眼睛亮亮，脸上带笑最好看。",
+   "en": "Curved brows, bright eyes; a smiling face looks best."
+  },
+  "HZG3-06": {
+   "zh": "多认识一点字，心里就少一点怕。",
+   "en": "Learn one more character and you fear a little less."
+  },
+  "HZG3-07": {
+   "zh": "兔子不急，慢慢跑，也能到终点。",
+   "en": "The rabbit is not in a hurry; slow and steady gets there."
+  },
+  "HZG3-08": {
+   "zh": "猫象猪，都爱松树苗，一起来浇水。",
+   "en": "Cat, elephant and pig all water the pine seedling."
+  },
+  "HZG3-09": {
+   "zh": "一枝花香，柳枝绿，光在岸边闪。",
+   "en": "A branch smells sweet, willow is green, light on the bank."
+  },
+  "HZG3-10": {
+   "zh": "雨后有彩虹，河边有树林。",
+   "en": "After the rain, a rainbow arches over the river."
+  },
+  "HZG3-11": {
+   "zh": "黄叶绿叶，炒菜香，饭后喝杯茶。",
+   "en": "Stir-fried dishes smell good; tea after the meal."
+  },
+  "HZG3-12": {
+   "zh": "小蛋住在盆里，等着小鸡出来。",
+   "en": "The little egg waits in its bowl for the chick to hatch."
+  },
+  "HZG3-13": {
+   "zh": "被子暖衫子香，穿好袜子去玩耍。",
+   "en": "Warm blanket, fresh shirt; put on socks and go play."
+  },
+  "HZG3-14": {
+   "zh": "书包袋里装句子，读一句，长一级。",
+   "en": "Pack sentences in your bag; read one, climb one level."
+  },
+  "HZG3-15": {
+   "zh": "笔在手，书在读，学校里有故事。",
+   "en": "Pen in hand, book in reading; school is full of stories."
+  },
+  "HZG3-16": {
+   "zh": "仔细观察，寻找答案，做完了自己夸一夸。",
+   "en": "Watch carefully, find the answer, then praise yourself."
+  },
+  "HZG3-17": {
+   "zh": "不吵不抢，排好队，大家都满意。",
+   "en": "No shouting, no grabbing; line up and everyone is happy."
+  },
+  "HZG3-18": {
+   "zh": "帮别人，给温暖，好心情会转到自己身上。",
+   "en": "Help others and give warmth; kindness comes back to you."
+  },
+  "HZG3-19": {
+   "zh": "倒了不哭，捡起来，拿起书笑一笑。",
+   "en": "Fall down, don't cry; pick yourself up, and smile."
+  },
+  "HZG3-20": {
+   "zh": "球掉下来，接住它，站稳不推挤。",
+   "en": "The ball drops; catch it, stand firm, and don't push."
+  },
+  "HZG3-21": {
+   "zh": "东西摆齐整，房间很美丽，心里也舒服。",
+   "en": "Things lined up neatly, a pretty room, a calm heart."
+  },
+  "HZG3-22": {
+   "zh": "直直的线，圆圆的圈，世界处处有形状。",
+   "en": "Straight lines and circles: shapes are everywhere."
+  },
+  "HZG3-23": {
+   "zh": "帮助别人，正直做事，就能成功。",
+   "en": "Help others and act honestly; success will follow."
+  },
+  "HZG3-24": {
+   "zh": "把它放好，每一样东西都有家。",
+   "en": "Put it back in its place; everything has a home."
+  },
+  "HZG3-25": {
+   "zh": "我的和你的，分享真好。",
+   "en": "Mine and yours: sharing makes everything better."
+  },
+  "HZG4-01": {
+   "zh": "春天花开，秋天果熟，每个季节都有好看的样子。",
+   "en": "Spring brings flowers, autumn brings fruit; every season is lovely."
+  },
+  "HZG4-02": {
+   "zh": "大家团结一条心，力量比拳头还大。",
+   "en": "Stand together as one, and your strength grows like a fist."
+  },
+  "HZG4-03": {
+   "zh": "勤洗手，身体好，干干净净真可爱。",
+   "en": "Wash hands often, stay healthy, and be clean and lovely."
+  },
+  "HZG4-04": {
+   "zh": "有奇怪的问题，就大胆去问吧。",
+   "en": "Got a strange question? Be brave and ask it!"
+  },
+  "HZG4-05": {
+   "zh": "勇敢的人不害怕，爱心多多朋友多。",
+   "en": "The brave aren't scared; a loving heart makes many friends."
+  },
+  "HZG4-06": {
+   "zh": "蚕宝宝吐丝，织出漂亮的衣服。",
+   "en": "The silkworm spins silk to weave beautiful clothes."
+  },
+  "HZG4-07": {
+   "zh": "先种下种子，根往下长，芽才往上冒。",
+   "en": "Plant a seed: roots grow down first, then the sprout pops up."
+  },
+  "HZG4-08": {
+   "zh": "海浪一波又一波，像大海在唱歌。",
+   "en": "Waves roll one after another, like the sea singing."
+  },
+  "HZG4-09": {
+   "zh": "天空是蓝的，夜晚是黑的，你最喜欢什么颜色？",
+   "en": "The sky is blue and night is black; what colour do you love?"
+  },
+  "HZG4-10": {
+   "zh": "桃子甜甜，饼干香香，小屋里笑声朗朗。",
+   "en": "Sweet peaches, warm baked treats, and laughter in the little house."
+  },
+  "HZG4-11": {
+   "zh": "家里有窗，有椅，有扇，夏天风凉凉。",
+   "en": "At home we have windows, chairs and fans for summer breezes."
+  },
+  "HZG4-12": {
+   "zh": "衣服穿好，帽子戴好，出门玩要带上笑。",
+   "en": "Dress up with hat and skirt, and take your smile outside."
+  },
+  "HZG4-13": {
+   "zh": "写作业用铅笔，写错了就改，一步一步学。",
+   "en": "Write with pencil, fix mistakes, and learn step by step."
+  },
+  "HZG4-14": {
+   "zh": "一点一点积累，能堆出一座大山。",
+   "en": "Little by little, you can build a mountain."
+  },
+  "HZG4-15": {
+   "zh": "洒了水，要拾起来擦干净。",
+   "en": "Spilled some water? Pick it up and wipe it dry."
+  },
+  "HZG4-16": {
+   "zh": "输了不哭，眨眨眼，再来一次就能胜。",
+   "en": "Lost? Blink, try again, and you may win."
+  },
+  "HZG4-17": {
+   "zh": "选一本好书，借来慢慢读，记得按时还。",
+   "en": "Choose a good book, borrow it, read slowly, and return it."
+  },
+  "HZG4-18": {
+   "zh": "涂色不怕慢，一笔一笔都能做好。",
+   "en": "Colouring needn't be fast; stroke by stroke you can do it."
+  },
+  "HZG4-19": {
+   "zh": "握紧笔，慢慢写，一笔一划很快乐。",
+   "en": "Hold the pen tight, write slowly, and each stroke is joyful."
+  },
+  "HZG4-20": {
+   "zh": "搬东西慢慢来，危险的地方要躲开。",
+   "en": "Carry things slowly, and step away from danger."
+  },
+  "HZG4-21": {
+   "zh": "浅浅的河，宽宽的路，美丽的风景真可爱。",
+   "en": "A shallow stream, a wide road, and lovely, beautiful scenery."
+  },
+  "HZG4-22": {
+   "zh": "小船过桥，信送进城，路长也不累。",
+   "en": "A little boat crosses the bridge and carries a letter to town."
+  },
+  "HZG4-23": {
+   "zh": "祝你每天开开心心，全家都好。",
+   "en": "Wishing you happy days, and a happy, healthy family."
+  },
+  "HZG4-24": {
+   "zh": "因为认真，所以更好。但做事也要不慌不忙。",
+   "en": "Because you try hard, you do better. But don't rush."
+  },
+  "HZG4-25": {
+   "zh": "我是谁？每一个人都是独一无二的。",
+   "en": "Who am I? Every person is one of a kind."
+  },
+  "HZG5-01": {
+   "zh": "一粒米，一粒豆，积少成多，数一数就很多。",
+   "en": "One grain of rice, one bean; count them and you have plenty."
+  },
+  "HZG5-02": {
+   "zh": "早晨起床，假期开始，舅舅在旁边笑。",
+   "en": "Wake at dawn; the holiday starts, and uncle smiles beside you."
+  },
+  "HZG5-03": {
+   "zh": "用嘴巴说好话，用鼻子闻花香，健健康康。",
+   "en": "Speak kindly with your mouth, smell flowers with your nose."
+  },
+  "HZG5-04": {
+   "zh": "早上醒来洗个澡，身体舒适，心情好。",
+   "en": "Wake up, take a bath, feel comfortable and happy."
+  },
+  "HZG5-05": {
+   "zh": "心里有烦恼，说出来，就不那么紧张。",
+   "en": "Share your worries out loud and they feel lighter."
+  },
+  "HZG5-06": {
+   "zh": "聪明的小鹿，懂得想一想，不怕黑。",
+   "en": "The clever little deer thinks first and is not afraid of the dark."
+  },
+  "HZG5-07": {
+   "zh": "小麻雀飞回窝，蜘蛛织网，蜜蜂采蜜。",
+   "en": "The sparrow flies home, the spider weaves, the bee gathers honey."
+  },
+  "HZG5-08": {
+   "zh": "蝴蝶停在菊花上，问它：你有多美？",
+   "en": "A butterfly lands on a chrysanthemum; ask how lovely it is."
+  },
+  "HZG5-09": {
+   "zh": "原野上有湖，湖水像银子一样闪亮。",
+   "en": "On the plain a lake shines like silver."
+  },
+  "HZG5-10": {
+   "zh": "雷声响，雨来了，雨停后天晴，彩虹出来。",
+   "en": "Thunder, rain, then sunshine, and a rainbow appears."
+  },
+  "HZG5-11": {
+   "zh": "彩色的颜料，一锅热粥，暖暖香香。",
+   "en": "Colourful paints and a warm pot of congee: cosy and fragrant."
+  },
+  "HZG5-12": {
+   "zh": "蜜糖甜，柠檬酸，尝一尝，就知道。",
+   "en": "Honey is sweet, lemon sour; taste and find out."
+  },
+  "HZG5-13": {
+   "zh": "厨房的锅，床上的毯，穿好鞋子，出门去。",
+   "en": "Kitchen pot, blanket, shoes on, and off we go."
+  },
+  "HZG5-14": {
+   "zh": "盒子打开，绳子解开，里面有个小小的惊喜。",
+   "en": "Open the box, untie the rope, and find a little surprise."
+  },
+  "HZG5-15": {
+   "zh": "猜谜语，下下棋，放风筝，念念诗，玩得开心。",
+   "en": "Solve riddles, play chess, fly kites, recite poems."
+  },
+  "HZG5-16": {
+   "zh": "唱歌跳舞打鼓，影子跟着你变。",
+   "en": "Sing, dance, drum; your shadow changes with you."
+  },
+  "HZG5-17": {
+   "zh": "离开前要保护好自己，陪伴朋友最温暖。",
+   "en": "Keep yourself safe; friends who stay with you are warmest."
+  },
+  "HZG5-18": {
+   "zh": "有问题就提，有人等你答，搭个桥，聊聊天。",
+   "en": "Ask questions, wait for answers, build a bridge and chat."
+  },
+  "HZG5-19": {
+   "zh": "跌倒了，揉一揉，站起来，继续往前走。",
+   "en": "Fall down, rub it, stand up, and keep going."
+  },
+  "HZG5-20": {
+   "zh": "摔倒了不要紧，爬起来，再来比赛。",
+   "en": "A fall is nothing; get up and race again."
+  },
+  "HZG5-21": {
+   "zh": "踢球赢了不骄傲，输了也能笑一笑。",
+   "en": "Win the ball game without boasting; lose and still smile."
+  },
+  "HZG5-22": {
+   "zh": "翻开书，蹲下看，简单的字一看就明白。",
+   "en": "Open the book, crouch down; simple characters are easy to see."
+  },
+  "HZG5-23": {
+   "zh": "做错了不要紧，慢慢来，心静才能学会。",
+   "en": "A mistake is fine; go slowly, and a calm mind learns well."
+  },
+  "HZG5-24": {
+   "zh": "街上的车，要守规矩，慢慢走，安全第一。",
+   "en": "Cars on the street must follow the rules; safety comes first."
+  },
+  "HZG5-25": {
+   "zh": "说话要有礼，常常想一想，便能学会。",
+   "en": "Speak politely and think often, and you will learn."
+  },
+  "HZG5-26": {
+   "zh": "得到帮助要说谢谢，你会得到更多的笑。",
+   "en": "Say thank you for help, and you will get more smiles."
+  },
+  "HZG5-27": {
+   "zh": "就是这样，一笔一笔写。",
+   "en": "That is how it goes: write it one stroke at a time."
+  }
+ },
+ "bank": [
+  {
+   "zh": "一笔一画，像小树慢慢长大。",
+   "en": "Stroke by stroke, like a little tree growing taller."
+  },
+  {
+   "zh": "好字不怕慢，慢慢写也能写漂亮。",
+   "en": "Good characters fear no slowness; slow can still be lovely."
+  },
+  {
+   "zh": "汉字像一座小房子，部首就是它的门。",
+   "en": "A character is a little house, and its radical is the door."
+  },
+  {
+   "zh": "笔顺对了，字就站得稳稳的。",
+   "en": "With the right stroke order, the character stands steady."
+  },
+  {
+   "zh": "写错一笔没关系，擦掉再写一次。",
+   "en": "A wrong stroke is fine: erase it and try again."
+  },
+  {
+   "zh": "一个字有很多小秘密，等你来发现。",
+   "en": "Every character has little secrets waiting to be found."
+  },
+  {
+   "zh": "日字像一扇小窗，窗里藏着一个太阳。",
+   "en": "The character 日 is a little window with a sun inside."
+  },
+  {
+   "zh": "月字弯弯像小船，夜里带我们去看星星。",
+   "en": "The character 月 is a curved boat that takes us to the stars."
+  },
+  {
+   "zh": "木字像一棵树，两只小手伸向天空。",
+   "en": "The character 木 is a tree with two arms reaching the sky."
+  },
+  {
+   "zh": "山字三座小山，排排站得整整齐齐。",
+   "en": "The character 山 is three little hills standing in a row."
+  },
+  {
+   "zh": "水字像小河在流动，弯弯绕绕往前走。",
+   "en": "The character 水 is a river winding its way forward."
+  },
+  {
+   "zh": "火字像跳舞的小火苗，写的时候要留心。",
+   "en": "The character 火 is a dancing flame; take care when writing."
+  },
+  {
+   "zh": "人字像两个朋友，互相靠着说悄悄话。",
+   "en": "The character 人 is two friends leaning together, whispering."
+  },
+  {
+   "zh": "大字张开双臂，欢迎每一位小朋友。",
+   "en": "The character 大 opens its arms to welcome every friend."
+  },
+  {
+   "zh": "口字是一张小嘴巴，最会说好听的话。",
+   "en": "The character 口 is a little mouth that says kind words."
+  },
+  {
+   "zh": "目字是一双大眼睛，认真地看着你。",
+   "en": "The character 目 is a pair of big eyes watching you."
+  },
+  {
+   "zh": "耳字像一只小耳朵，最爱听故事。",
+   "en": "The character 耳 is a little ear that loves stories."
+  },
+  {
+   "zh": "手字有五根手指，帮我们做很多事。",
+   "en": "The character 手 has five fingers to help us do things."
+  },
+  {
+   "zh": "足字是一双小脚丫，带我们走向远方。",
+   "en": "The character 足 is a pair of little feet going far away."
+  },
+  {
+   "zh": "心字像一颗小心脏，装满了温暖。",
+   "en": "The character 心 is a little heart filled with warmth."
+  },
+  {
+   "zh": "雨字像屋檐下的小雨点，滴滴答答。",
+   "en": "The character 雨 is raindrops under a roof, pitter-patter."
+  },
+  {
+   "zh": "云字飘在天空，变成各种有趣的形状。",
+   "en": "The character 云 drifts in the sky, turning into shapes."
+  },
+  {
+   "zh": "鸟字的小点是它的眼睛，正在看你呢。",
+   "en": "The little dot in 鸟 is its eye, watching you right now."
+  },
+  {
+   "zh": "鱼字在水里游，尾巴摇来摇去。",
+   "en": "The character 鱼 swims in the water, wagging its tail."
+  },
+  {
+   "zh": "马字跑起来，像风一样快。",
+   "en": "The character 马 gallops off as fast as the wind."
+  },
+  {
+   "zh": "竹子空心，才能长得高高的。",
+   "en": "Bamboo is hollow inside, so it can grow tall."
+  },
+  {
+   "zh": "小石头多了，也能砌成高墙。",
+   "en": "Many small stones can be built into a tall wall."
+  },
+  {
+   "zh": "一滴水汇成河，一笔笔写成字。",
+   "en": "One drop makes a river; stroke by stroke makes a character."
+  },
+  {
+   "zh": "不怕字多，就怕不肯动笔。",
+   "en": "Don't fear many characters; fear only not using the pen."
+  },
+  {
+   "zh": "今天学会一个字，明天多一个好朋友。",
+   "en": "Learn one character today, and tomorrow you gain a friend."
+  },
+  {
+   "zh": "猜一猜：身子细长，写字靠它。",
+   "en": "Riddle: slim and long, we write with it. (pencil)"
+  },
+  {
+   "zh": "猜一猜：门里站着一个人，是什么字？",
+   "en": "Riddle: a person standing inside a door. (闪)"
+  },
+  {
+   "zh": "猜一猜：一人靠在树旁边，是休息的字。",
+   "en": "Riddle: a person leaning on a tree means resting. (休)"
+  },
+  {
+   "zh": "猜一猜：三张小嘴巴挤在一起，是哪个字？",
+   "en": "Riddle: three little mouths squeezed together. (品)"
+  },
+  {
+   "zh": "猜一猜：太阳和月亮手拉手，是哪个字？",
+   "en": "Riddle: the sun and moon holding hands. (明)"
+  },
+  {
+   "zh": "猜一猜：两棵树站在一起，是什么字？",
+   "en": "Riddle: two trees standing together. (林)"
+  },
+  {
+   "zh": "猜一猜：三棵树站在一起，是什么字？",
+   "en": "Riddle: three trees standing together. (森)"
+  },
+  {
+   "zh": "字有家族，偏旁就是它们的姓。",
+   "en": "Characters have families, and radicals are family names."
+  },
+  {
+   "zh": "同一个偏旁，常常住在同一个家族。",
+   "en": "Characters sharing a radical often belong to one family."
+  },
+  {
+   "zh": "换一个偏旁，字的意思也跟着变。",
+   "en": "Change one radical and the meaning changes too."
+  },
+  {
+   "zh": "偏旁像钥匙，能帮我们猜字的意思。",
+   "en": "A radical is like a key that helps us guess meanings."
+  },
+  {
+   "zh": "声旁像小指南，告诉我们字怎么读。",
+   "en": "A phonetic part is a guide that shows how to read it."
+  },
+  {
+   "zh": "每个汉字都有自己的样子，独一无二。",
+   "en": "Every character has its own look, one of a kind."
+  },
+  {
+   "zh": "字写得大一点，看起来更神气。",
+   "en": "Write a character a little bigger and it looks proud."
+  },
+  {
+   "zh": "写字时身体坐正，字也会跟着端正。",
+   "en": "Sit up straight, and your characters stand up straight too."
+  },
+  {
+   "zh": "握笔轻轻的，像拿着一只小鸟。",
+   "en": "Hold the pen gently, as if holding a little bird."
+  },
+  {
+   "zh": "运笔慢一些，笔画就会更稳。",
+   "en": "Move the pen more slowly and the strokes will be steadier."
+  },
+  {
+   "zh": "每写完一个字，就给自己一颗小星星。",
+   "en": "After each character, give yourself a little star."
+  },
+  {
+   "zh": "写字像走路，一步一步稳稳来。",
+   "en": "Writing is like walking: one step at a time, steady."
+  },
+  {
+   "zh": "小蚂蚁搬家，一次只搬一粒米，粮仓满满的。",
+   "en": "Ants move one grain at a time until the barn is full."
+  },
+  {
+   "zh": "小兔子数星星，数到一半就睡着了。",
+   "en": "Little rabbit counted stars and fell asleep halfway."
+  },
+  {
+   "zh": "小熊找字宝宝，找到一个，笑了一整天。",
+   "en": "Little bear found one character friend and smiled all day."
+  },
+  {
+   "zh": "小猫咪在纸上走路，留下一串字脚印。",
+   "en": "A kitten walked on paper, leaving character footprints."
+  },
+  {
+   "zh": "小鸭子排队过河，一只跟着一只，像一串字。",
+   "en": "Little ducks cross the river in a line, like characters."
+  },
+  {
+   "zh": "小鱼在字的海洋里游，每遇一个字就交一个朋友。",
+   "en": "A little fish swims in a sea of characters, making friends."
+  },
+  {
+   "zh": "勇敢的小狮子写错了也不哭，擦一擦再来。",
+   "en": "The brave little lion wiped his mistake and tried again."
+  },
+  {
+   "zh": "小恐龙每天写一笔，一个月后写出了一整个字。",
+   "en": "The little dinosaur wrote one stroke a day for a month."
+  },
+  {
+   "zh": "小青蛙跳进字的池塘，咕咚一声学会一个字。",
+   "en": "A little frog hopped into the pond and learned a character."
+  },
+  {
+   "zh": "小熊猫把字藏在竹林里，等你来找。",
+   "en": "Little panda hid characters in the bamboo, waiting for you."
+  },
+  {
+   "zh": "太阳公公叫醒小草，也叫醒了一个新字。",
+   "en": "Sun Grandpa wakes the grass, and a new character too."
+  },
+  {
+   "zh": "星星在夜里点亮字，一颗一颗排成一行。",
+   "en": "Stars light up characters at night, one by one in a row."
+  },
+  {
+   "zh": "小蜜蜂采花，也采了一个甜字带回家。",
+   "en": "The little bee carried home the character 甜 (sweet)."
+  },
+  {
+   "zh": "小蚯蚓在泥土里练字，越写越好看。",
+   "en": "The little worm practised in the soil and grew neater."
+  },
+  {
+   "zh": "小企鹅穿着黑白衣服，站得笔直，像一个工整的字。",
+   "en": "The penguin in black and white stands like a neat character."
+  },
+  {
+   "zh": "小刺猬收起尖刺，写字时变得很温柔。",
+   "en": "The hedgehog tucked away its spines and wrote gently."
+  },
+  {
+   "zh": "小松鼠在树上写字，树叶沙沙地给它鼓掌。",
+   "en": "The squirrel wrote in a tree, and the leaves clapped."
+  },
+  {
+   "zh": "小河马张大嘴巴，读出一个又一个字。",
+   "en": "The little hippo read one character after another."
+  },
+  {
+   "zh": "小袋鼠把字装进口袋，走到哪里带到哪里。",
+   "en": "The little kangaroo carries characters in its pouch."
+  },
+  {
+   "zh": "三只小袋鼠一起练字，笑声比字还响。",
+   "en": "Three kangaroos practised together, laughing loudly."
+  },
+  {
+   "zh": "猜一猜：有四条腿，不会跑，天天陪你写字。",
+   "en": "Riddle: four legs, no running, keeps you company. (desk)"
+  },
+  {
+   "zh": "猜一猜：身子白白薄薄，写上字就变成宝。",
+   "en": "Riddle: white and thin; write on me for treasure. (paper)"
+  },
+  {
+   "zh": "猜一猜：越用越短，却能写出很长的故事。",
+   "en": "Riddle: the more you use it, the shorter it gets. (pencil)"
+  },
+  {
+   "zh": "猜一猜：一只小怪兽，喝了墨水，吐出漂亮的字。",
+   "en": "Riddle: a monster drinks ink and spits out characters. (pen)"
+  },
+  {
+   "zh": "猜一猜：肚子里装满了字，却从来不说一句话。",
+   "en": "Riddle: full of characters, yet never says a word. (book)"
+  },
+  {
+   "zh": "字典像一座大图书馆，每个字都有自己的房间。",
+   "en": "A dictionary is a library where each character has a room."
+  },
+  {
+   "zh": "写字的时候，记得深呼吸，轻轻的像吹蜡烛。",
+   "en": "When writing, breathe softly, like blowing a candle."
+  },
+  {
+   "zh": "手在写字，眼睛在看字，耳朵还能听到笔的沙沙声。",
+   "en": "Your hand writes, your eyes look, your ears hear the pen."
+  },
+  {
+   "zh": "每天写一点点，积少成多，像存钱罐一样。",
+   "en": "A little writing each day adds up, like piggy bank coins."
+  },
+  {
+   "zh": "不会的字，问一问，就变成会的字了。",
+   "en": "Ask about a character you don't know, and now you know it."
+  },
+  {
+   "zh": "错了不要紧，改过来就是进步。",
+   "en": "Mistakes are fine; fixing them is progress."
+  },
+  {
+   "zh": "今天的字比昨天写得好，你就已经赢了。",
+   "en": "If today's characters beat yesterday's, you have won."
+  },
+  {
+   "zh": "一次只学一个字，很快你就拥有很多。",
+   "en": "Learn one character at a time, and soon you will have many."
+  },
+  {
+   "zh": "点、横、竖、撇、捺，每一笔都有自己的名字。",
+   "en": "Each stroke has a name: dot, horizontal, vertical, slash."
+  },
+  {
+   "zh": "先写中间，再写两边，字就像一座稳稳的房子。",
+   "en": "Write the middle first, then the sides, like a sturdy house."
+  },
+  {
+   "zh": "先横后竖，先撇后捺，顺着规矩走。",
+   "en": "Horizontal before vertical, left before right: follow it."
+  },
+  {
+   "zh": "先上后下，先左后右，顺序对了，字就好看。",
+   "en": "Top before bottom, left before right: lovely order."
+  },
+  {
+   "zh": "写完字，看一看，像不像一幅小画。",
+   "en": "After writing, look: does it look like a small picture?"
+  },
+  {
+   "zh": "写字像画画，每个字都是一幅小小的画。",
+   "en": "Writing is like drawing; every character is a tiny picture."
+  },
+  {
+   "zh": "一字最简单，只需要一横，却很重要。",
+   "en": "The character 一 is simplest, one stroke, yet very important."
+  },
+  {
+   "zh": "十字站在路口，像一个小小的交叉路口。",
+   "en": "The character 十 stands like a tiny crossroads."
+  },
+  {
+   "zh": "二字有两横，像两条并排的小路。",
+   "en": "The character 二 has two lines, like two paths side by side."
+  },
+  {
+   "zh": "三字有三横，像三级台阶往上走。",
+   "en": "The character 三 has three lines, like three steps going up."
+  },
+  {
+   "zh": "四字方方正正，像一个小盒子。",
+   "en": "The character 四 is square and neat, like a little box."
+  },
+  {
+   "zh": "七字两笔，像拐了弯的小路。",
+   "en": "The character 七 has two strokes, like a path with a bend."
+  },
+  {
+   "zh": "八字像一扇张开的小门，左右两边分开。",
+   "en": "The character 八 looks like a little door opening both ways."
+  },
+  {
+   "zh": "九字像一个小钩子，钩住了一颗星。",
+   "en": "The character 九 looks like a hook that catches a star."
+  },
+  {
+   "zh": "上和下是一对好朋友，一个向上，一个向下。",
+   "en": "Up and down are friends: one points up, one points down."
+  },
+  {
+   "zh": "大和小是一对反义词，你能再找一对吗？",
+   "en": "Big and small are opposites. Can you find another pair?"
+  },
+  {
+   "zh": "多字是两个夕并排站，多得数也数不完。",
+   "en": "多 is two 夕 side by side, too many to count."
+  },
+  {
+   "zh": "字的笔画有多有少，写得慢也没关系。",
+   "en": "Characters have many or few strokes; slow is fine."
+  },
+  {
+   "zh": "好字是女字加子，妈妈抱着宝宝，多幸福！",
+   "en": "好 is 女 plus 子: a mother holding her baby. How happy!"
+  },
+  {
+   "zh": "明字是日和月，它们手拉手，照亮黑夜。",
+   "en": "明 is 日 and 月 holding hands, lighting up the night."
+  },
+  {
+   "zh": "休字是人靠着木，累了就停下来歇一歇。",
+   "en": "休 is a person resting against a tree. Stop and rest!"
+  },
+  {
+   "zh": "森字是三棵树，像一片热闹的小森林。",
+   "en": "森 is three trees, a busy little forest."
+  },
+  {
+   "zh": "林字是两棵树，手拉手站在一起。",
+   "en": "林 is two trees standing hand in hand."
+  },
+  {
+   "zh": "从字是两个人，一前一后，跟着走。",
+   "en": "从 is two people, one following the other."
+  },
+  {
+   "zh": "众字有三个人，人越多，力量越大。",
+   "en": "众 has three people; the more together, the stronger."
+  },
+  {
+   "zh": "品字有三个口，说话和和气气最好。",
+   "en": "品 has three mouths; speaking kindly is always good."
+  },
+  {
+   "zh": "晶字有三个日，闪闪发亮像水晶。",
+   "en": "晶 has three suns, sparkling like crystal."
+  },
+  {
+   "zh": "双字有两只又，像一双好朋友。",
+   "en": "双 has two 又, like a pair of good friends."
+  },
+  {
+   "zh": "甜字里有舌头，尝一口，甜滋滋。",
+   "en": "甜 has a tongue inside: one taste and it is sweet."
+  },
+  {
+   "zh": "笑字头上是竹，下面是大，大大地笑一笑！",
+   "en": "笑 has bamboo on top and 大 below. Give a big laugh!"
+  },
+  {
+   "zh": "想字上面是相，下面是心，想就是用心。",
+   "en": "想 has 相 on top and 心 below: thinking uses your heart."
+  },
+  {
+   "zh": "爱字中间是心，外面有人照顾。",
+   "en": "爱 has a heart in the middle, wrapped up with care."
+  },
+  {
+   "zh": "春字里有一个日，春天的太阳暖洋洋。",
+   "en": "春 has a sun inside, and spring sunshine feels warm."
+  },
+  {
+   "zh": "冬天到了，小雪花在冬字上跳舞。",
+   "en": "Winter comes, and snowflakes dance on the character 冬."
+  },
+  {
+   "zh": "秋字有禾，稻子熟了，金黄金黄。",
+   "en": "秋 has 禾, the grain; ripe rice turns golden."
+  },
+  {
+   "zh": "东字有木和日，太阳从树林后升起。",
+   "en": "东 has 木 and 日: the sun rising behind the trees."
+  },
+  {
+   "zh": "北字像两个人背对背，想一想该往哪边走？",
+   "en": "北 looks like two people back to back. Which way now?"
+  },
+  {
+   "zh": "中字穿过方框，正中间站着一条竖线。",
+   "en": "中 has a line running through the centre of a box."
+  },
+  {
+   "zh": "国字是一个大框，里面藏着一块宝玉。",
+   "en": "国 is a big box holding a jade treasure inside."
+  },
+  {
+   "zh": "家字有屋顶，屋顶下住着一家人，好温暖。",
+   "en": "家 has a roof, and a family lives under it. Cozy!"
+  },
+  {
+   "zh": "门字像两扇门，打开就能看到字的世界。",
+   "en": "门 looks like two doors; open them to see characters."
+  },
+  {
+   "zh": "车字有轮子，能带我们去很远的地方。",
+   "en": "车 has wheels that can carry us far away."
+  },
+  {
+   "zh": "衣字像一件小衣服，穿在身上很暖和。",
+   "en": "衣 looks like a little coat, warm to wear."
+  },
+  {
+   "zh": "食字像一张张开的小口，等着吃好吃的。",
+   "en": "食 looks like an open mouth waiting for something tasty."
+  },
+  {
+   "zh": "饭字有食字旁，吃饱饭才有力气写字。",
+   "en": "饭 has the food radical: eat well to have strength to write."
+  },
+  {
+   "zh": "米字有四个点，像一粒粒小米。",
+   "en": "米 has four dots, like little grains of rice."
+  },
+  {
+   "zh": "草字头下面是早，早上的草上有露珠。",
+   "en": "草 is grass on top of 早: dew on the grass each morning."
+  },
+  {
+   "zh": "花字头下面是化，花儿会慢慢变化。",
+   "en": "花 is grass on top of 化: flowers keep changing."
+  },
+  {
+   "zh": "竹字是两根竹竿，并排站在一起。",
+   "en": "竹 is two bamboo stalks standing side by side."
+  },
+  {
+   "zh": "石字像一块小石头，躺在地上晒太阳。",
+   "en": "石 is a little stone lying in the sun."
+  },
+  {
+   "zh": "力字像一条弯弯的手臂，使出力气。",
+   "en": "力 looks like a bent arm showing its strength."
+  },
+  {
+   "zh": "刀字像一把小刀，要小心，不能乱玩。",
+   "en": "刀 is a little knife: be careful and don't play with it."
+  },
+  {
+   "zh": "弓字像一张弯弯的弓，等着射出一支箭。",
+   "en": "弓 is a bent bow, ready to shoot an arrow."
+  },
+  {
+   "zh": "小字三个点，像三颗小星星。",
+   "en": "小 looks like three little dots, like three tiny stars."
+  },
+  {
+   "zh": "又字像一只手，伸出来想和你握手。",
+   "en": "又 looks like a hand reaching out to shake yours."
+  },
+  {
+   "zh": "回字是一个口套着一个口，绕一圈又回家。",
+   "en": "回 is a box inside a box: go round and come home."
+  },
+  {
+   "zh": "立字像一个人站在地上，站得直直的。",
+   "en": "立 is a person standing tall on the ground."
+  },
+  {
+   "zh": "步字像两个脚印，一步一步向前走。",
+   "en": "步 looks like two footprints, one step after another."
+  },
+  {
+   "zh": "跑字有足字旁，脚步轻轻地跑起来。",
+   "en": "跑 has the foot radical: running on light feet."
+  },
+  {
+   "zh": "跳字有足字旁，小朋友一蹦一跳。",
+   "en": "跳 has the foot radical: little friends hop and jump."
+  },
+  {
+   "zh": "看字是手搭在眼睛上，遥望远方。",
+   "en": "看 is a hand shading an eye, looking into the distance."
+  },
+  {
+   "zh": "说字有言字旁，说话要说好听的话。",
+   "en": "说 has the speech radical: say kind and lovely words."
+  },
+  {
+   "zh": "话字有言字旁，说出的话像小鸟飞出来。",
+   "en": "话 has the speech radical: words fly out like birds."
+  },
+  {
+   "zh": "语字有言字旁，学语言就像交新朋友。",
+   "en": "语 has the speech radical: learning is like making friends."
+  },
+  {
+   "zh": "读字有言字旁，读书时要大声说出来。",
+   "en": "读 has the speech radical: read aloud, clearly."
+  },
+  {
+   "zh": "写字头上有个小屋顶，写字要用手，也要用心。",
+   "en": "写 has a little roof: writing takes your hand and heart."
+  },
+  {
+   "zh": "字字头上有屋顶，屋顶下住着一个子宝宝。",
+   "en": "字 has a roof, with a little 子 living underneath."
+  },
+  {
+   "zh": "学字屋顶下，有一个小孩子正在学习。",
+   "en": "学 has a roof with a child underneath, learning."
+  },
+  {
+   "zh": "习字像两根小羽毛，一次又一次地练习。",
+   "en": "习 looks like little feathers: practise again and again."
+  },
+  {
+   "zh": "练字有糸字旁，像织布一样一针一线练。",
+   "en": "练 has the silk radical: practise thread by thread."
+  },
+  {
+   "zh": "做字有人字旁，做事要认真做。",
+   "en": "做 has the person radical: do things with care."
+  },
+  {
+   "zh": "跟字有足字旁，跟着老师一步一步学。",
+   "en": "跟 has the foot radical: follow the teacher step by step."
+  },
+  {
+   "zh": "懂字有心字旁，懂了，心里就亮堂堂的。",
+   "en": "懂 has the heart radical: understanding makes hearts bright."
+  },
+  {
+   "zh": "记字有言字旁，记住的字就是你的宝藏。",
+   "en": "记 has the speech radical: remembered characters are gold."
+  },
+  {
+   "zh": "认字的时候，眼睛要睁得大大的。",
+   "en": "When you recognise characters, open your eyes wide."
+  },
+  {
+   "zh": "问字是门字框里一个口，大胆问问题吧。",
+   "en": "问 is a mouth inside a doorway: ask your questions boldly."
+  },
+  {
+   "zh": "答字有竹字头，找到答案，心里好开心。",
+   "en": "答 has bamboo on top: finding the answer feels great."
+  },
+  {
+   "zh": "错字有金字旁，错了不怕，改对就好。",
+   "en": "错 has the metal radical: a mistake is fine once fixed."
+  },
+  {
+   "zh": "改字有己和攵，改正错误，字就变好看了。",
+   "en": "改 has 己 and 攵: fix a mistake and the character shines."
+  },
+  {
+   "zh": "勇字有力字，勇敢的人敢于试一试。",
+   "en": "勇 has 力 (strength): the brave dare to try."
+  },
+  {
+   "zh": "强字有弓，练得越多，力气就越强。",
+   "en": "强 has a bow inside: practise more and strength grows."
+  },
+  {
+   "zh": "快字有心字旁，快乐的心，写字也快。",
+   "en": "快 has the heart radical: a happy heart writes faster."
+  },
+  {
+   "zh": "乐字像音符在跳舞，快乐就是这样来的。",
+   "en": "乐 looks like music notes dancing: that is happiness."
+  },
+  {
+   "zh": "笔字有竹字头，竹子做笔，写字真神气。",
+   "en": "笔 has bamboo on top: a bamboo brush writes proudly."
+  },
+  {
+   "zh": "纸字有糸字旁，白白的纸等你来写字。",
+   "en": "纸 has the silk radical: white paper waits for you."
+  },
+  {
+   "zh": "墨是黑黑的水，写出的字亮晶晶。",
+   "en": "Ink is black water, and the characters it makes shine."
+  },
+  {
+   "zh": "书字只有几笔，却能装下一整本书。",
+   "en": "书 uses a few strokes, yet holds a whole book."
+  },
+  {
+   "zh": "画字像一个框，框住了一个世界。",
+   "en": "画 looks like a frame holding a whole world."
+  },
+  {
+   "zh": "图字外面有一个框，框里画着有趣的画。",
+   "en": "图 has a box around it, with a fun picture inside."
+  },
+  {
+   "zh": "音字由立和日组成，唱起歌来亮堂堂。",
+   "en": "音 is 立 and 日: sing, and let the sound shine."
+  },
+  {
+   "zh": "唱字有口字旁，唱歌要张开嘴巴。",
+   "en": "唱 has the mouth radical: open your mouth and sing."
+  },
+  {
+   "zh": "舞字像有人在转圈圈，跳得开开心心。",
+   "en": "舞 looks like someone twirling as they dance happily."
+  },
+  {
+   "zh": "玩字有王字旁，玩得开心，还要学会分享。",
+   "en": "玩 has the jade radical: play happily and share."
+  },
+  {
+   "zh": "球字有王字旁，球在地上滚来滚去。",
+   "en": "球 has the jade radical: the ball rolls round and round."
+  },
+  {
+   "zh": "狗字有犬字旁，它是我们忠实的好朋友。",
+   "en": "狗 has the dog radical: a loyal friend who wags its tail."
+  },
+  {
+   "zh": "虫字像一只小虫，在纸的角落里爬来爬去。",
+   "en": "虫 is a little bug crawling along the edge of a page."
+  },
+  {
+   "zh": "羊字有两只弯角，咩咩咩，像一只小羊。",
+   "en": "羊 has two curly horns: baa, like a little sheep."
+  },
+  {
+   "zh": "牛字的小弯钩像牛角，哞哞哞！",
+   "en": "牛 has a little hook like horns: moo!"
+  },
+  {
+   "zh": "虎字头上有花纹，像老虎一样威风。",
+   "en": "虎 has stripes on top, like a tiger's proud pattern."
+  },
+  {
+   "zh": "龟字像一只小乌龟，慢慢走也能走很远。",
+   "en": "龟 is a turtle: walk slowly and still go far."
+  },
+  {
+   "zh": "象字有大大的鼻子，也有大大的心。",
+   "en": "象 looks like an elephant with a big nose and big heart."
+  },
+  {
+   "zh": "鹿字有角，有眼睛，还有四条跑得快的腿。",
+   "en": "鹿 has antlers, eyes, and four legs that run fast."
+  },
+  {
+   "zh": "兔字像一只小兔子，竖起耳朵听声音。",
+   "en": "兔 is a rabbit with ears up, listening for sounds."
+  },
+  {
+   "zh": "猴字有反犬旁，猴子最喜欢爬树。",
+   "en": "猴 has the animal radical: monkeys love to climb trees."
+  },
+  {
+   "zh": "熊字底下有四个火点，像暖暖的小火堆。",
+   "en": "熊 has four fire dots at the bottom, like a warm campfire."
+  },
+  {
+   "zh": "鸡字有鸟字旁，清晨一叫，天就亮啦。",
+   "en": "鸡 has the bird radical: its dawn call brings the morning."
+  },
+  {
+   "zh": "蜜字有虫字旁，蜜蜂酿的蜜甜甜的。",
+   "en": "蜜 has the bug radical, and bees make sweet honey."
+  },
+  {
+   "zh": "蛋字有虫字旁，一个蛋等着慢慢破壳。",
+   "en": "蛋 has the bug radical; an egg waits to hatch."
+  },
+  {
+   "zh": "鸭字有鸟字旁，鸭子走路摇摇摆摆。",
+   "en": "鸭 has the bird radical: ducks waddle side to side."
+  },
+  {
+   "zh": "鹅字有鸟字旁，鹅的脖子像一个大问号。",
+   "en": "鹅 has the bird radical: a goose's neck is a question mark."
+  },
+  {
+   "zh": "海字有三点水，海里有好多鱼虾。",
+   "en": "海 has three water drops: the sea is full of fish."
+  },
+  {
+   "zh": "小老虎认真描字，描完一笔就轻轻吼一声。",
+   "en": "The little tiger traces carefully and roars each stroke."
+  },
+  {
+   "zh": "小猪排排站，每个字都圆圆胖胖。",
+   "en": "Little piglets line up; each character is round and chubby."
+  },
+  {
+   "zh": "小草长高了，字也跟着长高了，一起向上。",
+   "en": "The grass grew tall, and the characters grew up with it."
+  },
+  {
+   "zh": "墨点落在纸上，变成一朵小小的花。",
+   "en": "A drop of ink lands on paper and becomes a little flower."
+  },
+  {
+   "zh": "写字要有耐心，像种花一样慢慢等。",
+   "en": "Writing takes patience, like growing a flower and waiting."
+  },
+  {
+   "zh": "每个字都是一个小宝藏，等你打开。",
+   "en": "Every character is a little treasure waiting to open."
+  },
+  {
+   "zh": "小袋鼠跳过每一行，一行写一个字。",
+   "en": "The little kangaroo hops along, one character per line."
+  }
+ ]
+}

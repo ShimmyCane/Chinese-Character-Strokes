@@ -73,8 +73,8 @@ function importSudoku(data, repo) {
     if (level) level.chars = chars;
     else data.levels.push({ id, name: `第${'一二三四五'[id - 1]}级`, chars });
   });
-  data.levels.sort((a, b) => a.id - b.id);
-  const inLevels = new Set(data.levels.map(l => l.chars).join(''));
+  data.levels.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const inLevels = new Set(data.levels.filter(l => l.set !== 'graded').map(l => l.chars).join(''));
   for (const ch of inLevels) {
     const c = data.chars[ch] || (data.chars[ch] = {});
     if (!c.py && bank.chars[ch]) c.py = bank.chars[ch][0];
@@ -91,7 +91,7 @@ function addChars(data, what, id, name) {
   if (!level) {
     level = { id, name: name || `第${'零一二三四五六七八九十'[id] || id}级`, chars: '' };
     data.levels.push(level);
-    data.levels.sort((a, b) => a.id - b.id);
+    data.levels.sort((a, b) => String(a.id).localeCompare(String(b.id)));
   }
   for (const item of list) {
     const c = data.chars[item.char] || (data.chars[item.char] = {});
@@ -139,7 +139,8 @@ function writeLevels(data) {
 function main() {
   const args = process.argv.slice(2);
   const take = flag => { const at = args.indexOf(flag); return at >= 0 ? args.splice(at, 2)[1] : null; };
-  const sudoku = take('--sudoku'), add = take('--add'), level = Number(take('--level')), name = take('--name');
+  const sudoku = take('--sudoku'), add = take('--add'), at = take('--level'), name = take('--name');
+  const level = /^\d+$/.test(at) ? Number(at) : at;   // 1 to 5, or G1 to G5
   if (add && !level) { console.log('--add needs --level <number>'); process.exit(1); }
   if (!args[0]) { console.log(fs.readFileSync(__filename, 'utf8').split('\nconst fs')[0]); process.exit(1); }
   const modules = path.resolve(args[0]);
@@ -153,7 +154,10 @@ function main() {
   const toCheck = fillPinyin(data, cnchar);
   if (sudoku || add || toCheck.length) writeLevels(data);
 
-  const out = { levels: data.levels, chars: {} };
+  // sayings: data/sayings.json has one per sheet (by code) and a bank of extra ones
+  const sayingsFile = path.join(root, 'data', 'sayings.json');
+  const sayings = fs.existsSync(sayingsFile) ? JSON.parse(fs.readFileSync(sayingsFile, 'utf8')) : { sheets: {}, bank: [] };
+  const out = { levels: data.levels, chars: {}, sayings };
   const problems = [];
   for (const ch of new Set(data.levels.map(l => l.chars).join(''))) {
     const file = path.join(modules, 'hanzi-writer-data', ch + '.json');

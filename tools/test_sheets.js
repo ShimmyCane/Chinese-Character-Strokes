@@ -1,5 +1,6 @@
 // Checks the worksheet data, pages and catalog: node tools/test_sheets.js
 // - levels 1 to 4 have 60 different characters and level 5 has 70, as in the Sudoku game
+// - graded levels G1 to G5 have 200 each, share none, cover the school list and keep their stroke limit
 // - every character has pinyin, 部首 and 结构; its words and sentence, if any, contain it
 // - one stroke name for every stroke, and each name is a real one
 // - 两 matches the school sheet it was copied from (部首 一, 7 画, 独体)
@@ -21,7 +22,7 @@ const codes = [];
 for (const level of data.levels) {
   const chars = [...level.chars];
   if (new Set(chars).size !== chars.length) fail(`level ${level.id}: a character appears twice`);
-  const want = [60, 60, 60, 60, 70][level.id - 1];
+  const want = level.set === 'graded' ? 200 : [60, 60, 60, 60, 70][level.id - 1];
   if (want && chars.length !== want) fail(`level ${level.id}: ${chars.length} characters, not ${want}`);
   for (const ch of chars) {
     const c = data.chars[ch];
@@ -43,6 +44,22 @@ for (const level of data.levels) {
     if (height > 970) fail(`${s.code}: the rows are ${height} units tall, more than the page`);
   }
   console.log(`level ${level.id}: ${chars.length} characters, ${sheets.length} two-sided sheets`);
+}
+const graded = data.levels.filter(l => l.set === 'graded'), inGraded = graded.flatMap(l => [...l.chars]);
+if (graded.length !== 5) fail(`${graded.length} graded levels, not 5`);
+if (new Set(inGraded).size !== inGraded.length) fail('a character is in two graded levels');
+const notGraded = data.levels.filter(l => !l.set).flatMap(l => [...l.chars]).filter(ch => !inGraded.includes(ch));
+if (notGraded.length) fail('school characters not in a graded level: ' + notGraded.join(''));
+graded.forEach((l, i) => {
+  const over = [...l.chars].filter(ch => data.chars[ch] && data.chars[ch].strokes.length > [7, 9, 11, 13, 99][i]);
+  if (over.length) fail(`${l.id}: too many strokes: ${over.join('')}`);
+});
+const sayings = data.sayings || { sheets: {}, bank: [] };
+if (sayings.bank.length !== 200) fail(`the bank has ${sayings.bank.length} sayings, not 200`);
+for (const code of codes) if (!sayings.sheets[code]) fail(`${code}: no saying of its own`);
+for (const [code, s] of Object.entries(sayings.sheets)) {
+  if (!codes.includes(code)) fail(`saying for ${code}, which is not a sheet`);
+  if ([...s.zh].length > 24 || [...s.en].length > 90) fail(`${code}: saying too long`);
 }
 const two = data.chars['两'];
 if (!two || two.rad !== '一' || two.struct !== '独体' || two.names.join(' ') !== '横 竖 横折钩 撇 点 撇 点') fail('两 does not match the school sheet');
