@@ -154,7 +154,13 @@
     const flip = $('flip').value;
     area.innerHTML = Draw.pages(data, list).map((svg, i) => `<div class="print-sheet${flip === 'short' && i % 2 ? ' rot180' : ''}">${svg}</div>`).join('');
   }
+  let printing = null;   // what a print button asked for; else the browser's own Print gets the sheet on screen
+  window.addEventListener('beforeprint', () => {
+    if (!document.body.classList.contains('print-view') && S.sheet !== null) fillPrintArea(printing || [sheets()[S.sheet]]);
+  });
+  window.addEventListener('afterprint', () => { printing = null; });
   function printPages(list) {
+    printing = list;
     fillPrintArea(list);
     setTimeout(() => window.print(), 100);
   }
@@ -282,7 +288,7 @@
 
   const params = new URLSearchParams(location.search);
   const code = params.get('code');
-  if (code && /-T$/.test(code)) S.script = 'traditional';   // a link to a traditional sheet shows it in traditional
+  if (code) S.script = /-T$/.test(code) ? 'traditional' : 'simplified';   // the code says which script the sheet is in
   Object.keys(cache).forEach(k => delete cache[k]);
   const wanted = data.levels.flatMap(l => sheetsFor(l.id).map(s => ({ level: l.id, sheet: s }))).find(x => x.sheet.code === code);
   if (params.get('view') === 'print') {   // just the two pages: to print, or to show inside another page

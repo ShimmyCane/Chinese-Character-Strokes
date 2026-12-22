@@ -18,7 +18,7 @@ Weekly upload (the one file to edit):
 
 Worksheets (`sheet.html`): animated 笔顺 and two-sided printable pages with a Learning Kangaroo header. Keep the pages minimal: a straight ruled grid, eight big boxes across, each box adds one stroke, then empty boxes for the child's own writing (16 boxes past 5 strokes). No school-workbook columns, tracing outlines or hand-drawn grid lines. Levels 1 to 5 are the Sudoku game's (60, 60, 60, 60, 70).
 - New characters: `node tools/build_sheets.js <node_modules> --add 婆医耳 --level 5` (or a JSON list; see its header), check the pinyin it prints, then `python3 tools/build_font.py ...` and `node tools/test_sheets.js`. Hand edits go in `data/levels.json`.
-- After any change to characters or pages, run `node tools/make_worksheets.js --publish` (needs Playwright) and commit what it writes: `print/*.pdf`, the library `print/index.html` (the page to print from) and `README.md`.
+- After any change to characters or pages, run `node tools/make_worksheets.js --publish` (needs Playwright) and commit what it writes: `print/*.pdf`, the library `print/index.html` (the page to print from: stored sheets on one tab, the generator on the other) and `README.md`. Also run `node tools/publish_groups.js`. After editing `data/groups.json`, run `node tools/build_sheets.js` to refresh `data/groups.js`.
 - `node tools/make_worksheets.js` without it writes one-off pages to `out/` (not committed). `--level`, `--sheet`, `--chars`, `--pdf`.
 - Other apps (My Curiosities) read `worksheets.json`: each sheet's code, characters, pinyin and links (`sheet.html?code=HZ1-01`, add `&view=print` for just the two pages).
 - Stroke rules, sources and the name fixes: `research/stroke-order.md`.

@@ -15,6 +15,7 @@
       <a class="chip sheetLink" href="print/index.html">📄 練習紙</a>
       <div class="chip" id="lessonTag">第一課</div>
       <div class="chip stars">⭐ <span id="starTotal">0</span></div>
+      <button class="gear" id="gear" aria-label="設定">⚙️</button>
     </header>
 
     <!-- One tab per upload date (newest first). Add a batch in data/batches.json. -->
@@ -59,7 +60,6 @@
     </section>
   </div>
 
-  <button class="gear" id="gear" aria-label="設定">⚙️</button>
 
   <aside class="drawer" id="drawer" hidden>
     <div class="drawerHead">
@@ -67,8 +67,9 @@
       <button class="mini" id="closeDrawer">✖</button>
     </div>
 
-    <div class="setting"><label>筆順提示 <small>關：看不到淡淡的字</small></label>
+    <div class="setting"><label>字體 <small>練習紙也跟著改</small></label>
       <div class="seg" data-key="script"><button data-v="simplified">简体</button><button data-v="traditional">繁體</button></div></div>
+    <div class="setting"><label>筆順提示 <small>關：看不到淡淡的字</small></label>
       <div class="seg" data-key="traceGuide"><button data-v="1">開</button><button data-v="0">關</button></div></div>
     <div class="setting"><label>寫錯幾次給答案</label>
       <div class="seg" data-key="showAfter"><button data-v="1">1 次</button><button data-v="2">2 次</button><button data-v="3">3 次</button></div></div>

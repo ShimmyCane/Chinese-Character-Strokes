@@ -94,3 +94,5 @@ select { min-height: 44px; font: 15px var(--ui); border: 1px solid var(--line); 
 .story { margin: 10px 0 0; padding: 12px 14px; border-left: 4px solid var(--ink, #3b3248); background: #fffdf7; font-size: 16px; line-height: 1.7; }
 .story small { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
 .story b { font-weight: 700; margin-right: 4px; }
+/* the chosen one of a pair of buttons (简体 / 繁體) */
+.btn.quiet.on { background: var(--sun); border-color: var(--ink); }

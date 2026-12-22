@@ -81,34 +81,102 @@ const inSet = (levels, set) => levels.filter(l => l.level.set === set);
 // traditional sheets are not stored as PDFs (see publish); the page prints them
 const traditional = sheets => sheets.length && sheets[0].script === 'traditional';
 
+// The print page: tabs for the stored sheets (js/library.js draws them) and the generator (js/generator.js).
+// <base href="../"> so every path, here and in those scripts, is from the project folder.
 function library(byScript) {
-  const one = ({ level, sheets }, open) => `<details class="panel lib"${open ? ' open' : ''}>
-<summary>${Draw.label(level.id)} · ${level.name} <small>${[...level.chars].length} characters · ${sheets.length} two-sided sheets</small></summary>
-${traditional(sheets) ? '<p class="muted">Traditional sheets print from the page: open one and press 🖨️ (they are not stored as PDFs, to keep the repository small).</p>' : `<p><a class="btn" href="level-${level.id}.pdf">🖨️ Print the whole level (${sheets.length * 2} pages)</a></p>`}
-<ul>
-${sheets.map((s, n) => `<li><b>Sheet ${n + 1}</b><span>${s.chars.join('')}</span>${traditional(sheets) ? `<a class="btn quiet" href="../sheet.html?code=${s.code}&view=print">🖨️ Open to print</a>` : `<a class="btn quiet" href="${s.code}.pdf">🖨️ Open to print</a>`}<a class="btn quiet" href="../sheet.html?code=${s.code}">▶ 笔顺</a></li>`).join('\n')}
-</ul>
-</details>`;
-  const list = SCRIPTS.map((sc, si) => `<h2>${sc.title}</h2>\n` + SETS.map((g, k) => `<h3>${g.title}</h3>\n<p class="muted">${g.note}</p>\n`
-    + inSet(byScript[sc.script], g.set).map((l, i) => one(l, !si && !k && !i)).join('\n')).join('\n')).join('\n');
+  const groups = JSON.parse(fs.readFileSync(path.join(root, 'data', 'groups.json'), 'utf8')).groups;
+  const SHORT = { graded: id => '分级' + '一二三四五'[Number(String(id).slice(1)) - 1], school: id => '第' + '一二三四五'[id - 1] + '级' };
+  const scripts = {};
+  for (const { script } of SCRIPTS) {
+    scripts[script] = byScript[script].map(({ level, sheets }) => {
+      const set = level.set === 'graded' ? 'graded' : 'school';
+      const trad = script === 'traditional';
+      return {
+        id: level.id, set, name: SHORT[set](level.id), count: [...level.chars].length,
+        pdf: trad ? null : `print/level-${level.id}.pdf`,
+        sheets: sheets.map((s, n) => ({
+          n: n + 1, code: s.code, chars: s.chars.map(ch => (trad ? data.trad[ch].ch : ch)).join(''),
+          print: trad ? `sheet.html?code=${s.code}&view=print` : `print/${s.code}.pdf`,
+        })),
+      };
+    });
+  }
+  const catalogue = JSON.stringify({ scripts, groups }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <!-- Written by tools/make_worksheets.js --publish. -->
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="../css/sheet.css">
-<title>Learning Chinese strokes as kangaroos · 会写字 · Print</title>
+<base href="../">
+<link rel="stylesheet" href="css/sheet.css">
+<link rel="stylesheet" href="css/library.css">
+<title>Learning Chinese strokes as kangaroos · 打印练习纸</title>
 </head>
 <body>
 <header class="top">
-  <h1 class="title">Learning Chinese strokes as kangaroos <small>会写字 · worksheets to print</small></h1>
-  <a class="btn quiet" href="../index.html">✏️ 描红游戏</a>
+  <h1 class="title">Learning Chinese strokes as kangaroos <small>打印练习纸</small></h1>
+  <nav class="nav">
+    <a class="btn quiet" href="sheet.html">▶ 看笔顺</a>
+    <a class="btn quiet" href="index.html">✏️ 描红游戏</a>
+  </nav>
 </header>
 <main class="wrap">
-<p class="muted">Open a sheet and print it: Letter paper, two-sided (turn on the long edge), 100% or actual size.</p>
-${list}
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-library">📚 现成练习纸</button>
+    <button type="button" role="tab" id="tab-make">🛠️ 自己挑选</button>
+  </div>
+
+  <section id="library">
+    <div class="filters">
+      <div class="filter" id="scriptRow"><span>字体</span><div class="chips" id="scriptChips"></div></div>
+      <div class="filter"><span>分类</span><div class="chips" id="setChips"></div></div>
+      <div class="filter"><span>级别</span><div class="chips" id="levelChips"></div></div>
+    </div>
+    <div class="levelhead" id="levelHead"></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="muted">打印：Letter 纸，双面（长边翻页），实际大小 100%。</p>
+  </section>
+
+  <section id="make" class="gen" hidden>
+    <div class="panel">
+      <h2>1 · 版式</h2>
+      <div class="opts">
+        <label><input type="radio" name="fmt" value="A"> A 简单版</label>
+        <label><input type="radio" name="fmt" value="B" checked> B 学校版（笔顺、写法、组词、造句）</label>
+      </div>
+      <h2>2 · 字体和选项</h2>
+      <div class="opts">
+        <label><input type="radio" name="script" value="simplified" checked> 简体</label>
+        <label><input type="radio" name="script" value="traditional"> 繁體</label>
+        <label><input type="checkbox" id="english"> 页底显示英文</label>
+        <label><input type="checkbox" id="ghost"> 空格淡影描写（仅 A）</label>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>3 · 故事组（书）</h2>
+      <p class="muted">页数按每组的字数和笔画而定。组的内容在 <a href="groups.html">分组页</a> 修改。</p>
+      <div class="opts">
+        <button class="btn quiet" id="all" type="button">全选</button>
+        <button class="btn quiet" id="none" type="button">全不选</button>
+        <span class="chips" id="levelBtns"></span>
+      </div>
+      <div class="sets" id="sets"></div>
+    </div>
+    <div class="sumbar">
+      <div><p class="sum" id="sum"></p><p class="muted" id="status" aria-live="polite"></p></div>
+      <button class="btn" id="print" type="button" disabled>🖨️ 打印所选</button>
+    </div>
+  </section>
 </main>
+<div id="printArea"></div>
+<script>window.LIBRARY = ${catalogue};</script>
+<script src="data/sheets.js"></script>
+<script src="js/sheet-draw.js"></script>
+<script src="js/practice-layout.js"></script>
+<script src="js/practice-draw.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/library.js"></script>
 </body>
 </html>
 `;

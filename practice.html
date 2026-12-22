@@ -8,7 +8,8 @@
 <style>
   /* the practice page: a textarea, the options, and the sheets (drawn by js/practice-draw.js) */
   .note { color: var(--muted); margin: 4px 0 0; }
-  .opts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .opts input:not([type=checkbox]) { width: 100%; min-width: 0; }
   .opts label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
   .opts input { min-height: 44px; font: 16px var(--ui); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; background: #fff; color: var(--ink); }
   #chars { width: 100%; min-height: 110px; font: 24px/1.6 var(--han); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: #fff; color: var(--ink); box-sizing: border-box; resize: vertical; }
@@ -22,7 +23,7 @@
     #preview { max-width: 100%; }
   }
   @media (max-width: 760px) {
-    .opts { grid-template-columns: 1fr 1fr; }
+    .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media print {
     body { background: #fff; }

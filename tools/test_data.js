@@ -35,5 +35,13 @@ for (const b of batches || []) {
   }
   console.log(`${b.date} · ${b.lesson}: ${b.items.length} characters`);
 }
+// every script the pages load must parse: one bad quote leaves a page dead
+for (const dir of ['js', 'js/vendor', 'data']) {
+  const at = require('path').join(__dirname, '..', dir);
+  for (const f of require('fs').readdirSync(at).filter(f => f.endsWith('.js'))) {
+    try { new (require('vm').Script)(require('fs').readFileSync(require('path').join(at, f), 'utf8'), { filename: f }); }
+    catch (e) { fail(`${dir}/${f}: ${e.message}`); }
+  }
+}
 if (!fails) console.log('OK: data checks passed');
 process.exit(fails ? 1 : 0);

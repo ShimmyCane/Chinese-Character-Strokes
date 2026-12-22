@@ -34,6 +34,8 @@
     c.addEventListener("pointerup", end);
     c.addEventListener("pointercancel", end);
     window.addEventListener("resize", resize);
+    // the page under the layer is drawn after this, so the layer follows its size
+    if (root.ResizeObserver) new root.ResizeObserver(resize).observe(host);
     resize();
     // The strokes as small vector lines (points from 0 to 1 across the page, three decimals).
     function getStrokes() {

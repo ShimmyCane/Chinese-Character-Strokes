@@ -125,9 +125,9 @@
       `<div style="width:130px;box-sizing:border-box;padding-left:12px;font-size:16px;line-height:23px">${info}</div>` +
       `${strip}</div>` +
       `<div style="display:flex;gap:18px;padding-left:4px;font-size:16px;line-height:22px;white-space:nowrap">` +
-      `<div>${label("写法")}${esc(c.tip || "")}</div>` +
+      (c.tip ? `<div>${label("写法")}${esc(c.tip)}</div>` : "") +
       `<div>${label("组词")}${words}</div>` +
-      `<div>${label("造句")}${esc(c.sentence || "")}</div></div></section>`;
+      (c.sentence ? `<div>${label("造句")}${esc(c.sentence)}</div>` : "") + `</div></section>`;
   }
 
   // a 2 by 3 box: the word's two characters in red on the top row, the rest empty for writing
@@ -167,7 +167,7 @@
       `padding:36px 40px 26px;background:#fff;color:${INK};` +
       `font-family:'WenKai Sheet','Kaiti SC',KaiTi,serif;display:flex;flex-direction:column;justify-content:space-between">` +
       `<header style="display:flex;align-items:baseline;gap:14px;border-bottom:2px solid ${GREEN};padding-bottom:8px">` +
-      `<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:400;letter-spacing:2px">${esc(opts.title)}</h1>` +
+      `<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:400;letter-spacing:2px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(opts.title)}</h1>` +
       `<div style="font-size:18px;color:${GREEN}">${esc(opts.level)}　${first}–${last}</div>` +
       `<div style="margin-left:auto;font-size:17px;white-space:nowrap">姓名 ______________　日期 __________</div></header>` +
       `${rows}` +
@@ -178,6 +178,9 @@
       `<footer style="text-align:center;font-size:15px;line-height:16px;color:${GREEN}">${idx}</footer>` +
       `</div>`;
   }
+
+  // outline mask ids stay unique even when several documents are joined into one page
+  let maskSeq = 0;
 
   function document(data, chars, opts) {
     opts = opts || {};
@@ -198,12 +201,10 @@
       throw new Error("No stroke data for: " + missing.join("") + " (leave these out, or add them to data/sheets.js)");
     }
 
-    // ids for the outline masks must be unique in the document
-    let seq = 0;
     const ctx = {
       strokes: ch => data.chars[ch].strokes,
       has: ch => hasStrokes(data, ch),
-      next: () => ++seq,
+      next: () => ++maskSeq,
     };
 
     const pages = [];

@@ -2,77 +2,8 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="css/sheet.css">
+<meta http-equiv="refresh" content="0; url=print/index.html#make">
 <title>生成练习纸</title>
-<style>
-  .gen { display: grid; gap: 14px; }
-  .opts { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
-  .opts label { display: inline-flex; gap: 6px; align-items: center; }
-  .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-  .set { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line, #d9d2c3); border-radius: 12px; background: #fff; }
-  .set b { display: block; }
-  .set small { color: var(--muted); }
-  .sum { font-size: 17px; }
-  #printArea { display: none; }
-  @media print {
-    .top, .wrap, #printArea-off { display: none !important; }
-    #printArea { display: block; }
-    body { background: #fff; }
-    .print-sheet { width: 8.5in; height: 11in; overflow: hidden; break-after: page; page-break-after: always; }
-    .print-sheet:last-child { break-after: auto; page-break-after: auto; }
-    .print-sheet svg { display: block; width: 8.5in; height: 11in; }
-  }
-</style>
 </head>
-<body>
-<header class="top">
-  <h1 class="title">生成练习纸 <small>每组一本，可选多组</small></h1>
-  <a class="btn quiet" href="groups.html">分组</a>
-  <a class="btn quiet" href="index.html">描红游戏</a>
-</header>
-<main class="wrap gen">
-  <section class="panel">
-    <h2>版式</h2>
-    <div class="opts" id="formats">
-      <label><input type="radio" name="fmt" value="A"> A 简单版（Writing Chinese Worksheet）</label>
-      <label><input type="radio" name="fmt" value="B" checked> B 学校版（笔顺、写法、组词、造句）</label>
-    </div>
-    <h2>字体</h2>
-    <div class="opts" id="scripts">
-      <label><input type="radio" name="script" value="simplified" checked> 简体</label>
-      <label><input type="radio" name="script" value="traditional"> 繁體</label>
-    </div>
-    <h2>选项</h2>
-    <div class="opts">
-      <label><input type="checkbox" id="english"> 显示英文（页底）</label>
-      <label><input type="checkbox" id="ghost"> 空格淡影 25%（仅 A）</label>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>故事组（书）</h2>
-    <p class="muted">每组按自己的字数生成，页数各不相同。组的内容在「分组」页修改。</p>
-    <div class="opts">
-      <button class="btn quiet" id="all" type="button">全选</button>
-      <button class="btn quiet" id="none" type="button">全不选</button>
-      <span id="levelBtns"></span>
-    </div>
-    <div class="sets" id="sets"></div>
-  </section>
-
-  <section class="panel">
-    <p class="sum" id="sum"></p>
-    <p class="opts"><button class="btn" id="print" type="button" disabled>🖨️ 打印所选</button></p>
-    <p class="muted" id="status"></p>
-  </section>
-</main>
-<div id="printArea"></div>
-<script src="data/sheets.js"></script>
-<script src="data/blurbs.js"></script>
-<script src="js/sheet-draw.js"></script>
-<script src="js/practice-layout.js"></script>
-<script src="js/practice-draw.js"></script>
-<script src="js/generator.js"></script>
-</body>
+<body><p>生成练习纸已搬到 <a href="print/index.html#make">打印页</a>。</p></body>
 </html>

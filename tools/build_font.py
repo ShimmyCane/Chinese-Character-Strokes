@@ -17,7 +17,8 @@ OUT = os.path.join(ROOT, 'assets', 'fonts', 'wenkai-subset.woff2')
 # Characters in the page itself that use the Kai font (title, tab, celebration text) plus punctuation.
 UI_CHARS = '中文筆畫第課太棒了！寫完答案好下一個字'
 # The worksheets: every Chinese character in these files.
-SHEET_FILES = ['data/levels.json', 'js/sheet-draw.js', 'js/sheet.js', 'sheet.html']
+SHEET_FILES = ['data/levels.json', 'data/script.json', 'data/sayings.json', 'data/groups.json', 'js/sheet-draw.js', 'js/sheet.js',
+               'js/library.js', 'js/generator.js', 'js/practice-draw.js', 'tools/make_worksheets.js', 'sheet.html', 'practice.html', 'groups.html']
 CJK = re.compile(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]')
 
 
