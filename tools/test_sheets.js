@@ -77,5 +77,9 @@ for (const code of codes) {
   const pages = (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Page\b/g) || []).length;
   if (pages !== 2) fail(`${code}.pdf has ${pages} pages`);
 }
+// a level with its own sheet groups must use each of its characters once, in those groups
+for (const level of data.levels.filter(l => l.sheets)) {
+  if (level.sheets.join('') !== level.chars) fail(`level ${level.id}: sheets do not add up to its characters`);
+}
 if (!fails) console.log('OK: sheet checks passed');
 process.exit(fails ? 1 : 0);
