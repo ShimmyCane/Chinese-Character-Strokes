@@ -146,9 +146,11 @@
   const view = (data, script) => (script === "traditional" && data.trad ? { ...data, chars: data.trad } : data);
   const SCRIPT_NAME = { simplified: "简体", traditional: "繁體" };
   // a sheet is one piece of paper: { code, title, chars, pages: [front, back], script }
-  function toSheets(data, chars, code, title, script) {
-    const all = paginate(view(data, script), chars), out = [];
-    for (let i = 0; i < all.length; i += 2) {
+  // groups (optional): lists of characters that each start a new sheet, e.g. one per photographed book page
+  function toSheets(data, chars, code, title, script, groups) {
+    const v = view(data, script), out = [];
+    const runs = groups ? groups.map(g => paginate(v, g)) : [paginate(v, chars)];
+    for (const all of runs) for (let i = 0; i < all.length; i += 2) {
       const pages = [all[i], all[i + 1] || []], list = pages.flat().map(b => b.ch), n = out.length + 1;
       const suffix = script === "traditional" ? "-T" : "";   // simplified keeps its codes; traditional adds -T
       out.push({ code: `${code}-${String(n).padStart(2, "0")}${suffix}`, title: title(n, list) + " · " + SCRIPT_NAME[script || "simplified"], chars: list, pages, script: script || "simplified" });
@@ -157,7 +159,10 @@
   }
   const label = id => (String(id)[0] === 'G' ? 'Graded ' + String(id).slice(1) : 'Level ' + id);
   const cnLabel = id => (String(id)[0] === 'G' ? '分级' + ['零', '一', '二', '三', '四', '五'][Number(String(id).slice(1))] : '第' + ['零', '一', '二', '三', '四', '五'][Number(id)] + '级');
-  const sheetsOf = (data, levelId, script) => toSheets(data, [...data.levels.find(l => l.id === levelId).chars], `HZ${levelId}`, n => `会写字 · ${cnLabel(levelId)} · 第${n}张`, script);
+  const sheetsOf = (data, levelId, script) => {
+    const level = data.levels.find(l => l.id === levelId);
+    return toSheets(data, [...level.chars], `HZ${levelId}`, n => `会写字 · ${cnLabel(levelId)} · 第${n}张`, script, level.sheets && level.sheets.map(g => [...g]));
+  };
   // sheets for any characters the data has
   const customSheets = (data, chars, script, code) => {
     const shown = ch => view(data, script).chars[ch].ch || ch;   // the title names the characters as printed
