@@ -53,8 +53,8 @@ def main():
     args = sys.argv[1:]
     chars = load_levels()
     if args and args[0] == '--check':
-        entries = json.load(open(OUT, encoding='utf-8'))['chars'].values()
-        entries = list(entries)
+        # data/blurbs.json is keyed by character; the checks need the character in each entry
+        entries = [dict(ch=k, **v) for k, v in json.load(open(OUT, encoding='utf-8'))['chars'].items()]
     else:
         folder = args[0] if args else sys.exit(__doc__)
         entries = []

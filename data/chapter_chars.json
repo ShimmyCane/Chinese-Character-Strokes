@@ -1,0 +1,30 @@
+{
+ "$comment": "Simplified intermediate characters (levels 3 to 5, 9 to 13 strokes, with stroke data) found in each chapter of the owner's reference text. Characters only: no text, names or places. Each list is the candidate pool for template A worksheets. 啊 and 着 are left out (particles).",
+ "source_levels": "data/levels.json levels 3 to 5",
+ "chapters": {
+  "reference-1": {
+   "chars": "做停像前南喜孩就很得数新晚校游点球真眼站给菜要觉说读课跟都面音黄黑",
+   "count": 33
+  },
+  "reference-2": {
+   "chars": "做停前孩就很得想新晚校样点眼穿站给要觉说读谁跟都面音鸭黑",
+   "count": 28
+  },
+  "reference-3": {
+   "chars": "做停像前喜孩就很得想数新晚校样点真眼睛穿站给菜要觉说读课谁跟都错面音黄黑",
+   "count": 36
+  },
+  "reference-4": {
+   "chars": "做停像前南哥喜婆孩就很得想数新晚校样游点球真眼睛穿站给菜要觉语说课谁跟都错面音黄黑",
+   "count": 41
+  },
+  "reference-5": {
+   "chars": "做停像前南哥唱喜婆孩就很得想数新晚校样游点真眼睛穿站笔给菜要觉语说读课谁跟都错面音黄黑",
+   "count": 43
+  },
+  "reference-6": {
+   "chars": "做像前南哥喜就很得想数新晚校样点真站笔给要觉语说读课谁跟都错面音",
+   "count": 32
+  }
+ }
+}
