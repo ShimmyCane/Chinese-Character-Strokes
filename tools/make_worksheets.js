@@ -118,7 +118,7 @@ function library(byScript) {
   <h1 class="title">Learning Chinese strokes as kangaroos <small>打印练习纸</small></h1>
   <nav class="nav">
     <a class="btn quiet" href="sheet.html">▶ 看笔顺</a>
-    <a class="btn quiet" href="index.html">✏️ 描红游戏</a>
+    <a class="btn quiet" href="game.html">✏️ 描红游戏</a>
   </nav>
 </header>
 <main class="wrap">
@@ -177,6 +177,7 @@ function library(byScript) {
 <script src="js/practice-draw.js"></script>
 <script src="js/generator.js"></script>
 <script src="js/library.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
 `;
@@ -189,7 +190,8 @@ function readme(byScript) {
 # Chinese Character Strokes
 
 - **Print the worksheets:** ${SITE}print/
-- The tracing game: ${SITE}
+- Home page (everything): ${SITE}
+- The tracing game: ${SITE}game.html
 
 Letter paper, two-sided (turn on the long edge), 100% or actual size.
 

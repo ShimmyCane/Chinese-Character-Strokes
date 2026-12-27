@@ -2,7 +2,8 @@
 # Chinese Character Strokes
 
 - **Print the worksheets:** https://shimmycane.github.io/Chinese-Character-Strokes/print/
-- The tracing game: https://shimmycane.github.io/Chinese-Character-Strokes/
+- Home page (everything): https://shimmycane.github.io/Chinese-Character-Strokes/
+- The tracing game: https://shimmycane.github.io/Chinese-Character-Strokes/game.html
 
 Letter paper, two-sided (turn on the long edge), 100% or actual size.
 
