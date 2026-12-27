@@ -40,5 +40,5 @@ Project rules:
 - The answer is shown after the set number of misses (default 2). Never leave a child stuck without the right answer.
 - Hints match 汉字数独 3.0 (💡 next stroke, 🙋 stroke name, ▶ 筆順 whole animation).
 - No names, scores or school details in any file (public repo). The worksheet photo is not committed.
-- A child's writing stays on paper: never commit, store or keep a photo, scan or copy of it. The one record allowed is `data/record.js` (which characters, when, remembered or forgot, and up to three practice points), with no name.
+- A child's writing stays on paper: never commit, store or keep a photo, scan or copy of it. The one record allowed is `data/record.js` (which characters, when, remembered or forgot, compliments, and up to three practice points), with no name.
 - Bump `VERSION` and add a `CHANGELOG` line in `js/site.js` for each user-visible change.

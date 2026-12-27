@@ -105,6 +105,10 @@
     $('out').select();
     if (navigator.clipboard) navigator.clipboard.writeText($('out').value).catch(function (e) { if (window.logError) window.logError('could not copy', e); });
   });
+  if (record.praise && record.praise.length) {
+    $('praiseBox').hidden = false;
+    record.praise.forEach(function (f) { $('praise').appendChild(el('li', { lang: 'zh-Hans' }, f)); });
+  }
   if (record.focus && record.focus.length) {
     $('focusBox').hidden = false;
     record.focus.forEach(function (f) { $('focus').appendChild(el('li', { lang: 'zh-Hans' }, f)); });

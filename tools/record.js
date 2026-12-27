@@ -2,6 +2,7 @@
 // Adds to data/record.js. Characters only, never a name or an image.
 //   node tools/record.js review --ok 大小 --forgot 爱 [--date 2026-12-30]
 //   node tools/record.js sheet HZ2-01 --chars 人儿子 [--traced] [--date …]
+//   node tools/record.js praise "乐：…" "妈：…"              (replaces the compliments shown)
 //   node tools/record.js focus "竖弯钩…" "足字旁…"        (replaces the current practice focus)
 const fs = require('fs');
 const path = require('path');
@@ -30,7 +31,10 @@ if (cmd === 'review') {
 } else if (cmd === 'focus') {
   if (!args.length || args.length > 3) stop('give one to three lines');
   rec.focus = args;
-} else stop('commands: review, sheet, focus');
+} else if (cmd === 'praise') {
+  if (!args.length || args.length > 8) stop('give one to eight lines');
+  rec.praise = args;
+} else stop('commands: review, sheet, praise, focus');
 const list = a => a.length ? '[\n  ' + a.map(x => JSON.stringify(x)).join(',\n  ') + '\n ]' : '[]';
-fs.writeFileSync(file, src.slice(0, at) + `{\n "sheets": ${list(rec.sheets)},\n "focus": ${list(rec.focus)},\n "reviews": ${list(rec.reviews)}\n};\n`);
+fs.writeFileSync(file, src.slice(0, at) + `{\n "sheets": ${list(rec.sheets)},\n "praise": ${list(rec.praise || [])},\n "focus": ${list(rec.focus)},\n "reviews": ${list(rec.reviews)}\n};\n`);
 console.log('saved data/record.js');

@@ -2,7 +2,7 @@
 
 For the grown-up who sits between the feedback and the child. It applies to about the first 20 sheets.
 
-- **Praise first**, and point at a real box: "this one is lovely".
+- **Praise first**, and point at a real box: "this one is lovely". The same as with her English letters: find the ones she does well and say so. Say what is good ("every 乐 is the same size"), not only "good job". Let her pick a favourite too. Compliments for the current sheets are on `review.html`.
 - **One thing at a time.** Keep up to three points on the list, and work on only one on any day.
 - **No scores, no red crosses.** A circle around her best box does more than marks on the rest.
 - **Watch her write** one or two characters. Stroke order cannot be seen on a finished page.
