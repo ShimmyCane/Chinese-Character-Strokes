@@ -1,0 +1,176 @@
+[
+ {
+  "code": "intermediate-01",
+  "note": "Intermediate, levels 3 to 5, 9 to 11 strokes",
+  "chars": [
+   {
+    "char": "前",
+    "pinyin": "qián",
+    "words": [
+     "前后",
+     "前面"
+    ],
+    "level": 3
+   },
+   {
+    "char": "南",
+    "pinyin": "nán",
+    "words": [
+     "南方",
+     "南瓜"
+    ],
+    "level": 5
+   },
+   {
+    "char": "孩",
+    "pinyin": "hái",
+    "words": [
+     "孩子",
+     "女孩"
+    ],
+    "level": 4
+   },
+   {
+    "char": "很",
+    "pinyin": "hěn",
+    "words": [
+     "很多",
+     "很大"
+    ],
+    "level": 3
+   },
+   {
+    "char": "给",
+    "pinyin": "gěi",
+    "words": [
+     "给我",
+     "给你"
+    ],
+    "level": 4
+   },
+   {
+    "char": "觉",
+    "pinyin": "jué",
+    "words": [
+     "觉得",
+     "睡觉"
+    ],
+    "level": 3
+   },
+   {
+    "char": "读",
+    "pinyin": "dú",
+    "words": [
+     "读书",
+     "朗读"
+    ],
+    "level": 5
+   },
+   {
+    "char": "课",
+    "pinyin": "kè",
+    "words": [
+     "上课",
+     "下课"
+    ],
+    "level": 5
+   },
+   {
+    "char": "停",
+    "pinyin": "tíng",
+    "words": [
+     "停车",
+     "停下"
+    ],
+    "level": 5
+   }
+  ]
+ },
+ {
+  "code": "intermediate-02",
+  "note": "Intermediate, levels 3 to 5, 11 to 13 strokes",
+  "chars": [
+   {
+    "char": "得",
+    "pinyin": "dé",
+    "words": [
+     "得到",
+     "觉得"
+    ],
+    "level": 3
+   },
+   {
+    "char": "晚",
+    "pinyin": "wǎn",
+    "words": [
+     "晚上",
+     "晚饭"
+    ],
+    "level": 4
+   },
+   {
+    "char": "球",
+    "pinyin": "qiú",
+    "words": [
+     "皮球",
+     "足球"
+    ],
+    "level": 5
+   },
+   {
+    "char": "眼",
+    "pinyin": "yǎn",
+    "words": [
+     "眼睛",
+     "眼镜"
+    ],
+    "level": 5
+   },
+   {
+    "char": "菜",
+    "pinyin": "cài",
+    "words": [
+     "菜园",
+     "菜叶"
+    ],
+    "level": 4
+   },
+   {
+    "char": "黄",
+    "pinyin": "huáng",
+    "words": [
+     "黄河",
+     "黄瓜"
+    ],
+    "level": 3
+   },
+   {
+    "char": "游",
+    "pinyin": "yóu",
+    "words": [
+     "游泳",
+     "游戏"
+    ],
+    "level": 5
+   },
+   {
+    "char": "数",
+    "pinyin": "shù",
+    "words": [
+     "数字",
+     "数学"
+    ],
+    "level": 5
+   },
+   {
+    "char": "跟",
+    "pinyin": "gēn",
+    "words": [
+     "跟着",
+     "跟上"
+    ],
+    "level": 4
+   }
+  ]
+ }
+]
