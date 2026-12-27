@@ -1,30 +1,102 @@
 {
- "$comment": "Simplified intermediate characters (levels 3 to 5, 9 to 13 strokes, with stroke data) found in each chapter of the owner's reference text. Characters only: no text, names or places. Each list is the candidate pool for template A worksheets. 啊 and 着 are left out (particles).",
+ "$comment": "Simplified intermediate characters (levels 3 to 5, 9 to 13 strokes, with stroke data) found in each chapter of the owner's reference text. Characters only: no text, names or places. Each list is the candidate pool for template A worksheets. 啊 and 着 are left out (particles). sheets: the ten two-sided worksheets of a chapter, [front, back]; tools/make_chapter_sheets.js prints them.",
  "source_levels": "data/levels.json levels 3 to 5",
  "chapters": {
   "reference-1": {
    "chars": "做停像前南喜孩就很得数新晚校游点球真眼站给菜要觉说读课跟都面音黄黑",
-   "count": 33
+   "count": 33,
+   "sheets": [
+    ["前南孩很", "喜就得数"],
+    ["做停像喜", "新晚校游"],
+    ["就得数新", "点球真眼"],
+    ["晚校游点", "站给菜要"],
+    ["球真眼站", "觉说读课"],
+    ["给菜要觉", "跟都面音"],
+    ["说读课跟", "黄黑都面"],
+    ["都面音黄", "黑做停像"],
+    ["黑前南孩", "喜就很得"],
+    ["很做停像", "前南孩数"]
+   ]
   },
   "reference-2": {
    "chars": "做停前孩就很得想新晚校样点眼穿站给要觉说读谁跟都面音鸭黑",
-   "count": 28
+   "count": 28,
+   "sheets": [
+    ["做停前孩", "眼穿站给"],
+    ["就很得想", "要觉说读"],
+    ["新晚校样", "谁跟都面"],
+    ["点眼穿站", "音鸭黑做"],
+    ["给要觉说", "读谁跟都"],
+    ["读谁跟都", "面音鸭黑"],
+    ["面音鸭黑", "做停前孩"],
+    ["停前孩就", "很得想新"],
+    ["很得想新", "就晚校样"],
+    ["晚校样点", "眼穿站给"]
+   ]
   },
   "reference-3": {
    "chars": "做停像前喜孩就很得想数新晚校样点真眼睛穿站给菜要觉说读课谁跟都错面音黄黑",
-   "count": 36
+   "count": 36,
+   "sheets": [
+    ["做停像前", "孩就很得"],
+    ["喜孩就很", "想数新晚"],
+    ["得想数新", "校样点真"],
+    ["晚校样点", "眼睛穿站"],
+    ["真眼睛穿", "给菜要觉"],
+    ["站给菜要", "说读课谁"],
+    ["觉说读课", "跟都错面"],
+    ["谁跟都错", "音黄黑做"],
+    ["面音黄黑", "做停像前"],
+    ["停像前喜", "孩就很得"]
+   ]
   },
   "reference-4": {
    "chars": "做停像前南哥喜婆孩就很得想数新晚校样游点球真眼睛穿站给菜要觉语说课谁跟都错面音黄黑",
-   "count": 41
+   "count": 41,
+   "sheets": [
+    ["做停像前", "黑南哥喜"],
+    ["南哥喜婆", "孩就很得"],
+    ["孩就很得", "想数新晚"],
+    ["想数新晚", "校样游点"],
+    ["校样游点", "球真眼睛"],
+    ["球真眼睛", "穿站给菜"],
+    ["穿站给菜", "要觉语说"],
+    ["要觉语说", "课谁跟都"],
+    ["课谁跟都", "错面音黄"],
+    ["错面音黄", "黑做停像"]
+   ]
   },
   "reference-5": {
    "chars": "做停像前南哥唱喜婆孩就很得想数新晚校样游点真眼睛穿站笔给菜要觉语说读课谁跟都错面音黄黑",
-   "count": 43
+   "count": 43,
+   "sheets": [
+    ["做停像前", "音黄黑南"],
+    ["南哥唱喜", "婆孩就很"],
+    ["婆孩就很", "得想数新"],
+    ["得想数新", "晚校样游"],
+    ["晚校样游", "点真眼睛"],
+    ["点真眼睛", "穿站笔给"],
+    ["穿站笔给", "菜要觉语"],
+    ["菜要觉语", "说读课谁"],
+    ["说读课谁", "跟都错面"],
+    ["跟都错面", "音黄黑做"]
+   ]
   },
   "reference-6": {
    "chars": "做像前南哥喜就很得想数新晚校样点真站笔给要觉语说读课谁跟都错面音",
-   "count": 32
+   "count": 32,
+   "sheets": [
+    ["做像前南", "想数新晚"],
+    ["哥喜就很", "校样点真"],
+    ["得想数新", "站笔给要"],
+    ["晚校样点", "觉语说读"],
+    ["真站笔给", "课谁跟都"],
+    ["要觉语说", "错面音做"],
+    ["读课谁跟", "都错面音"],
+    ["都错面音", "做像前南"],
+    ["像前南哥", "喜就很得"],
+    ["喜就很得", "哥想数新"]
+   ]
   }
  }
 }

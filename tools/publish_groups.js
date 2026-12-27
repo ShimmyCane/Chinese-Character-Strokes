@@ -67,6 +67,11 @@ async function printPdf(page, file) {
 }
 
 // ---------- the index page: groups by level, each with its two PDFs ----------
+// printing a whole level, or everything, is drawn by print.html (A) and practice.html (B) from the characters
+const printButtons = (list, label) => {
+  const chars = encodeURIComponent(list.map(g => g.chars).join(''));
+  return `<a class="btn" href="../../print.html?chars=${chars}">🖨️ ${label} · A</a><a class="btn" href="../../practice.html?chars=${chars}&amp;title=${encodeURIComponent('汉字练习')}">🖨️ ${label} · B</a>`;
+};
 function indexHtml(done) {
   const levels = data.levels.filter(l => typeof l.id === 'number');
   const sections = levels.map(level => {
@@ -74,6 +79,7 @@ function indexHtml(done) {
     if (!mine.length) return '';
     return `<details class="panel lib" open>
 <summary>${esc(level.name)} <small>${[...level.chars].length} 字 · ${mine.length} 组</small></summary>
+<div class="row">${printButtons(mine, '整级打印')}</div>
 <ul>
 ${mine.map(g => `<li><b>${esc(g.name)}</b><span>${esc(g.chars)}</span><small class="muted">${[...g.chars].length} 字</small><a class="btn quiet" href="${g.id}-kangaroo.pdf">🖨️ 学习袋鼠</a><a class="btn quiet" href="${g.id}-school.pdf">🖨️ 学校练习</a></li>`).join('\n')}
 </ul>
@@ -95,6 +101,7 @@ ${mine.map(g => `<li><b>${esc(g.name)}</b><span>${esc(g.chars)}</span><small cla
 </header>
 <main class="wrap">
 <p class="muted">Letter paper, two-sided (turn on the long edge), 100% or actual size. 袋鼠版式 is the first layout; 学校练习 is the school practice layout.</p>
+<div class="row">${printButtons(done, '全部打印')}</div>
 ${sections}
 </main>
 <script src="../../js/site.js"></script>
@@ -104,6 +111,8 @@ ${sections}
 }
 
 async function main() {
+  // --index: rewrite only the listing page, from data/groups.json, without making any PDF
+  if (args.includes('--index')) { fs.writeFileSync(path.join(outDir, 'index.html'), indexHtml(groups)); return console.log('print/groups/index.html'); }
   const { chromium } = require('playwright');
   const school = practiceDocument();
   fs.mkdirSync(outDir, { recursive: true });

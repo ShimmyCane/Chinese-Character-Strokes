@@ -4,25 +4,7 @@
 // its stroke order is played, then the child writes it again. Hints match 中文汉字数独 3.0 (描红).
 // Shares the look (style.css) with that game; the feedback box follows 02 Refs/Skills/feedback_notes.md.
 
-const APP_VERSION = '0.12.0';
-const CHANGELOG = [
-  '0.12.0 新首頁：所有頁面分類排好；每一頁都有 ⚙️，可以回首頁和去其他頁面。描紅遊戲搬到 game.html',
-  '0.11.0 ⚙️ 加入「看模板樣張」連結（print/templates：A 會寫字、B 每頁五字、C 卡片式）；新增中級自己的練習紙（print/personal，模板 C）',
-  '0.10.2 第五級練習紙：每張對應照片中的一頁（7 字），未在照片中的 7 字單獨一張',
-  '0.10.1 第五級練習紙按照照片的頁次排列（每頁 7 字），未在照片中的 7 字排在最後',
-  '0.10.0 修正：描紅遊戲打不開、答案只示範一次、換字時動畫沒停、設定排版、畫筆、繁體連結、瀏覽器列印；打印頁重新排版（現成練習紙和自己挑選兩個分頁）',
-  '0.9.0 生成練習紙頁（generator.html）：按故事組（書）選組，A、B 版式，簡繁，頁數依各組字數而定，可直接列印',
-  '0.8.0 練習紙：A 版式標題為 Writing Chinese Worksheet，其餘英文移除；空格可選 25% 淡影描寫；B 版式每頁底下加一句趣味話；英文行預設關閉',
-  '0.7.2 練習紙版式改由 data/layout.json 設定（node tools/build_layout.js），輸出不變',
-  '0.7.1 練習紙加「另一種版式」按鈕（學校練習紙版式，可按字或整級打開），頁首統一為 Learning Chinese strokes as kangaroos',
-  '0.7.0 設定可選簡體（預設）或繁體，練習紙跟著改；練習紙題頭改為 Learning Chinese strokes as kangaroos；每張一句趣味話；每字一段故事（data/blurbs.json）',
-  '0.6.0 分組練習紙：每 60 字分組（groups.html 可改、可選），兩種版式（學校練習紙版式與 Kangaroo 版式），practice.html 按字生成',
-  '0.5.0 練習紙：題頭改為 Learning Chinese strokes as kangaroos；每頁底下一句趣味話；新增分級一至五（各 200 字，由易到難）',
-  '0.4.0 練習紙：五級 310 字，列印頁（每張和每級的 PDF）',
-  '0.3.0 練習紙改版：直線大格子，一格多一筆，其餘自己寫；加第五級',
-  '0.2.0 練習紙（📄）：第一、二級 120 字，筆順動畫，雙面列印',
-  '0.1.0 第一版：按上傳日期分頁，描紅、筆順提示、寫錯給答案，改進意見',
-];
+const APP_VERSION = window.Site.version;   // version and changelog live in js/site.js
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -60,13 +42,13 @@ const Say = (() => {
   function pickVoice() {
     try {
       const vs = speechSynthesis.getVoices();
-      voice = vs.find(v => /^zh[-_](TW|HK|CN)/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+      voice = window.Site.voice(vs);
     } catch (e) { voice = null; }
   }
   if (can()) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
   function speak(text) {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-TW'; u.rate = 0.7;
+    u.lang = voice ? voice.lang : 'zh-CN'; u.rate = 0.7;
     if (voice) u.voice = voice;
     speechSynthesis.speak(u);
   }
@@ -392,8 +374,6 @@ function setSetting(key, raw) {
 
 // ---------- startup ----------
 function init() {
-  $('version').textContent = APP_VERSION;
-  $('changelog').innerHTML = CHANGELOG.map(l => `<li>${l}</li>`).join('');
   syncSettings();
   if (!S.batches.length) { logError('沒有字表資料（data/batches.js）'); say('還沒有字表'); return; }
   const savedDate = load('tab', null);

@@ -39,6 +39,18 @@
       `<a class="btn quiet" href="print/groups/${esc(g.id)}-school.pdf" target="_blank" rel="noopener">B 学校版</a></div></article>`;
   }
 
+  // print a whole level or the whole collection from the page: the sheets are drawn here, then the browser prints
+  let shown = null;
+  function printFromPage(all) {
+    const Draw = window.HZDraw, data = window.HZ_SHEETS, levelsToPrint = all ? shown.list : [shown.level];
+    const sheets = S.set === 'groups'
+      ? levelsToPrint.flatMap(l => l.groups.flatMap(g => Draw.customSheets(data, g.chars, 'simplified', g.id)))
+      : levelsToPrint.flatMap(l => Draw.sheetsOf(data, l.id, S.script));
+    $('printArea').innerHTML = Draw.pages(data, sheets).map(svg => `<div class="print-sheet">${svg}</div>`).join('');
+    document.body.classList.add('sheets');
+    setTimeout(() => window.print(), 150);
+  }
+
   function render() {
     const list = levels();
     const key = S.set;
@@ -52,11 +64,16 @@
     $('levelHead').innerHTML = groups
       ? `<div><h2>${esc(level.name)}</h2><p class="muted">${level.groups.length} 组 · 简体（繁體请用「自己挑选」）</p></div>`
       : `<div><h2>${esc(level.name)}</h2><p class="muted">${level.count} 个字 · ${level.sheets.length} 张（双面）</p></div>` +
-        (level.pdf ? `<a class="btn" href="${esc(level.pdf)}" target="_blank" rel="noopener">🖨️ 整级打印（${level.sheets.length * 2} 页）</a>` : '<p class="muted">繁體从网页打印：打开一张，再按打印。</p>');
+        '<div class="acts">' + (level.pdf ? `<a class="btn" href="${esc(level.pdf)}" target="_blank" rel="noopener">🖨️ 整级打印（${level.sheets.length * 2} 页）</a>`
+        : `<button type="button" class="btn" data-print="level">🖨️ 整级打印（${level.sheets.length * 2} 页）</button>`) +
+        `<button type="button" class="btn quiet" data-print="all">🖨️ 全部打印（${list.reduce((n, l) => n + l.sheets.length * 2, 0)} 页）</button></div>`;
+    if (groups) $('levelHead').innerHTML += '<div class="acts"><button type="button" class="btn" data-print="level">🖨️ 整级打印</button><button type="button" class="btn quiet" data-print="all">🖨️ 全部打印</button></div>';
+    shown = { list, level };
     $('tiles').innerHTML = groups ? level.groups.map(groupTile).join('') : level.sheets.map(sheetTile).join('');
   }
 
   $('library').addEventListener('click', e => {
+    const p = e.target.closest('[data-print]'); if (p) { printFromPage(p.dataset.print === 'all'); return; }
     const b = e.target.closest('button.chip'); if (!b) return;
     if (b.dataset.script) { S.script = b.dataset.script; set('script', S.script); }
     if (b.dataset.set) { S.set = b.dataset.set; set('libSet', S.set); }

@@ -1,7 +1,7 @@
 {
   "$comment": "Capability card for the Chinese worksheet repo (ShimmyCane/Chinese-Character-Strokes). Written in the MCP tool style: each tool has a name, a plain description and an input schema. Keep this in step with the repo; the copy the tutor reads is mirrored from here. Contains no names, scores or private text.",
   "repo": "ShimmyCane/Chinese-Character-Strokes",
-  "version": "0.11.0-draft",
+  "version": "0.13.0",
   "purpose": "Practice worksheets and a tracing game for Chinese characters (简体 and 繁體). Levels 1 to 5 and G1 to G5 come from the Chinese Character Sudoku levels; personal sheets can use any character that has stroke data.",
   "resources": [
     { "uri": "data/levels.json", "description": "Characters per level, with pinyin, a stroke tip, a sample sentence and two words each. The one file to edit for wording." },
@@ -17,7 +17,21 @@
     { "id": "B", "name": "practice sheet, five per page", "page": "tools/templates/make_template_b.py (copy of the Sudoku generator)", "per_page": 5, "tracing_guide": "yes, three traced boxes per character", "sample": "print/templates/template-b.pdf" },
     { "id": "C", "name": "printed card style", "page": "tools/templates/build_template_c.py", "per_page": 9, "tracing_guide": "yes, a faint character in a 米字格 box", "sample": "print/templates/template-c.pdf" }
   ],
+  "rules_for_new_worksheets": [
+    "Two-sided: every worksheet has a front and a back.",
+    "Chapter sheets: ten a chapter, four characters a side, no character twice on a sheet, no two sheets alike.",
+    "Every character has two words that use it (printed from data/sheets.js).",
+    "Listing pages say the sheet count and offer print per sheet, per chapter or level, and print all.",
+    "Run node tools/test_chapters.js, then look at every page before merging."
+  ],
   "tools": [
+    {
+      "name": "make_chapter_sheets",
+      "description": "Build the two-sided template A chapter worksheets, their combined PDFs and print/chapters/index.html from data/chapter_chars.json. Stops if a rule fails.",
+      "command": "node tools/make_chapter_sheets.js",
+      "inputSchema": { "data/chapter_chars.json": "{ chapters: { reference-N: { chars, sheets: [[front4, back4] x10] } } }" },
+      "needs": "Node, playwright"
+    },
     {
       "name": "make_worksheets",
       "description": "Make the print pages for levels, sheets or a chosen set of characters. Writes out/ by default; --publish writes the committed print/ files.",

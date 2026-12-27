@@ -55,6 +55,7 @@
     <button class="btn quiet" id="prev" type="button" aria-label="上一张">◀</button>
     <button class="btn" id="print" type="button">🖨️ Print this sheet (two-sided)</button>
     <button class="btn quiet" id="printLevel" type="button">🖨️ Print the whole level</button>
+    <button class="btn quiet" id="printAll" type="button">🖨️ Print all levels</button>
     <button class="btn quiet" id="printOther" type="button" title="The school practice layout: pinyin, 部首, 笔画, 写法, 组词, 造句 and word boxes">📄 Other layout (school practice)</button>
     <button class="btn quiet" id="printOtherLevel" type="button">📄 Other layout: whole level</button>
     <button class="btn quiet" id="next" type="button" aria-label="下一张">▶</button>
@@ -75,14 +76,11 @@
   <div class="panel flag">
     <h3>🚩 Flag this worksheet</h3>
     <div class="row" id="reasons"></div>
-    <textarea id="noteText" rows="2" placeholder="哪里可以更好？ Which character, and what's wrong?"></textarea>
+    <textarea id="flagText" rows="2" placeholder="哪里可以更好？ Which character, and what's wrong?"></textarea>
     <div class="row">
-      <button class="btn quiet" id="noteSave" type="button">储存意见 Save</button>
-      <button class="btn quiet" id="noteCopy" type="button">复制意见 Copy</button>
-      <select id="noteFilter"><option value="open">未处理</option><option value="all">全部</option></select>
+      <button class="btn quiet" id="flagSave" type="button">储存意见 Save</button>
     </div>
-    <ul id="noteList"></ul>
-    <p class="muted">Notes stay on this device, and also go to the family database when you are signed in on the game page.</p>
+    <p class="muted">Saved notes are listed in ⚙️. They stay on this device, and also go to the family database when you are signed in.</p>
   </div>
   <pre class="errors" id="errors" hidden></pre>
 </main>
@@ -90,9 +88,9 @@
 <script src="data/blurbs.js"></script>
   <script src="js/sheet-draw.js"></script>
 <script src="js/ink.js"></script>
+<script src="js/site.js"></script>
 <script src="js/family.js"></script>
 <script src="js/notes.js"></script>
 <script src="js/sheet.js"></script>
-<script src="js/site.js"></script>
 </body>
 </html>

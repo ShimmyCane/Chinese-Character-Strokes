@@ -48,3 +48,14 @@ Notes from building the print library, the generator and the level 5 sheets. New
 - Commit and push only when asked, or when the stop hook says so. Merge only when the user asks; the user asked each time.
 - A merged PR does not reopen. Start a new draft PR for new work on the same branch.
 - The live site can keep the old page for a few minutes after a merge. Reload, or check the file on the site.
+
+## Rules for new worksheets (2026-12-27)
+
+Checked by `node tools/test_chapters.js`; `tools/make_chapter_sheets.js` stops if the data rules fail.
+
+- A worksheet is two-sided: a front and a back. A front-only sheet is not finished.
+- Ten sheets a chapter, four characters a side, no character twice on a sheet, no two sheets alike.
+- Every character has two words that use it. The words printed come from `data/sheets.js`, not `data/levels.json`.
+- Each sheet has its own code (`CH1-01`), so headers and footer sayings differ.
+- The page says how many sheets each chapter has, and has print per sheet, per chapter and print all.
+- Look at every page before merging; a check can't see a bad layout.

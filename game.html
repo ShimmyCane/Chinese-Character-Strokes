@@ -82,40 +82,12 @@
       <div class="seg" data-key="strokeNames"><button data-v="1">開</button><button data-v="0">關</button></div></div>
     <div class="setting"><label>聲音</label>
       <div class="seg" data-key="sound"><button data-v="1">開</button><button data-v="0">關</button></div></div>
-    <div class="setting"><label>顯示錯誤</label>
+    <div class="setting" id="errorSetting"><label>顯示錯誤</label>
       <div class="seg" data-key="showErrors"><button data-v="1">開</button><button data-v="0">關</button></div></div>
-
-    <div class="setting col">
-      <label>給我們的改進意見 <small>寫下你覺得哪裡可以更好</small></label>
-      <section id="notesBox" class="notesBox">
-        <textarea id="noteText" rows="3" placeholder="哪裡可以更好？"></textarea>
-        <div class="row"><button class="btn small" id="noteSave" type="button">儲存意見</button>
-          <button class="btn small" id="noteCopy" type="button">複製意見</button>
-          <select id="noteFilter"><option value="open">未處理</option><option value="all">全部</option></select></div>
-        <ul id="noteList"></ul>
-      </section>
-    </div>
-
-    <div class="setting col">
-      <label>家庭登入 <small>登入後，意見也會存到家庭資料庫</small></label>
-      <p class="note" id="familyStatus"></p>
-      <form class="notesBox" id="familyForm">
-        <input id="familyEmail" type="email" autocomplete="username" placeholder="電子郵件" required>
-        <input id="familyPassword" type="password" autocomplete="current-password" placeholder="密碼" required>
-        <button class="btn small" type="submit">🔑 登入</button>
-      </form>
-      <div class="row">
-        <button class="btn small" id="familyOut" type="button" hidden>🚪 登出</button>
-        <button class="btn small" id="familyCheck" type="button">🔎 檢查資料庫</button>
-      </div>
-      <p class="note" id="dbCheck"></p>
-    </div>
 
     <div class="setting"><label>寫過的字</label>
       <div class="row"><span id="doneCount">0</span>&nbsp;個 <button class="mini" id="resetStars">清零</button></div></div>
 
-    <div class="setting col"><label>版本 <span id="version"></span></label>
-      <ul class="changelog" id="changelog"></ul></div>
   </aside>
 
   <div class="celebrate" id="done" hidden>
@@ -134,9 +106,9 @@
   <script src="data/batches.js"></script>
   <script src="data/strokes.js"></script>
   <script src="js/vendor/hanzi-writer.min.js"></script>
+  <script src="js/site.js"></script>
   <script src="js/family.js"></script>
   <script src="js/notes.js"></script>
-  <script src="js/site.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
