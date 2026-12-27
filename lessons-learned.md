@@ -26,6 +26,18 @@ Notes from building the print library, the generator and the level 5 sheets. New
 - The floating settings button covered answer buttons on some screens. It now sits in the header. Check layouts at phone, iPad portrait and iPad landscape sizes.
 - A browser's own Print gave a blank page, because the sheets were drawn only when the button was pressed. Fill the print area before the browser prints.
 
+## Chapter worksheets and review (2026-12-27)
+
+- **Check the words in the sheet data, not only in levels.json.** `make_worksheets.js` reads `data/sheets.js`, which is built from `levels.json`. A word added to `levels.json` did not show on the page until the generated copy was fixed too. A page-by-page check of the PDF text caught it (哥哥 missing on four pages).
+- **Repeats need a rule.** A pool whose size divides by four repeats sheets exactly after a few sheets (32 characters gave the same sheet twice in ten). Rotate the pool each time it wraps, and check that no two sheets in a chapter are the same.
+- **A bad script name looks like a good run.** A loop that numbered files by line position wrote some sheets under the wrong number and reported success. Give every job its chapter and number explicitly, then check the file count per chapter.
+- **Use the repo's own generator for each page.** It prints two sides; keep only the front page, and check the page count (one page) rather than trusting the file size.
+- **Check the simplified and traditional forms first.** A pool typed by hand had traditional characters, and the repo's data is simplified, so several characters had no entry. Take the list from the source text, not from memory.
+- **Count what is missing before saying done.** A single missing word is easy to miss; a check across every file (characters and both words per page) found the four cases in one pass.
+- **Contact sheets make page review quick.** Ten thumbnails per chapter showed the layout of all sixty pages in six images. Spot details (the word line, the empty boxes) still need a full-size look.
+- **Tickets: write the done-when as checks, and do the sample first.** The sample step caught a wrong stroke-data assumption (the data is in `sheets.js`, not `levels.json`) before ten more sheets were made.
+- **Keep the private source out of public files.** The chapter pools hold characters only, with neutral names (reference-1 and so on); the book's name and text stay in the private database.
+
 ## Review and tickets
 
 - Agent reviews found real bugs. Each finding still needed a check in the browser: one ticket was wrong (the field is `say`, not `sentence`), and the level counts were wider than first reported.
