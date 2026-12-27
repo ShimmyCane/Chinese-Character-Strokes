@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.13.0';
+  var VERSION = '0.14.0';
   var CHANGELOG = [
+  '0.14.0 新增複習頁（review.html）：每個學會的字打一個勾，隔幾天再考一次，可以印複習卷',
   '0.13.0 ⚙️ 每一頁都一樣：說明、介面語言（简体中文預設、繁體中文、English）、讀音的聲音（先用普通話）、家庭登入、改進意見、版本記錄',
   '0.12.0 新首頁：所有頁面分類排好；每一頁都有 ⚙️，可以回首頁和去其他頁面。描紅遊戲搬到 game.html',
   '0.11.0 ⚙️ 加入「看模板樣張」連結（print/templates：A 會寫字、B 每頁五字、C 卡片式）；新增中級自己的練習紙（print/personal，模板 C）',
@@ -27,7 +28,8 @@
   var GROUPS = [
     { title: '✏️ 練一練', pages: [
       { path: 'game.html', icon: '✏️', name: '描紅遊戲', note: '用手指或筆，一筆一筆寫' },
-      { path: 'sheet.html', icon: '▶️', name: '看筆順', note: '看動畫，也可以印這一張' }] },
+      { path: 'sheet.html', icon: '▶️', name: '看筆順', note: '看動畫，也可以印這一張' },
+      { path: 'review.html', icon: '🔁', name: '複習', note: '看看還記不記得' }] },
     { title: '🖨️ 印練習紙', pages: [
       { path: 'print/index.html', icon: '📚', name: '全部練習紙', note: '現成的練習紙，按級別找' },
       { path: 'print/index.html#make', icon: '🛠️', name: '自己挑選', note: '選版式和故事組，直接列印' },
