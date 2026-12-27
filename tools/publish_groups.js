@@ -97,6 +97,7 @@ ${mine.map(g => `<li><b>${esc(g.name)}</b><span>${esc(g.chars)}</span><small cla
 <p class="muted">Letter paper, two-sided (turn on the long edge), 100% or actual size. 袋鼠版式 is the first layout; 学校练习 is the school practice layout.</p>
 ${sections}
 </main>
+<script src="../../js/site.js"></script>
 </body>
 </html>
 `;
@@ -128,7 +129,7 @@ async function main() {
     // the page refers to its assets from the repo root; from print/groups/ the same files are further up
     const htmlFile = path.join(outDir, `${g.id}-school.html`), toRoot = path.relative(outDir, root).split(path.sep).join('/');
     const schoolHtml = school(chars, { title: g.name, level: Number(g.level) }).split('url("assets/').join(`url("${toRoot}/assets/`);
-    fs.writeFileSync(htmlFile, schoolHtml);
+    fs.writeFileSync(htmlFile, schoolHtml.replace('</body>', `<script src="${toRoot}/js/site.js"></script></body>`));
     await page.goto('file://' + htmlFile);
     const schoolPdf = `${g.id}-school.pdf`;
     await printPdf(page, path.join(outDir, schoolPdf));

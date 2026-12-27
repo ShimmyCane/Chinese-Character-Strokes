@@ -8,7 +8,7 @@ Purpose: a kids' iPad game for practising the characters on the weekly 中文 wo
 - Shared conventions: root `CLAUDE.md` (Index repo, public, privacy rules) and `02 Refs/Skills/ipad_website.md`
 - Track: A. Family play
 
-How to run: serve the folder (`python3 -m http.server`) and open `index.html`. It also works when opened as a file, because the data is in classic scripts.
+How to run: serve the folder (`python3 -m http.server`) and open `index.html` (the homepage; the tracing game is `game.html`). It also works when opened as a file, because the data is in classic scripts.
 
 Weekly upload (the one file to edit):
 - Add a batch to `data/batches.json`: `{ "date": "YYYY-MM-DD", "lesson": "第二課", "items": [{ "ch": "字", "py": "pinyin" }] }`. Each upload date becomes its own tab, newest first.
@@ -21,6 +21,7 @@ Worksheets (`sheet.html`): animated 笔顺 and two-sided printable pages with a 
 - After any change to characters or pages, run `node tools/make_worksheets.js --publish` (needs Playwright) and commit what it writes: `print/*.pdf`, the library `print/index.html` (the page to print from: stored sheets on one tab, the generator on the other) and `README.md`. Also run `node tools/publish_groups.js`. After editing `data/groups.json`, run `node tools/build_sheets.js` to refresh `data/groups.js`.
 - `node tools/make_worksheets.js` without it writes one-off pages to `out/` (not committed). `--level`, `--sheet`, `--chars`, `--pdf`.
 - Templates (see `print/templates/index.html`, linked from ⚙️): A is the 会写字 sheet above (no tracing guide). B (`tools/templates/make_template_b.py`) is five per page with full notes. C (`tools/templates/build_template_c.py`) is nine cards per page with a faint tracing character; it is the rule exception, so the no-tracing rule above applies to A only. Personal sheets in template C go in `print/personal/`.
+- Navigation: `js/site.js` holds the one list of pages. It builds the homepage (`index.html`) and the ⚙️ on every page, so add a new page there and give it `<script src="…js/site.js">`. `node tools/test_site.js` checks it.
 - Capability card: `capabilities/chinese-worksheets.json` (MCP-style tool list) and `capabilities/README.md`. Keep them in step with the tools. The tutor's copy is mirrored in the Index repo under `03 Projects/My Curiosities/capabilities/Chinese/`.
 - Other apps (My Curiosities) read `worksheets.json`: each sheet's code, characters, pinyin and links (`sheet.html?code=HZ1-01`, add `&view=print` for just the two pages).
 - Stroke rules, sources and the name fixes: `research/stroke-order.md`.
