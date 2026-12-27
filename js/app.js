@@ -4,8 +4,9 @@
 // its stroke order is played, then the child writes it again. Hints match 中文汉字数独 3.0 (描红).
 // Shares the look (style.css) with that game; the feedback box follows 02 Refs/Skills/feedback_notes.md.
 
-const APP_VERSION = '0.10.2';
+const APP_VERSION = '0.11.0';
 const CHANGELOG = [
+  '0.11.0 ⚙️ 加入「看模板樣張」連結（print/templates：A 會寫字、B 每頁五字、C 卡片式）；新增中級自己的練習紙（print/personal，模板 C）',
   '0.10.2 第五級練習紙：每張對應照片中的一頁（7 字），未在照片中的 7 字單獨一張',
   '0.10.1 第五級練習紙按照照片的頁次排列（每頁 7 字），未在照片中的 7 字排在最後',
   '0.10.0 修正：描紅遊戲打不開、答案只示範一次、換字時動畫沒停、設定排版、畫筆、繁體連結、瀏覽器列印；打印頁重新排版（現成練習紙和自己挑選兩個分頁）',

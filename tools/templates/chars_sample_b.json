@@ -1,0 +1,12 @@
+[
+ {"char":"火","pinyin":"huǒ","radical":"火","structure":"独体","similar":"灭","tip":"点撇捺要分开，中间竖钩写直","words":["火车","火柴"],"sentence":"火车开得很快。"},
+ {"char":"站","pinyin":"zhàn","radical":"立","structure":"左右","similar":"占","tip":"左窄右宽，竖画写直","words":["车站","站台"],"sentence":"我们在车站等车。"},
+ {"char":"包","pinyin":"bāo","radical":"勹","structure":"包围","similar":"句","tip":"外框先写，里面的巳写小","words":["书包","包子"],"sentence":"我的书包里有一本书。"},
+ {"char":"菜","pinyin":"cài","radical":"艹","structure":"上下","similar":"采","tip":"草字头要扁，下面的木写正","words":["白菜","青菜"],"sentence":"妈妈买了一把青菜。"},
+ {"char":"过","pinyin":"guò","radical":"辶","structure":"左右","similar":"进","tip":"走之要平托，点在上方","words":["经过","过年"],"sentence":"我们经过一座小桥。"},
+ {"char":"行","pinyin":"xíng","radical":"彳","structure":"独体","similar":"街","tip":"撇折要长，两竖写正","words":["行走","银行"],"sentence":"这条路很长，我们慢慢行走。"},
+ {"char":"给","pinyin":"gěi","radical":"纟","structure":"左右","similar":"结","tip":"绞丝旁要细，右边写在中间","words":["给我","送给"],"sentence":"妈妈给我一个苹果。"},
+ {"char":"也","pinyin":"yě","radical":"乙","structure":"独体","similar":"他","tip":"竖弯钩要写圆","words":["也好","也是"],"sentence":"我也想去公园。"},
+ {"char":"这","pinyin":"zhè","radical":"辶","structure":"左右","similar":"进","tip":"走之要托住右边的字","words":["这里","这天"],"sentence":"这里的花很漂亮。"},
+ {"char":"年","pinyin":"nián","radical":"干","structure":"独体","similar":"午","tip":"撇要长，横画写短","words":["今年","过年"],"sentence":"今年我长高了一点。"}
+]
