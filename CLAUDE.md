@@ -22,6 +22,8 @@ Worksheets (`sheet.html`): animated 笔顺 and two-sided printable pages with a 
 - `node tools/make_worksheets.js` without it writes one-off pages to `out/` (not committed). `--level`, `--sheet`, `--chars`, `--pdf`.
 - Templates (see `print/templates/index.html`, linked from ⚙️): A is the 会写字 sheet above (no tracing guide). B (`tools/templates/make_template_b.py`) is five per page with full notes. C (`tools/templates/build_template_c.py`) is nine cards per page with a faint tracing character; it is the rule exception, so the no-tracing rule above applies to A only. Personal sheets in template C go in `print/personal/`.
 - Navigation: `js/site.js` holds the one list of pages. It builds the homepage (`index.html`) and the ⚙️ on every page, so add a new page there and give it `<script src="…js/site.js">`. `node tools/test_site.js` checks it.
+- Chapter worksheets (`print/chapters/`): ten two-sided template A sheets a chapter, listed in `data/chapter_chars.json`; `node tools/make_chapter_sheets.js` writes the PDFs and the page.
+- Every page that lists worksheets has a print button per sheet, per chapter or level, and print all.
 - Capability card: `capabilities/chinese-worksheets.json` (MCP-style tool list) and `capabilities/README.md`. Keep them in step with the tools. The tutor's copy is mirrored in the Index repo under `03 Projects/My Curiosities/capabilities/Chinese/`.
 - Other apps (My Curiosities) read `worksheets.json`: each sheet's code, characters, pinyin and links (`sheet.html?code=HZ1-01`, add `&view=print` for just the two pages).
 - Stroke rules, sources and the name fixes: `research/stroke-order.md`.
@@ -29,8 +31,8 @@ Worksheets (`sheet.html`): animated 笔顺 and two-sided printable pages with a 
 
 Project rules:
 - Characters come from the worksheet photos only (traditional). Readings are checked by Jimmy before they go in.
-- All page text is traditional Chinese.
+- Interface languages: simplified Chinese (the default), traditional Chinese and English, picked in ⚙️. Write page text once in the page, add it to `data/i18n.json`, then run `python3 tools/build_i18n.py`. Practised characters and printed sheets are never translated.
 - The answer is shown after the set number of misses (default 2). Never leave a child stuck without the right answer.
 - Hints match 汉字数独 3.0 (💡 next stroke, 🙋 stroke name, ▶ 筆順 whole animation).
 - No names, scores or school details in any file (public repo). The worksheet photo is not committed.
-- Bump `APP_VERSION` and add a `CHANGELOG` line in `js/app.js` for each user-visible change.
+- Bump `VERSION` and add a `CHANGELOG` line in `js/site.js` for each user-visible change.

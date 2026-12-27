@@ -28,7 +28,7 @@
     try {
       const u = new SpeechSynthesisUtterance(text);
       const vs = speechSynthesis.getVoices();
-      const v = vs.find(x => /^zh[-_]CN/i.test(x.lang)) || vs.find(x => /^zh[-_]TW/i.test(x.lang));
+      const v = window.Site.voice(vs);
       u.lang = v ? v.lang : 'zh-CN'; u.rate = 0.7;
       if (v) u.voice = v;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -248,6 +248,7 @@
   $('next').addEventListener('click', () => turn(1));
   $('print').addEventListener('click', () => printPages([sheets()[S.sheet]]));
   $('printLevel').addEventListener('click', () => printPages(sheets()));
+  $('printAll').addEventListener('click', () => printPages(data.levels.flatMap(l => sheetsFor(l.id))));
   // the other layout: the school practice page, with this sheet's (or the level's) characters in the sheet's script
   const otherUrl = (list, title) => {
     const chars = list.flatMap(s => s.chars).map(glyph).join('');
@@ -281,9 +282,13 @@
   $('reasons').innerHTML = ['笔顺不对', '拼音不对', '字词或句子不合适', '印出来不清楚'].map(t => `<button class="tag" type="button">${t}</button>`).join('');
   $('reasons').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !window.AppNotes) return;
-    const box = $('noteText');
-    box.value = `${b.textContent} ${box.value}`.trim();
-    AppNotes.add();
+    const box = $('flagText');
+    AppNotes.add(`${b.textContent} ${box.value}`.trim());
+    box.value = '';
+  });
+  $('flagSave').addEventListener('click', () => {
+    if (window.AppNotes) AppNotes.add($('flagText').value);
+    $('flagText').value = '';
   });
 
   const params = new URLSearchParams(location.search);

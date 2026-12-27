@@ -117,7 +117,7 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function start() {
     render();
     if ($('familyForm')) $('familyForm').addEventListener('submit', async function (ev) {
       ev.preventDefault();
@@ -136,7 +136,9 @@
     if ($('familyOut')) $('familyOut').addEventListener('click', signOut);
     if ($('familyCheck')) $('familyCheck').addEventListener('click', checkDb);
     if (session) sendAll().catch(function (e) { failure('意見沒有送到家庭資料庫', e); });
-  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else setTimeout(start, 0);
 
   window.Family = {
     signedIn: function () { return !!session; },

@@ -2,13 +2,14 @@
 // Notes are saved on this device only, under one key, inside try/catch. Nothing is sent anywhere.
 (function () {
   var KEY = 'zhbh.notes';          // one key per app
-  var VERSION = '0.12.0';           // the app's version (see app.js)
+  var VERSION = window.Site.version;
   var where = { page: location.pathname.split('/').pop() || 'index.html', item: '', label: '' };
   var notes = [];
   try { notes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { notes = []; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) { /* storage full or blocked */ } }
   function setContext(ctx) { where = Object.assign({}, where, ctx); }   // called when the child moves to another character
   function render() {
+    var seen = document.getElementById('noteList'); if (!seen) return;
     var filter = document.getElementById('noteFilter').value, list = document.getElementById('noteList');
     list.textContent = '';
     notes.filter(function (n) { return filter === 'all' || n.status === 'open'; })
@@ -20,13 +21,14 @@
         list.appendChild(li);
       });
   }
-  function addNote() {
-    var box = document.getElementById('noteText'), text = box.value.trim();
+  function addNote(given) {
+    var box = document.getElementById('noteText'), text = (typeof given === 'string' ? given : box.value).trim();
     if (!text) return;
     var note = { id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
       at: new Date().toISOString(), status: 'open', text: text, where: where, version: VERSION };
     notes.push(note);
-    box.value = ''; save(); render();
+    if (typeof given !== 'string') box.value = '';
+    save(); render();
     // Device first; also to the family database when signed in (see family.js).
     if (window.Family && Family.signedIn()) {
       Family.pushNotes([note]).catch(function (e) { if (typeof logError === 'function') logError('意見沒有送到家庭資料庫', e); });
