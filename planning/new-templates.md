@@ -1,6 +1,6 @@
 # New templates: ideas to look at
 
-Status: E was chosen and is now the weekly review sheet (`review.html`). D and F were turned down and replaced by D2 (word flower) and F2 (picture story). D2, F2 and G to K have sample pages (`print/templates/ideas/`, built by `tools/templates/make_ideas.js` from `data/template_samples.json`), waiting for his pick. The list below is the first round of ideas.
+Status: three are kept. **E** (root family) is the weekly review sheet (`review.html`). **D** (word flower, one main character per sheet) and **F** (match up, first tried as K) have prototypes (`print/templates/ideas/`, built by `tools/templates/make_ideas.js` from `data/template_samples.json`). All other ideas are dropped. The list below is the first round of ideas.
 
 ## Built as samples
 
