@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.15.0';
+  var VERSION = '0.16.0';
   var CHANGELOG = [
+  '0.16.0 練習紙上的字都有一句例句了',
   '0.15.0 練習紙全部改用 Ying 版式（黑白、每面五字、前兩格淡字描寫）；A、B、C 版式收起',
   '0.14.1 新模板樣張：D 詞花、F 對對碰',
   '0.14.0 新增複習頁（review.html）：兩個小朋友各有記錄；每週一張部首家族複習卷，可以先看四週、直接列印；學會的字打勾',
