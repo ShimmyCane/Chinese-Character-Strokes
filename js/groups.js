@@ -59,7 +59,6 @@
     });
     const list = ordered(), n = list.reduce((a, g) => a + chars(g).length, 0);
     $('print1').disabled = !list.length;
-    $('print2').disabled = !list.length;
     $('status').textContent = `共 ${S.groups.length} 组 · 已选 ${list.length} 组（${n} 字）· `
       + (problems ? `有 ${problems} 处要改（红字）` : '每一级的字都正好分好了');
   }
@@ -89,12 +88,7 @@
 
   // ---------- the groups, in the order they show on the page ----------
   const ordered = () => levels.flatMap(lv => S.groups.filter(g => g.level === String(lv.id) && S.pick.has(g.id)));
-  function printUrl(kind) {
-    const list = ordered(), all = list.map(g => g.chars).join('');
-    if (kind === 1) return `print.html?chars=${encodeURIComponent(all)}`;
-    const title = list.length === 1 ? list[0].name : '汉字练习';   // many names would not fit the page
-    return `practice.html?chars=${encodeURIComponent(all)}&title=${encodeURIComponent(title)}`;
-  }
+  const printUrl = () => `print.html?chars=${encodeURIComponent(ordered().map(g => g.chars).join(''))}`;
 
   // ---------- actions ----------
   function addGroup(levelId) {
@@ -160,8 +154,7 @@
   });
   $('all').addEventListener('click', () => { S.pick = new Set(S.groups.filter(g => levelOf(g)).map(g => g.id)); savePick(); render(); });
   $('none').addEventListener('click', () => { S.pick = new Set(); savePick(); render(); });
-  $('print1').addEventListener('click', () => window.open(printUrl(1), '_blank'));
-  $('print2').addEventListener('click', () => window.open(printUrl(2), '_blank'));
+  $('print1').addEventListener('click', () => window.open(printUrl(), '_blank'));
   $('copy').addEventListener('click', copyJson);
   $('reset').addEventListener('click', resetAll);
 

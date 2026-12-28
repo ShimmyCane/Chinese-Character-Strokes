@@ -49,10 +49,6 @@
    "zh": "蝴蝶和蜜蜂，红花蓝花都爱。",
    "en": "Butterflies and bees love red flowers and blue flowers too."
   },
-  "HZ2-07": {
-   "zh": "绿叶美丽，花儿也美丽。",
-   "en": "Green leaves are lovely, and flowers are lovely too."
-  },
   "HZ3-01": {
    "zh": "一木成林，百千万棵树，数也数不完。",
    "en": "One tree becomes a forest; hundreds of thousands, too many to count."
@@ -77,10 +73,6 @@
    "zh": "小猫想一想，黄的黑的，都很可爱啊。",
    "en": "The kitten thinks: yellow, black, both are so cute!"
   },
-  "HZ3-07": {
-   "zh": "做完了吗？做完就好吧，得到一颗小星星。",
-   "en": "Done yet? Finish and you earn a little star."
-  },
   "HZ4-01": {
    "zh": "土里有宝贝，自己去找，力气要用对。",
    "en": "Treasure is in the soil; go find it yourself, use your strength wisely."
@@ -104,10 +96,6 @@
   "HZ4-06": {
    "zh": "东西借来要还，错了要认，这样真好。",
    "en": "Return what you borrow, own up to mistakes; that is truly good."
-  },
-  "HZ4-07": {
-   "zh": "她也来了，还有我呢，大家一起玩。",
-   "en": "She came too, and me as well; let's all play together."
   },
   "HZ5-01": {
    "zh": "我的好朋友，像石头一样结实，像金子一样宝贵。",
@@ -145,7 +133,10 @@
    "zh": "学字就像爬山，一步一步就到顶。",
    "en": "Learning characters is like climbing a hill: step by step you reach the top."
   },
-  "HZ5-10": {"zh": "慢慢写，每一笔都算数。", "en": "Write slowly; every stroke counts."},
+  "HZ5-10": {
+   "zh": "慢慢写，每一笔都算数。",
+   "en": "Write slowly; every stroke counts."
+  },
   "HZG1-01": {
    "zh": "一八二几九七十，数一数，我会算。",
    "en": "One, eight, two, how many, nine, seven, ten: count, and I can do it."
@@ -298,18 +289,6 @@
    "zh": "旧东西修一修，还能再用，不算坏。",
    "en": "Mend an old thing and it can be used again; not broken."
   },
-  "HZG2-21": {
-   "zh": "农场、商店和公园，你最喜欢去哪里？",
-   "en": "Farm, shop, or park: where do you most like to go?"
-  },
-  "HZG2-22": {
-   "zh": "有问题要多问，字要自己写，你会吗？",
-   "en": "Ask questions often; write your own characters. Can you?"
-  },
-  "HZG2-23": {
-   "zh": "说话之前，再想一想，那才好。",
-   "en": "Before you speak, think once more; then it is good."
-  },
   "HZG3-01": {
    "zh": "时间比钱更珍贵，每天都要用心过。",
    "en": "Time is worth more than money; spend each day with care."
@@ -389,26 +368,6 @@
   "HZG3-20": {
    "zh": "球掉下来，接住它，站稳不推挤。",
    "en": "The ball drops; catch it, stand firm, and don't push."
-  },
-  "HZG3-21": {
-   "zh": "东西摆齐整，房间很美丽，心里也舒服。",
-   "en": "Things lined up neatly, a pretty room, a calm heart."
-  },
-  "HZG3-22": {
-   "zh": "直直的线，圆圆的圈，世界处处有形状。",
-   "en": "Straight lines and circles: shapes are everywhere."
-  },
-  "HZG3-23": {
-   "zh": "帮助别人，正直做事，就能成功。",
-   "en": "Help others and act honestly; success will follow."
-  },
-  "HZG3-24": {
-   "zh": "把它放好，每一样东西都有家。",
-   "en": "Put it back in its place; everything has a home."
-  },
-  "HZG3-25": {
-   "zh": "我的和你的，分享真好。",
-   "en": "Mine and yours: sharing makes everything better."
   },
   "HZG4-01": {
    "zh": "春天花开，秋天果熟，每个季节都有好看的样子。",
@@ -490,26 +449,6 @@
    "zh": "搬东西慢慢来，危险的地方要躲开。",
    "en": "Carry things slowly, and step away from danger."
   },
-  "HZG4-21": {
-   "zh": "浅浅的河，宽宽的路，美丽的风景真可爱。",
-   "en": "A shallow stream, a wide road, and lovely, beautiful scenery."
-  },
-  "HZG4-22": {
-   "zh": "小船过桥，信送进城，路长也不累。",
-   "en": "A little boat crosses the bridge and carries a letter to town."
-  },
-  "HZG4-23": {
-   "zh": "祝你每天开开心心，全家都好。",
-   "en": "Wishing you happy days, and a happy, healthy family."
-  },
-  "HZG4-24": {
-   "zh": "因为认真，所以更好。但做事也要不慌不忙。",
-   "en": "Because you try hard, you do better. But don't rush."
-  },
-  "HZG4-25": {
-   "zh": "我是谁？每一个人都是独一无二的。",
-   "en": "Who am I? Every person is one of a kind."
-  },
   "HZG5-01": {
    "zh": "一粒米，一粒豆，积少成多，数一数就很多。",
    "en": "One grain of rice, one bean; count them and you have plenty."
@@ -590,33 +529,13 @@
    "zh": "摔倒了不要紧，爬起来，再来比赛。",
    "en": "A fall is nothing; get up and race again."
   },
-  "HZG5-21": {
-   "zh": "踢球赢了不骄傲，输了也能笑一笑。",
-   "en": "Win the ball game without boasting; lose and still smile."
+  "HZG1-19": {
+   "zh": "一笔一画，像小树慢慢长大。",
+   "en": "Stroke by stroke, like a little tree growing taller."
   },
-  "HZG5-22": {
-   "zh": "翻开书，蹲下看，简单的字一看就明白。",
-   "en": "Open the book, crouch down; simple characters are easy to see."
-  },
-  "HZG5-23": {
-   "zh": "做错了不要紧，慢慢来，心静才能学会。",
-   "en": "A mistake is fine; go slowly, and a calm mind learns well."
-  },
-  "HZG5-24": {
-   "zh": "街上的车，要守规矩，慢慢走，安全第一。",
-   "en": "Cars on the street must follow the rules; safety comes first."
-  },
-  "HZG5-25": {
-   "zh": "说话要有礼，常常想一想，便能学会。",
-   "en": "Speak politely and think often, and you will learn."
-  },
-  "HZG5-26": {
-   "zh": "得到帮助要说谢谢，你会得到更多的笑。",
-   "en": "Say thank you for help, and you will get more smiles."
-  },
-  "HZG5-27": {
-   "zh": "就是这样，一笔一笔写。",
-   "en": "That is how it goes: write it one stroke at a time."
+  "HZG1-20": {
+   "zh": "好字不怕慢，慢慢写也能写漂亮。",
+   "en": "Good characters fear no slowness; slow can still be lovely."
   }
  },
  "bank": [

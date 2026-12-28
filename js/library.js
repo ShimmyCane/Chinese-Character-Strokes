@@ -35,8 +35,7 @@
   }
   function groupTile(g) {
     return `<article class="tile"><h3>${esc(g.name)}</h3><p class="han">${esc(g.chars)}</p>` +
-      `<div class="acts"><a class="btn" href="print/groups/${esc(g.id)}-kangaroo.pdf" target="_blank" rel="noopener">A 简单版</a>` +
-      `<a class="btn quiet" href="print/groups/${esc(g.id)}-school.pdf" target="_blank" rel="noopener">B 学校版</a></div></article>`;
+      `<div class="acts"><a class="btn" href="print/groups/${esc(g.id)}-kangaroo.pdf" target="_blank" rel="noopener">🖨️ 打印</a></div></article>`;
   }
 
   // print a whole level or the whole collection from the page: the sheets are drawn here, then the browser prints

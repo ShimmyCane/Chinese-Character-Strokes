@@ -2,6 +2,14 @@
 
 Notes from building the print library, the generator and the level 5 sheets. Newest first within each part.
 
+## One template for every sheet (2026-12-28)
+
+- **A sketch is a good spec.** A hand drawing with one colour per part settled the layout in one round. The colours were labels for the parts, not the print colours: ask, or default to black and white for print.
+- **One drawing file made the switch cheap.** Levels, chapters, groups and typed sheets all call `js/sheet-draw.js`, so changing it changed them all. The second layout (school practice) had its own code and pages, and most of the work was unhooking it.
+- **Sheet counts and codes change with the layout.** Five characters a side gave 134 sheets in the levels, down from 155. Check `data/sayings.json` (one blurb per code) and anything that reads `worksheets.json`.
+- **Generate, then look.** Builders regenerate every PDF the same way; agents are useful for looking at the pages, not for redrawing them.
+- **Archive, do not delete.** Old templates moved to `archive/` with a sample each.
+
 ## Working with photos of the books (level 5)
 
 - A photo of a page holds 7 characters here (3 + 3 + 1 across). Read each page right to left, top to bottom, the way the book reads.

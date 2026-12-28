@@ -1,4 +1,4 @@
-// Makes the print-ready worksheets: two-sided Letter portrait, eight boxes across (see js/sheet-draw.js).
+// Makes the print-ready worksheets: two-sided Letter portrait, Ying's template (see js/sheet-draw.js).
 //
 //   node tools/make_worksheets.js                    every level      -> out/level-1.html, out/level-2.html
 //   node tools/make_worksheets.js --level 1          one level
@@ -140,21 +140,15 @@ function library(byScript) {
 
   <section id="make" class="gen" hidden>
     <div class="panel">
-      <h2>1 · 版式</h2>
-      <div class="opts">
-        <label><input type="radio" name="fmt" value="A"> A 简单版</label>
-        <label><input type="radio" name="fmt" value="B" checked> B 学校版（笔顺、写法、组词、造句）</label>
-      </div>
-      <h2>2 · 字体和选项</h2>
+      <h2>1 · 字体和选项</h2>
       <div class="opts">
         <label><input type="radio" name="script" value="simplified" checked> 简体</label>
         <label><input type="radio" name="script" value="traditional"> 繁體</label>
         <label><input type="checkbox" id="english"> 页底显示英文</label>
-        <label><input type="checkbox" id="ghost"> 空格淡影描写（仅 A）</label>
       </div>
     </div>
     <div class="panel">
-      <h2>3 · 故事组（书）</h2>
+      <h2>2 · 故事组（书）</h2>
       <p class="muted">页数按每组的字数和笔画而定。组的内容在 <a href="groups.html">分组页</a> 修改。</p>
       <div class="opts">
         <button class="btn quiet" id="all" type="button">全选</button>
@@ -173,8 +167,6 @@ function library(byScript) {
 <script>window.LIBRARY = ${catalogue};</script>
 <script src="data/sheets.js"></script>
 <script src="js/sheet-draw.js"></script>
-<script src="js/practice-layout.js"></script>
-<script src="js/practice-draw.js"></script>
 <script src="js/generator.js"></script>
 <script src="js/library.js"></script>
 <script src="js/site.js"></script>
@@ -197,7 +189,7 @@ Letter paper, two-sided (turn on the long edge), 100% or actual size.
 
 ${SCRIPTS.map(sc => `# ${sc.title}\n\n` + SETS.map(g => `## ${g.title}\n\n${g.note}\n\n${table(byScript[sc.script], g.set)}`).join('\n\n')).join('\n\n')}
 
-Each box adds one stroke; the empty boxes after it are for writing alone. How they are made: \`CLAUDE.md\`.
+Ying's template: five characters a side, stroke order above eight boxes; the first two boxes are faint to trace. How they are made: \`CLAUDE.md\`.
 `;
 }
 
