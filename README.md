@@ -9,7 +9,7 @@ Letter paper, two-sided (turn on the long edge), 100% or actual size.
 
 # 简体 · Simplified (default)
 
-## Graded levels
+## 中文小学
 
 200 characters a level, easiest first.
 
@@ -21,9 +21,9 @@ Letter paper, two-sided (turn on the long edge), 100% or actual size.
 | Graded 4 · 分级四 | [40 pages](print/level-G4.pdf) | [1](print/HZG4-01.pdf) · [2](print/HZG4-02.pdf) · [3](print/HZG4-03.pdf) · [4](print/HZG4-04.pdf) · [5](print/HZG4-05.pdf) · [6](print/HZG4-06.pdf) · [7](print/HZG4-07.pdf) · [8](print/HZG4-08.pdf) · [9](print/HZG4-09.pdf) · [10](print/HZG4-10.pdf) · [11](print/HZG4-11.pdf) · [12](print/HZG4-12.pdf) · [13](print/HZG4-13.pdf) · [14](print/HZG4-14.pdf) · [15](print/HZG4-15.pdf) · [16](print/HZG4-16.pdf) · [17](print/HZG4-17.pdf) · [18](print/HZG4-18.pdf) · [19](print/HZG4-19.pdf) · [20](print/HZG4-20.pdf) |
 | Graded 5 · 分级五 | [40 pages](print/level-G5.pdf) | [1](print/HZG5-01.pdf) · [2](print/HZG5-02.pdf) · [3](print/HZG5-03.pdf) · [4](print/HZG5-04.pdf) · [5](print/HZG5-05.pdf) · [6](print/HZG5-06.pdf) · [7](print/HZG5-07.pdf) · [8](print/HZG5-08.pdf) · [9](print/HZG5-09.pdf) · [10](print/HZG5-10.pdf) · [11](print/HZG5-11.pdf) · [12](print/HZG5-12.pdf) · [13](print/HZG5-13.pdf) · [14](print/HZG5-14.pdf) · [15](print/HZG5-15.pdf) · [16](print/HZG5-16.pdf) · [17](print/HZG5-17.pdf) · [18](print/HZG5-18.pdf) · [19](print/HZG5-19.pdf) · [20](print/HZG5-20.pdf) |
 
-## School levels
+## 小羊上山
 
-The order of the 汉字数独 game (the school list).
+Only level 5 is in book order so far; levels 1 to 4 keep the order of the 汉字数独 game (to do).
 
 | Level | Whole level | One sheet (2 pages) |
 |---|---|---|
@@ -35,7 +35,7 @@ The order of the 汉字数独 game (the school list).
 
 # 繁體 · Traditional
 
-## Graded levels
+## 中文小学
 
 200 characters a level, easiest first.
 
@@ -47,9 +47,9 @@ The order of the 汉字数独 game (the school list).
 | Graded 4 · 分级四 | from the page | [1](sheet.html?code=HZG4-01-T&view=print) · [2](sheet.html?code=HZG4-02-T&view=print) · [3](sheet.html?code=HZG4-03-T&view=print) · [4](sheet.html?code=HZG4-04-T&view=print) · [5](sheet.html?code=HZG4-05-T&view=print) · [6](sheet.html?code=HZG4-06-T&view=print) · [7](sheet.html?code=HZG4-07-T&view=print) · [8](sheet.html?code=HZG4-08-T&view=print) · [9](sheet.html?code=HZG4-09-T&view=print) · [10](sheet.html?code=HZG4-10-T&view=print) · [11](sheet.html?code=HZG4-11-T&view=print) · [12](sheet.html?code=HZG4-12-T&view=print) · [13](sheet.html?code=HZG4-13-T&view=print) · [14](sheet.html?code=HZG4-14-T&view=print) · [15](sheet.html?code=HZG4-15-T&view=print) · [16](sheet.html?code=HZG4-16-T&view=print) · [17](sheet.html?code=HZG4-17-T&view=print) · [18](sheet.html?code=HZG4-18-T&view=print) · [19](sheet.html?code=HZG4-19-T&view=print) · [20](sheet.html?code=HZG4-20-T&view=print) |
 | Graded 5 · 分级五 | from the page | [1](sheet.html?code=HZG5-01-T&view=print) · [2](sheet.html?code=HZG5-02-T&view=print) · [3](sheet.html?code=HZG5-03-T&view=print) · [4](sheet.html?code=HZG5-04-T&view=print) · [5](sheet.html?code=HZG5-05-T&view=print) · [6](sheet.html?code=HZG5-06-T&view=print) · [7](sheet.html?code=HZG5-07-T&view=print) · [8](sheet.html?code=HZG5-08-T&view=print) · [9](sheet.html?code=HZG5-09-T&view=print) · [10](sheet.html?code=HZG5-10-T&view=print) · [11](sheet.html?code=HZG5-11-T&view=print) · [12](sheet.html?code=HZG5-12-T&view=print) · [13](sheet.html?code=HZG5-13-T&view=print) · [14](sheet.html?code=HZG5-14-T&view=print) · [15](sheet.html?code=HZG5-15-T&view=print) · [16](sheet.html?code=HZG5-16-T&view=print) · [17](sheet.html?code=HZG5-17-T&view=print) · [18](sheet.html?code=HZG5-18-T&view=print) · [19](sheet.html?code=HZG5-19-T&view=print) · [20](sheet.html?code=HZG5-20-T&view=print) |
 
-## School levels
+## 小羊上山
 
-The order of the 汉字数独 game (the school list).
+Only level 5 is in book order so far; levels 1 to 4 keep the order of the 汉字数独 game (to do).
 
 | Level | Whole level | One sheet (2 pages) |
 |---|---|---|

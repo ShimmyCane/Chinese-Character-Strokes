@@ -19,7 +19,7 @@ function sheet(number, k, [front, back]) {
     if (laid.length !== 1) throw new Error(`chapter ${number} sheet ${k}: ${chars} does not fit one side`);
     return laid[0];
   });
-  return { code: `CH${number}-${pad(k)}`, title: `会写字 · 第${number}章 第${k}张 · 简体`, chars: [...front + back], pages, script: 'simplified' };
+  return { code: `CH${number}-${pad(k)}`, title: `插队落户 · 第${number}章 第${k}张 · 简体`, chars: [...front + back], pages, script: 'simplified' };
 }
 
 async function main() {
@@ -58,7 +58,7 @@ async function main() {
 <!-- Written by tools/make_chapter_sheets.js. -->
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>章節練習紙</title>
+<title>插隊落戶 · 練習紙</title>
 <style>
 body{margin:0;font-family:"PingFang TC","Noto Sans TC",system-ui,sans-serif;background:#fbf7ef;color:#22262b}
 header{padding:16px 20px 4px;max-width:760px;margin:0 auto} h1{font-size:24px;margin:0 0 4px} header p{margin:4px 0;color:#5a5f66}
@@ -73,7 +73,7 @@ a.btn.main{background:#ffe29a;font-weight:700}
 </style></head><body>
 <header>
   <a href="../templates/index.html">← 回到模板樣張</a>
-  <h1>章節練習紙</h1>
+  <h1>插隊落戶</h1>
   <p>${sheetCount} 張（雙面，長邊翻頁）· 模板 Ying</p>
   <p><a class="btn main" href="all.pdf" target="_blank" rel="noopener">🖨️ 全部打印（${sheetCount * 2} 頁）</a></p>
 </header>

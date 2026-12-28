@@ -1,5 +1,9 @@
 # 中文筆畫 — To do
 
+## 小羊上山: book order (2026-12-28)
+
+- [ ] Levels 1 to 4: put the characters in the books' order. Needs input (the book pages, as was done for level 5). Only level 5 is in order now; the print page says so.
+
 ## Round 1 — notes from the family database (2026-11-10)
 
 Source: `zhbh_notes` (9 open notes, all on version 0.1.0). Each item below says whether the code already does it.
