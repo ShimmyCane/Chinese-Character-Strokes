@@ -17,6 +17,10 @@
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
   a.btn { display: inline-block; padding: 12px 16px; min-height: 48px; border: 2px solid #22262b; border-radius: 12px; background: #ffd9c2; color: #22262b; text-decoration: none; font-size: 16px; box-shadow: 0 3px 0 #22262b; }
   a.btn.quiet { background: #fff; }
+  a.thumb { display: inline-block; margin-top: 8px; border: 2px solid #22262b; border-radius: 8px; overflow: hidden; background: #fff; line-height: 0; max-width: 100%; }
+  a.thumb img { width: 220px; max-width: 100%; height: auto; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  figure { margin: 0; width: 220px; max-width: 100%; text-align: center; }
   .back { display: inline-block; margin: 0 20px 6px; }
 </style>
 </head>
@@ -24,28 +28,36 @@
 <header>
   <a class="back btn quiet" href="../../index.html">← 回首頁</a>
   <h1>練習紙模板</h1>
-  <p>主要版式和三個還在看的新版式。每一種都可以打開樣張（PDF）看一看。</p>
+  <p>點圖打開樣張（PDF）。</p>
 </header>
 <main>
   <section>
     <h2>Ying <small>主要版式（所有練習紙都用它）</small></h2>
     <p>每面五個字：拼音和字在左，筆順在上，下面八格；前兩格有淡淡的字可以描。底下是詞語和一句話。黑白印刷。</p>
-    <div class="links"><a class="btn" href="template-ying.pdf">打開樣張（兩面）</a><a class="btn quiet" href="../chapters/index.html">打開六章練習紙</a></div>
+    <a class="thumb" href="template-ying.pdf"><img src="thumbs/ying.jpg" alt="Ying 樣張" width="220" loading="lazy"></a>
   </section>
 
   <section>
     <h2>D <small>詞花，一紙一字</small></h2>
-    <div class="links"><a class="btn quiet" href="ideas/template-d-word-flower.pdf">打開樣張</a></div>
+    <a class="thumb" href="ideas/template-d-word-flower.pdf"><img src="thumbs/d.jpg" alt="D 樣張" width="220" loading="lazy"></a>
   </section>
 
   <section>
     <h2>E <small>部首家族（複習卷）</small></h2>
-    <div class="links"><a class="btn quiet" href="template-e-mouth.pdf">打開樣張</a></div>
+    <a class="thumb" href="template-e-mouth.pdf"><img src="thumbs/e.jpg" alt="E 樣張" width="220" loading="lazy"></a>
   </section>
 
   <section>
     <h2>K <small>對對碰</small></h2>
-    <div class="links"><a class="btn quiet" href="ideas/template-f-match.pdf">打開樣張</a></div>
+    <a class="thumb" href="ideas/template-f-match.pdf"><img src="thumbs/k.jpg" alt="K 樣張" width="220" loading="lazy"></a>
+  </section>
+  <section>
+    <h2>Archive <small>收起的版式</small></h2>
+    <div class="row">
+      <figure><a class="thumb" href="../../archive/template_a/template_a_sample.pdf"><img src="thumbs/a.jpg" alt="A 樣張" width="220" loading="lazy"></a><figcaption>A</figcaption></figure>
+      <figure><a class="thumb" href="../../archive/template_b/template-b.pdf"><img src="thumbs/b.jpg" alt="B 樣張" width="220" loading="lazy"></a><figcaption>B</figcaption></figure>
+      <figure><a class="thumb" href="../../archive/template_c/template-c.pdf"><img src="thumbs/c.jpg" alt="C 樣張" width="220" loading="lazy"></a><figcaption>C</figcaption></figure>
+    </div>
   </section>
 </main>
 <script src="../../js/site.js"></script>

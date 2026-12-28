@@ -27,7 +27,7 @@ for (const f of pages) {
   if (path.posix.join(path.posix.dirname(f), base, m[1]) !== 'js/site.js') fail(`${f}: wrong path ${m[1]}`);
 }
 const site = read('js/site.js');
-for (const [, p] of site.matchAll(/path: '([^'#]+)/g)) if (!fs.existsSync(path.join(root, p))) fail(`js/site.js lists ${p}, which does not exist`);
+for (const [, p] of site.matchAll(/path: '([^'#]+)/g)) if (!p.startsWith('https:') && !fs.existsSync(path.join(root, p))) fail(`js/site.js lists ${p}, which does not exist`);
 const version = site.match(/VERSION = '([^']+)'/)[1];
 if (!site.includes(`CHANGELOG = [\n  '${version} `)) fail(`no changelog line for ${version} at the top of js/site.js`);
 const words = JSON.parse(read('data/i18n.json'));

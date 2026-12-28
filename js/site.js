@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.17.0';
+  var VERSION = '0.18.0';
   var CHANGELOG = [
+  '0.18.0 首頁更簡單；模板樣張改成點圖打開，加上收起的 A、B、C；「新模板想法」換成 Quick Detail 連結',
   '0.17.0 打印頁分類改名：小羊上山、中文小學、插隊落戶；拿掉故事組',
   '0.16.0 練習紙上的字都有一句例句了',
   '0.15.0 練習紙全部改用 Ying 版式（黑白、每面五字、前兩格淡字描寫）；A、B、C 版式收起',
@@ -36,14 +37,10 @@
       { path: 'review.html', icon: '🔁', name: '複習', note: '看看還記不記得' }] },
     { title: '🖨️ 印練習紙', pages: [
       { path: 'print/index.html', icon: '📚', name: '全部練習紙', note: '現成的練習紙，按級別找' },
-      { path: 'print/index.html#make', icon: '🛠️', name: '自己挑選', note: '選故事組，直接列印' },
-      { path: 'print/chapters/index.html', icon: '🆕', name: '插隊落戶', note: '每章十張，模板 Ying' },
-      { path: 'print/groups/index.html', icon: '🗂️', name: '分組練習紙', note: '每組的 PDF' },
-      { path: 'groups.html', icon: '✂️', name: '修改分組', note: '挑組、改組、再列印' },
       { path: 'practice.html', icon: '⌨️', name: '打字做練習紙', note: '自己打上要練的字' }] },
     { title: '🧩 模板', pages: [
       { path: 'print/templates/index.html', icon: '🧩', name: '模板樣張', note: '主要版式和新版式' },
-      { path: 'print/templates/ideas/index.html', icon: '💡', name: '新模板想法', note: '看一看，選喜歡的' }] }
+      { path: 'https://shimmycane.github.io/Quick-Detail/', icon: '💡', name: 'Quick Detail', note: '畫草圖，聊新模板' }] }
   ];
   var HOME = { path: 'index.html', icon: '🏠', name: '首頁' };
 
@@ -87,7 +84,7 @@
       if (!shown.length) return;
       into.appendChild(el('h3', {}, g.title));
       shown.forEach(function (p) {
-        into.appendChild(el('a', { 'class': 'site-link', href: ROOT + p.path }, p.icon + ' ' + p.name));
+        into.appendChild(el('a', { 'class': 'site-link', href: /^https:/.test(p.path) ? p.path : ROOT + p.path }, p.icon + ' ' + p.name));
       });
     });
   }
