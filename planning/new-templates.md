@@ -1,6 +1,6 @@
 # New templates: ideas to look at
 
-Status: ideas only. D, E and F have sample pages (`print/templates/ideas/`, built by `tools/templates/build_ideas.py`). Nothing here is in use yet; pick the ones you want and they become real templates with a script and a page in the gallery.
+Status: three are kept. **E** (root family) is the weekly review sheet (`review.html`). **D** (word flower, one main character per sheet) and **F** (match up, first tried as K) have prototypes (`print/templates/ideas/`, built by `tools/templates/make_ideas.js` from `data/template_samples.json`). All other ideas are dropped. The list below is the first round of ideas.
 
 ## Built as samples
 

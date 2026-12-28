@@ -1,0 +1,7 @@
+{
+ "flower": [
+  {"centre": "大", "level": 5, "words": [["大山", "big mountain"], ["大树", "big tree"], ["高大", "tall"], ["好大", "so big"], ["大白兔", "big white rabbit"], ["大白天", "broad daylight"]]},
+  {"centre": "小", "level": 3, "words": [["小鸟", "little bird"], ["小草", "little grass"], ["大小", "size"], ["很小", "very small"], ["小白兔", "little white rabbit"], ["小花猫", "little tabby cat"]]}
+ ],
+ "match": [["山", "hill"], ["马", "horse"], ["月", "moon"], ["花", "flower"], ["虫", "bug"], ["云", "cloud"], ["鸟", "bird"], ["树", "tree"]]
+}
