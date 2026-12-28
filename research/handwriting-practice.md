@@ -12,7 +12,7 @@ Searched 2026-12-27. Lines marked **(found)** have a source below. Lines marked 
 - **(found)** Other reviews: at least 20 sessions; short and frequent helped children who were struggling.
 - **(found)** A Hong Kong study: air writing and pen writing both helped children learn characters more than looking did, with no difference between the two.
 - **Not found:** any study showing that big arm movements make small writing neater, or anything on picking a best box.
-- **So:** her quantity is worth keeping, spread out. A row done wrong practises the wrong shape, so look at the first three boxes before she fills the rest.
+- **So:** the quantity is worth keeping, spread out. A row done wrong practises the wrong shape, so look at the first three boxes before the rest is filled.
 
 ## Ideas to try
 1. **One giant character on the blackboard.** Whole arm from the shoulder, say each stroke name aloud, several times, once with eyes closed, then once small on paper straight after.
@@ -22,7 +22,7 @@ Searched 2026-12-27. Lines marked **(found)** have a source below. Lines marked 
 5. **Harder ones:** look for three seconds, cover, write. Build a character from its parts. Spot the wrong stroke in one you write on purpose. Brush and ink.
 6. **Sand or salt tray**, or a finger on sandpaper, for the feel of each stroke.
 7. **A looking book (读帖):** one page per stroke (the eight in 永), and one character through time (oracle bone, seal, clerical, regular, running, cursive) from historical masters. Read it like a picture book; no writing.
-8. **Best-one compliments:** she circles her favourite, you circle yours, and each says why.
+8. **Best-one compliments:** the child circles a favourite, you circle yours, and each says why.
 
 ## A week that could work
 Ten minutes a day: two days new sheet (half as many boxes if tired), one day blackboard, one day review sheet, one day games or the looking book.
