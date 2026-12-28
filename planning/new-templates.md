@@ -1,5 +1,7 @@
 # New templates: ideas to look at
 
+2026-12-28: **Ying's template** is now the main template (`js/sheet-draw.js`). A, B and C are archived in `archive/`. D, E and K stay for review.
+
 Status: three are kept. **E** (root family) is the weekly review sheet (`review.html`). **D** (word flower, one main character per sheet) and **F** (match up, first tried as K) have prototypes (`print/templates/ideas/`, built by `tools/templates/make_ideas.js` from `data/template_samples.json`). All other ideas are dropped. The list below is the first round of ideas.
 
 ## Built as samples

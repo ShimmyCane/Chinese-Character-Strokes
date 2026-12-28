@@ -1,21 +1,59 @@
 {
   "$comment": "Capability card for the Chinese worksheet repo (ShimmyCane/Chinese-Character-Strokes). Written in the MCP tool style: each tool has a name, a plain description and an input schema. Keep this in step with the repo; the copy the tutor reads is mirrored from here. Contains no names, scores or private text.",
   "repo": "ShimmyCane/Chinese-Character-Strokes",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "purpose": "Practice worksheets and a tracing game for Chinese characters (简体 and 繁體). Levels 1 to 5 and G1 to G5 come from the Chinese Character Sudoku levels; personal sheets can use any character that has stroke data.",
   "resources": [
-    { "uri": "data/levels.json", "description": "Characters per level, with pinyin, a stroke tip, a sample sentence and two words each. The one file to edit for wording." },
-    { "uri": "data/groups.json", "description": "Story groups for the generator (edit, then run build_sheets)." },
-    { "uri": "worksheets.json", "description": "Index of every stored sheet: code, characters, pinyin and links. Other apps read this." },
-    { "uri": "print/", "description": "Committed PDFs: level sheets (HZ1-01 to HZG5-27), level PDFs, print/index.html (the print library)." },
-    { "uri": "print/templates/index.html", "description": "Gallery of the templates A, B and C with a sample PDF each." },
-    { "uri": "print/personal/", "description": "Personal sheets made with template C." },
-    { "uri": "data/strokes.js", "description": "Stroke outlines and order for every character in the game. A character without stroke data cannot be drawn." }
+    {
+      "uri": "data/levels.json",
+      "description": "Characters per level, with pinyin, a stroke tip, a sample sentence and two words each. The one file to edit for wording."
+    },
+    {
+      "uri": "data/groups.json",
+      "description": "Story groups for the generator (edit, then run build_sheets)."
+    },
+    {
+      "uri": "worksheets.json",
+      "description": "Index of every stored sheet: code, characters, pinyin and links. Other apps read this."
+    },
+    {
+      "uri": "print/",
+      "description": "Committed PDFs: level sheets (HZ1-01 to HZG5-20), level PDFs, print/index.html (the print library)."
+    },
+    {
+      "uri": "print/templates/index.html",
+      "description": "Gallery: Ying's template (main) and D, E, K under review."
+    },
+    {
+      "uri": "data/strokes.js",
+      "description": "Stroke outlines and order for every character in the game. A character without stroke data cannot be drawn."
+    }
   ],
   "templates": [
-    { "id": "A", "name": "会写字 sheet (现有练习纸)", "page": "sheet.html and print/HZ*.pdf", "per_page": "7 to 8 characters, two sides", "tracing_guide": "no; boxes add one stroke at a time", "sample": "print/templates/template-a-sample.pdf" },
-    { "id": "B", "name": "practice sheet, five per page", "page": "tools/templates/make_template_b.py (copy of the Sudoku generator)", "per_page": 5, "tracing_guide": "yes, three traced boxes per character", "sample": "print/templates/template-b.pdf" },
-    { "id": "C", "name": "printed card style", "page": "tools/templates/build_template_c.py", "per_page": 9, "tracing_guide": "yes, a faint character in a 米字格 box", "sample": "print/templates/template-c.pdf" }
+    {
+      "id": "Ying",
+      "name": "main worksheet",
+      "page": "js/sheet-draw.js (sheet.html, print/, print.html, practice.html)",
+      "per_page": "5 characters a side, two sides",
+      "tracing_guide": "first box 25%, second box 10%",
+      "sample": "print/templates/template-ying.pdf"
+    },
+    {
+      "id": "D",
+      "name": "word flower (under review)",
+      "sample": "print/templates/ideas/template-d-word-flower.pdf"
+    },
+    {
+      "id": "E",
+      "name": "root family weekly review (under review)",
+      "page": "review.html",
+      "sample": "print/templates/template-e-mouth.pdf"
+    },
+    {
+      "id": "K",
+      "name": "match up (under review)",
+      "sample": "print/templates/ideas/template-f-match.pdf"
+    }
   ],
   "rules_for_new_worksheets": [
     "Two-sided: every worksheet has a front and a back.",
@@ -29,50 +67,54 @@
       "name": "build_weekly",
       "description": "Check the weekly review-sheet content (root families and sentences, template E) and build data/weekly.js; --preview writes a PDF. Content format: tools/WEEKLY_CONTENT.md.",
       "command": "node tools/build_weekly.js [--preview FAMILY] [--level N] [--week N] [--child a|b]",
-      "inputSchema": { "data/families/*.json": "a root family", "data/sentences.json": "[{ parts, end, blank, en }]" },
+      "inputSchema": {
+        "data/families/*.json": "a root family",
+        "data/sentences.json": "[{ parts, end, blank, en }]"
+      },
       "needs": "Node; playwright for --preview"
     },
     {
       "name": "record_practice",
       "description": "Note a finished sheet, a review result or the current practice focus in data/record.js (characters only, no name, no images). review.html shows the ticks and prints the review sheet.",
       "command": "node tools/record.js review|skill|sheet|level|praise|focus --child a|b …",
-      "inputSchema": { "chars": "the characters on the paper", "ok": "remembered at review", "forgot": "forgotten at review", "date": "YYYY-MM-DD, default today" },
+      "inputSchema": {
+        "chars": "the characters on the paper",
+        "ok": "remembered at review",
+        "forgot": "forgotten at review",
+        "date": "YYYY-MM-DD, default today"
+      },
       "needs": "Node"
     },
     {
       "name": "make_chapter_sheets",
-      "description": "Build the two-sided template A chapter worksheets, their combined PDFs and print/chapters/index.html from data/chapter_chars.json. Stops if a rule fails.",
+      "description": "Build the two-sided chapter worksheets, their combined PDFs and print/chapters/index.html from data/chapter_chars.json. Stops if a rule fails.",
       "command": "node tools/make_chapter_sheets.js",
-      "inputSchema": { "data/chapter_chars.json": "{ chapters: { reference-N: { chars, sheets: [[front4, back4] x10] } } }" },
+      "inputSchema": {
+        "data/chapter_chars.json": "{ chapters: { reference-N: { chars, sheets: [[front4, back4] x10] } } }"
+      },
       "needs": "Node, playwright"
     },
     {
       "name": "make_worksheets",
       "description": "Make the print pages for levels, sheets or a chosen set of characters. Writes out/ by default; --publish writes the committed print/ files.",
       "command": "node tools/make_worksheets.js [--level N] [--sheet N] [--chars 字字字] [--pdf] [--publish]",
-      "inputSchema": { "level": "1-5 or G1-G5", "sheet": "sheet number inside the level", "chars": "a string of characters, each with stroke data", "publish": "boolean, rewrites print/ and README.md" },
+      "inputSchema": {
+        "level": "1-5 or G1-G5",
+        "sheet": "sheet number inside the level",
+        "chars": "a string of characters, each with stroke data",
+        "publish": "boolean, rewrites print/ and README.md"
+      },
       "needs": "Node, npm install playwright"
     },
     {
       "name": "build_sheets",
       "description": "Add characters to data/levels.json (looks up pinyin, stroke shapes, names, 部首 and 结构) and refresh data/sheets.js.",
       "command": "node tools/build_sheets.js <node_modules> --add 婆医耳 --level 5",
-      "inputSchema": { "add": "string of characters, or a JSON list", "level": "1-5" },
+      "inputSchema": {
+        "add": "string of characters, or a JSON list",
+        "level": "1-5"
+      },
       "needs": "pinyin and stroke data from the hanzi-writer-data package"
-    },
-    {
-      "name": "build_template_c",
-      "description": "Make a template C card sheet (nine characters per Letter page) from a JSON list of characters.",
-      "command": "python3 tools/templates/build_template_c.py chars.json out.pdf [--title 汉字练习]",
-      "inputSchema": { "chars": "[{char, pinyin, words: [two words]}]" },
-      "needs": "pip install playwright; Chrome at /usr/bin/google-chrome or --chrome"
-    },
-    {
-      "name": "make_template_b",
-      "description": "Make a template B practice sheet (five characters per page) from a JSON list with the full fields.",
-      "command": "python3 tools/templates/make_template_b.py chars.json --strokes <strokes.json> --font-dir <lxgw files> --out <dir>",
-      "inputSchema": { "chars": "[{char, pinyin, radical, structure, similar, tip, words, sentence}]" },
-      "needs": "pip install shapely fonttools brotli playwright; the LXGW WenKai npm package; a strokes.json"
     },
     {
       "name": "test_sheets",
@@ -81,9 +123,9 @@
     }
   ],
   "requests_the_tutor_can_make": [
-    "A personal worksheet for named characters in template C (characters must have stroke data; the tutor lists them and the owner approves).",
+    "A personal worksheet for named characters (characters must have stroke data; print.html?chars=… draws it).",
     "A new level or story group (edit data/levels.json or data/groups.json, then build_sheets and make_worksheets --publish).",
-    "A change to a template (edit the template's script and sample, then update print/templates/)."
+    "A change to the template (edit js/sheet-draw.js, then rebuild the PDFs and the sample)."
   ],
   "limits": [
     "No database and no network writes from the sheets. Progress and notes stay on the device.",
@@ -92,7 +134,7 @@
     "A ticket is public: it may not name a family member, school, place or private text."
   ],
   "open": [
-    "Link to print/templates from the game settings (⚙️) — in progress.",
-    "Template C has a tracing box, which the sheet rule (no tracing outlines) forbids for sheet.html; the rule now applies to template A only."
+    "D, E and K are under review.",
+    "Many characters have no sentence yet; their sheets show words only."
   ]
 }

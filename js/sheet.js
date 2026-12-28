@@ -250,23 +250,14 @@
   $('printLevel').addEventListener('click', () => printPages(sheets()));
   $('printAll').addEventListener('click', () => printPages(data.levels.flatMap(l => sheetsFor(l.id))));
   // the other layout: the school practice page, with this sheet's (or the level's) characters in the sheet's script
-  const otherUrl = (list, title) => {
-    const chars = list.flatMap(s => s.chars).map(glyph).join('');
-    return `practice.html?chars=${encodeURIComponent(chars)}&title=${encodeURIComponent(title)}&script=${S.script}`;
-  };
-  $('printOther').addEventListener('click', () => { const s = sheets()[S.sheet]; window.open(otherUrl([s], s.title), '_blank'); });
-  $('printOtherLevel').addEventListener('click', () => { const l = data.levels.find(x => x.id === S.level); window.open(otherUrl(sheets(), `${Draw.label(S.level)} · ${l.name}`), '_blank'); });
-  // options for the printed pages: the English line (off) and the 25% ghost in empty boxes (off)
+  // options for the printed pages: the English line (off)
   Draw.options.english = !!get('optEnglish', false);
-  Draw.options.ghost = !!get('optGhost', false);
   $('optEnglish').checked = Draw.options.english;
-  $('optGhost').checked = Draw.options.ghost;
   const optChange = (key, id) => $(id).addEventListener('change', e => {
-    Draw.options[key] = e.target.checked; set(id === 'optEnglish' ? 'optEnglish' : 'optGhost', e.target.checked);
+    Draw.options[key] = e.target.checked; set(id, e.target.checked);
     drawSheet();
   });
   optChange('english', 'optEnglish');
-  optChange('ghost', 'optGhost');
   $('flip').value = get('flip', 'long');
   $('flip').addEventListener('change', e => set('flip', e.target.value));
   // Drawing on the sheet: off by default so taps reach the characters. Strokes are not printed or stored.

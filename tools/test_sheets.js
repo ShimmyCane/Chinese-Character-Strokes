@@ -39,9 +39,7 @@ for (const level of data.levels) {
   if (pages.length !== sheets.length * 2) fail(`level ${level.id}: ${pages.length} pages for ${sheets.length} sheets`);
   pages.forEach((p, i) => { if (/undefined|NaN/.test(p)) fail(`level ${level.id} page ${i + 1} has undefined or NaN`); });
   for (const s of sheets) for (const page of s.pages) {
-    for (const b of page) if (b.rows * 8 <= data.chars[b.ch].strokes.length) fail(`${s.code} ${b.ch}: no empty box`);
-    const height = page.reduce((sum, b) => sum + 18 + b.rows * 97.5 + 4, 0);
-    if (height > 970) fail(`${s.code}: the rows are ${height} units tall, more than the page`);
+    if (page.length > Draw.PER_SIDE) fail(`${s.code}: ${page.length} characters on a side, more than ${Draw.PER_SIDE}`);
   }
   console.log(`level ${level.id}: ${chars.length} characters, ${sheets.length} two-sided sheets`);
 }

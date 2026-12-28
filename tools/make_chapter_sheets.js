@@ -74,7 +74,7 @@ a.btn.main{background:#ffe29a;font-weight:700}
 <header>
   <a href="../templates/index.html">← 回到模板樣張</a>
   <h1>章節練習紙</h1>
-  <p>${sheetCount} 張（雙面，長邊翻頁）· 模板 A</p>
+  <p>${sheetCount} 張（雙面，長邊翻頁）· 模板 Ying</p>
   <p><a class="btn main" href="all.pdf" target="_blank" rel="noopener">🖨️ 全部打印（${sheetCount * 2} 頁）</a></p>
 </header>
 <main class="chapters">
