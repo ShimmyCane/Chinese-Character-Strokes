@@ -26,16 +26,16 @@
   ],
   "tools": [
     {
-      "name": "make_review_sheets",
-      "description": "Two-sided weekly review sheets from data/review_weeks.json, only characters already written. Writes print/review/.",
-      "command": "node tools/make_review_sheets.js",
-      "inputSchema": { "data/review_weeks.json": "[{ week, from, front: [[ch, clue]], words: [[word, english]], focus: { chars, zh, en } }]" },
-      "needs": "Node, playwright"
+      "name": "build_weekly",
+      "description": "Check the weekly review-sheet content (root families and sentences, template E) and build data/weekly.js; --preview writes a PDF. Content format: tools/WEEKLY_CONTENT.md.",
+      "command": "node tools/build_weekly.js [--preview FAMILY] [--level N] [--week N] [--child a|b]",
+      "inputSchema": { "data/families/*.json": "a root family", "data/sentences.json": "[{ parts, end, blank, en }]" },
+      "needs": "Node; playwright for --preview"
     },
     {
       "name": "record_practice",
       "description": "Note a finished sheet, a review result or the current practice focus in data/record.js (characters only, no name, no images). review.html shows the ticks and prints the review sheet.",
-      "command": "node tools/record.js sheet CODE --chars 字字 [--traced] | review --ok 字 --forgot 字 | focus \"…\"",
+      "command": "node tools/record.js review|skill|sheet|level|praise|focus --child a|b …",
       "inputSchema": { "chars": "the characters on the paper", "ok": "remembered at review", "forgot": "forgotten at review", "date": "YYYY-MM-DD, default today" },
       "needs": "Node"
     },

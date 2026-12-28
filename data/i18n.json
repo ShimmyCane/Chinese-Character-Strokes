@@ -1,9 +1,4 @@
 {
- "每週一張": {"en": "One a week"},
- "雙面列印，一星期一張。": {"en": "Print two-sided, one sheet a week."},
- "第一週": {"en": "Week 1"},
- "第二週": {"en": "Week 2"},
- "第三週": {"en": "Week 3"},
  "做得好的字": {"en": "What she did well"},
  "中文筆畫": {"en": "Chinese Strokes"},
  "首頁": {"en": "Home"},
@@ -327,12 +322,6 @@
  "看看還記不記得": {"en": "See what is still remembered"},
  "複習 · 會寫字": {"en": "Review · Writing"},
  "這次練習的重點": {"en": "Practise these this time"},
- "複習卷": {"en": "Review sheet"},
- "今天要複習 {} 個字，一張 {} 個": {"en": "{} characters to review today, {} to a sheet"},
- "下次複習：{}": {"en": "Next review: {}"},
- "沒有要複習的字": {"en": "Nothing to review"},
- "看拼音和詞語，不看筆順，自己寫出方框裡的字。": {"en": "Read the pinyin and the word, then write the boxed character from memory."},
- "印複習卷": {"en": "Print the review sheet"},
  "記下結果": {"en": "Record the results"},
  "寫完以後，每個字點一下：記得，再點一下：忘了。": {"en": "After writing, tap a character once for remembered, again for forgot."},
  "全部記得": {"en": "All remembered"},
@@ -341,5 +330,14 @@
  "複製": {"en": "Copy"},
  "學會的字": {"en": "Characters learned"},
  "學會了 {} 個字": {"en": "{} characters learned"},
- "✓ 學會了，★ 記牢了，✗ 上次忘了，虛線：描過，還沒自己寫": {"en": "✓ learned, ★ kept, ✗ forgot last time, dashed: traced, not yet written alone"}
+ "✓ 學會了，★ 記牢了，✗ 上次忘了，虛線：描過，還沒自己寫": {"en": "✓ learned, ★ kept, ✗ forgot last time, dashed: traced, not yet written alone"},
+ "每週複習卷": {"en": "Weekly review sheets"},
+ "雙面列印，一星期一張。後面幾週會跟著最新的結果改。": {"en": "Print two-sided, one a week. Later weeks change with the latest results."},
+ "印這一週": {"en": "Print this week"},
+ "印四週": {"en": "Print four weeks"},
+ "排一排": {"en": "Order the words"},
+ "自己寫一句話": {"en": "Write your own sentence"},
+ "自己會": {"en": "On her or his own"},
+ "要幫忙": {"en": "With help"},
+ "還不會": {"en": "Not yet"}
 }

@@ -1,8 +1,8 @@
-// review.html: draws the ticks, prints the next review sheet and takes the marks.
+// review.html: the weekly sheets for this week and the next three, the marks, and the ticks, for child a or b.
 // The record is data/record.js. Marks made here wait in this browser until they are added to that file.
 (function () {
   'use strict';
-  var R = window.HZReview, data = window.HZ_SHEETS, record = window.HZ_RECORD, SIZE = 12;
+  var R = window.HZReview, W = window.HZWeekly, data = window.HZ_SHEETS, content = window.HZ_WEEKLY;
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, attrs, text) {
     var n = document.createElement(tag);
@@ -13,31 +13,73 @@
   var load = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   var store = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (window.logError) window.logError('could not save on this device', e); } };
   var today = new Date().toLocaleDateString('en-CA');
-  var key = function (r) { return r.date + '|' + (r.ok || '') + '|' + (r.forgot || ''); };
-  var inFile = record.reviews.map(key);
-  var pending = load('zhbh.reviewPending', []).filter(function (r) { return inFile.indexOf(key(r)) < 0; });
-  store('zhbh.reviewPending', pending);
+  var key = function (r) { return [r.date, r.what || '', r.result || '', r.ok || '', r.forgot || ''].join('|'); };
+  var NOW = Math.max(0, W.weekOf(today));
+  var SKILLS = [['order', '排一排'], ['own', '自己寫一句話']], RESULTS = [['alone', '自己會'], ['help', '要幫忙'], ['notyet', '還不會']];
 
-  var list, sheet, marks = {};
+  var child = load('zhbh.child', 'a') === 'b' ? 'b' : 'a', week = NOW, marks = {}, skill = {}, record, pending, list;
+  function open() {
+    record = window.HZ_RECORD[child];
+    var done = record.reviews.concat(record.skills).map(key);
+    pending = load('zhbh.pending.' + child, []).filter(function (r) { return done.indexOf(key(r)) < 0; });
+    store('zhbh.pending.' + child, pending);
+    marks = {}; skill = {};
+    refresh();
+  }
+  var plan = function (n) { return W.plan(content, data, record, list, n, child === 'b' ? 1 : 0); };
+  var pages = function (p) { var who = child.toUpperCase(); return W.front(data, p, who) + W.back(data, p, who); };
+
   function refresh() {
-    list = R.status({ sheets: record.sheets, reviews: record.reviews.concat(pending) });
-    var by = {};
-    list.forEach(function (c) { by[c.ch] = c; });
-    // the sheet on paper stays the same until its marks are saved
-    var held = load('zhbh.reviewSheet', '');
-    sheet = held ? Array.from(held).map(function (ch) { return by[ch]; }).filter(Boolean) : [];
-    if (!sheet.length) sheet = R.pick(list, SIZE);
+    list = R.status({ sheets: record.sheets, reviews: record.reviews.concat(pending.filter(function (r) { return !r.what; })) });
     draw();
   }
   function draw() {
-    var due = list.filter(function (c) { return c.due && c.due <= today; }).length;
-    var next = list.map(function (c) { return c.due; }).filter(Boolean).sort()[0];
-    $('dueText').textContent = due ? '今天要複習 ' + due + ' 個字，一張 ' + sheet.length + ' 個' : next ? '下次複習：' + next : '沒有要複習的字';
-    $('count').textContent = '學會了 ' + list.filter(function (c) { return c.learned; }).length + ' 個字';
+    Array.prototype.forEach.call(document.querySelectorAll('#kids button'), function (b) { b.classList.toggle('on', b.dataset.child === child); });
+    var weeks = $('weeks'), p = plan(week);
+    weeks.textContent = '';
+    [0, 1, 2, 3].forEach(function (i) {
+      var n = NOW + i, b = weeks.appendChild(el('button', { type: 'button', 'class': 'tag' + (n === week ? ' on' : '') }, W.mondayOf(n) + ' · ' + plan(n).fam.part));
+      b.addEventListener('click', function () { week = n; marks = {}; skill = {}; draw(); });
+    });
+    $('preview').innerHTML = pages(p);
 
-    var groups = $('groups');
+    var m = $('marks');
+    m.textContent = '';
+    p.tested.forEach(function (ch) {
+      var b = m.appendChild(el('button', { type: 'button', 'class': 'mark han' }, ch));
+      var note = b.appendChild(el('small', {}));
+      var show = function () { b.dataset.v = marks[ch] || ''; note.textContent = marks[ch] === 'ok' ? '✓' : marks[ch] === 'forgot' ? '✗' : '？'; };
+      b.addEventListener('click', function () { marks[ch] = marks[ch] === 'ok' ? 'forgot' : marks[ch] === 'forgot' ? '' : 'ok'; show(); });
+      show();
+    });
+    var sk = $('skills');
+    sk.textContent = '';
+    SKILLS.forEach(function (s) {
+      var row = sk.appendChild(el('div', { 'class': 'row' }));
+      row.appendChild(el('b', {}, s[1]));
+      RESULTS.forEach(function (r) {
+        var b = row.appendChild(el('button', { type: 'button', 'class': 'tag' + (skill[s[0]] === r[0] ? ' on' : '') }, r[1]));
+        b.addEventListener('click', function () { skill[s[0]] = skill[s[0]] === r[0] ? '' : r[0]; draw(); });
+      });
+      var last = record.skills.concat(pending).filter(function (x) { return x.what === s[0]; }).pop();
+      if (last) row.appendChild(el('span', { 'class': 'muted' }, last.date + ' ' + RESULTS.filter(function (r) { return r[0] === last.result; })[0][1]));
+    });
+
+    $('pendingBox').hidden = !pending.length;
+    $('out').value = pending.map(function (r) {
+      var start = 'node tools/record.js ' + (r.what ? 'skill' : 'review') + ' --child ' + child + ' --date ' + r.date;
+      return r.what ? start + ' --what ' + r.what + ' --result ' + r.result : start + (r.ok ? ' --ok ' + r.ok : '') + (r.forgot ? ' --forgot ' + r.forgot : '');
+    }).join('\n');
+
+    ['praise', 'focus'].forEach(function (k) {
+      $(k + 'Box').hidden = !record[k].length;
+      $(k).textContent = '';
+      record[k].forEach(function (f) { $(k).appendChild(el('li', { lang: 'zh-Hans' }, f)); });
+    });
+
+    $('count').textContent = '學會了 ' + list.filter(function (c) { return c.learned; }).length + ' 個字';
+    var groups = $('groups'), box = {};
     groups.textContent = '';
-    var box = {};
     list.forEach(function (c) {
       if (!box[c.code]) {
         var g = groups.appendChild(el('div', { 'class': 'group' }));
@@ -48,70 +90,30 @@
       var t = box[c.code].appendChild(el('div', { 'class': 'tick ' + kind }, c.ch));
       t.appendChild(el('i', {}, { traced: '·', forgot: '✗', kept: '★', ok: '✓' }[kind]));
     });
-
-    var m = $('marks');
-    m.textContent = '';
-    sheet.forEach(function (c) {
-      var b = m.appendChild(el('button', { type: 'button', 'class': 'mark han' }, c.ch));
-      var note = b.appendChild(el('small', {}));
-      var show = function () { b.dataset.v = marks[c.ch] || ''; note.textContent = marks[c.ch] === 'ok' ? '✓' : marks[c.ch] === 'forgot' ? '✗' : '？'; };
-      b.addEventListener('click', function () {
-        marks[c.ch] = marks[c.ch] === 'ok' ? 'forgot' : marks[c.ch] === 'forgot' ? '' : 'ok';
-        show();
-      });
-      show();
-    });
-    $('pendingBox').hidden = !pending.length;
-    $('out').value = pending.map(function (r) {
-      return 'node tools/record.js review --date ' + r.date + (r.ok ? ' --ok ' + r.ok : '') + (r.forgot ? ' --forgot ' + r.forgot : '');
-    }).join('\n');
   }
-  function print() {
-    var chars = sheet.map(function (c) { return c.ch; });
-    store('zhbh.reviewSheet', chars.join(''));
-    var area = $('printArea');
-    area.textContent = '';
-    var page = area.appendChild(el('div', { 'class': 'print-sheet rv' }));
-    page.appendChild(el('h2', {}, 'Learning Chinese strokes as kangaroos · 复习'));
-    var sub = page.appendChild(el('div', { 'class': 'sub' }));
-    sub.appendChild(el('span', {}, today));
-    sub.appendChild(el('span', {}, 'Name ______________'));
-    var items = page.appendChild(el('div', { 'class': 'items' }));
-    sheet.forEach(function (c, i) {
-      var d = data.chars[c.ch], it = items.appendChild(el('div', { 'class': 'item' }));
-      it.appendChild(el('b', {}, (i + 1) + '. ' + d.py));
-      it.appendChild(el('span', { lang: 'zh-Hans' }, R.clue(c.ch, d.words, chars, function (x) { return data.chars[x].py; })));
-      var boxes = it.appendChild(el('div', { 'class': 'boxes' }));
-      boxes.appendChild(el('div'));
-      boxes.appendChild(el('div'));
-    });
-    page.appendChild(el('div', { 'class': 'answers', lang: 'zh-Hans' }, chars.map(function (ch, i) { return (i + 1) + ' ' + ch; }).join('　')));
+  function print(weeks) {
+    $('printArea').innerHTML = weeks.map(function (n) { return pages(plan(n)); }).join('');
     window.print();
   }
 
-  $('print').addEventListener('click', print);
-  $('allOk').addEventListener('click', function () { sheet.forEach(function (c) { if (!marks[c.ch]) marks[c.ch] = 'ok'; }); draw(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#kids button'), function (b) {
+    b.addEventListener('click', function () { child = b.dataset.child; store('zhbh.child', child); week = NOW; open(); });
+  });
+  $('print').addEventListener('click', function () { print([week]); });
+  $('printAll').addEventListener('click', function () { print([NOW, NOW + 1, NOW + 2, NOW + 3]); });
+  $('allOk').addEventListener('click', function () { plan(week).tested.forEach(function (ch) { if (!marks[ch]) marks[ch] = 'ok'; }); draw(); });
   $('save').addEventListener('click', function () {
-    var pickBy = function (v) { return sheet.filter(function (c) { return marks[c.ch] === v; }).map(function (c) { return c.ch; }).join(''); };
-    var r = { date: today, ok: pickBy('ok'), forgot: pickBy('forgot') };
-    if (!r.ok && !r.forgot) return;
-    pending.push(r);
-    store('zhbh.reviewPending', pending);
-    store('zhbh.reviewSheet', '');
-    marks = {};
+    var by = function (v) { return Object.keys(marks).filter(function (c) { return marks[c] === v; }).join(''); };
+    var r = { date: today, ok: by('ok'), forgot: by('forgot') };
+    if (r.ok || r.forgot) pending.push(r);
+    SKILLS.forEach(function (s) { if (skill[s[0]]) pending.push({ date: today, what: s[0], result: skill[s[0]] }); });
+    store('zhbh.pending.' + child, pending);
+    marks = {}; skill = {};
     refresh();
   });
   $('copy').addEventListener('click', function () {
     $('out').select();
     if (navigator.clipboard) navigator.clipboard.writeText($('out').value).catch(function (e) { if (window.logError) window.logError('could not copy', e); });
   });
-  if (record.praise && record.praise.length) {
-    $('praiseBox').hidden = false;
-    record.praise.forEach(function (f) { $('praise').appendChild(el('li', { lang: 'zh-Hans' }, f)); });
-  }
-  if (record.focus && record.focus.length) {
-    $('focusBox').hidden = false;
-    record.focus.forEach(function (f) { $('focus').appendChild(el('li', { lang: 'zh-Hans' }, f)); });
-  }
-  refresh();
+  open();
 })();

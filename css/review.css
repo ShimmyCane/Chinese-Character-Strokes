@@ -15,13 +15,7 @@
 .mark[data-v="ok"] { background: #c8f0e0; }
 .mark[data-v="forgot"] { background: #ffe0da; }
 .out { width: 100%; min-height: 48px; font: 17px var(--ui); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
-#printArea .rv { width: 8.5in; height: 10.9in; padding: .5in .55in 0; color: #111; }
-.rv h2 { margin: 0; font: 700 20px var(--ui); }
-.rv .sub { display: flex; justify-content: space-between; font-size: 13px; margin: 2px 0 12px; }
-.rv .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: .4in; row-gap: .12in; }
-.rv .item b { font: 700 16px var(--ui); }
-.rv .item span { font: 22px var(--han); margin-left: 12px; }
-.rv .boxes { display: flex; margin-top: 2px; }
-.rv .boxes div { width: 1.1in; height: 1.1in; border: 2px solid #111; margin-right: -2px; }
-.rv .answers { margin-top: .2in; font: 14px var(--han); color: #777; transform: rotate(180deg); }
-@media print { #printArea .rv { height: 10.9in; overflow: hidden; } }
+/* the weekly sheet on screen is shrunk to fit; on paper it prints at full size */
+#preview{display:flex;flex-wrap:wrap;gap:12px}
+#preview .wk{zoom:.55;border:3px solid var(--ink);border-radius:8px}
+@media (max-width:760px){#preview .wk{zoom:.4}}

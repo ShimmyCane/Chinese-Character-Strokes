@@ -1,0 +1,20 @@
+/* The weekly review sheet (js/weekly.js): Letter pages, black and white. */
+.wk{width:8.5in;height:11in;box-sizing:border-box;padding:.4in .55in;overflow:hidden;background:#fff;color:#111;font:14px/1.45 "Playpen Sans","WenKai Sub",sans-serif;break-after:page}
+.wk header{display:flex;justify-content:space-between;font-weight:700}
+.wk .hero{display:flex;align-items:center;gap:.25in;border:3px solid #111;border-radius:18px;padding:.05in .25in;margin:.1in 0 .12in}
+.wk .hero b{font:400 28px "Playpen Sans","WenKai Sub",sans-serif}.wk .hero p{margin:2px 0}
+.wk h2{font:700 15px "Playpen Sans","WenKai Sub",sans-serif;margin:.1in 0 .05in;border-bottom:2px solid #111}
+.wk svg{flex:none}
+.wk .row{display:flex;align-items:center;gap:.16in;height:1.05in}.wk .row .say{width:1.7in}.wk .row .say b{font-size:17px}
+.wk-boxes{display:flex}.wk-boxes i{width:.98in;height:.98in;border:2px solid #111;margin-right:-2px;box-sizing:content-box;
+ background:linear-gradient(#bbb,#bbb) center/100% 1px no-repeat,linear-gradient(#bbb,#bbb) center/1px 100% no-repeat}
+.wk-boxes.small i{width:.7in;height:.7in}
+.wk .bank{display:flex;justify-content:space-between}.wk .bank div{display:flex;align-items:center;gap:6px}
+.wk .lines{display:grid;grid-template-columns:1fr 1fr;gap:.08in .3in;margin-top:.08in;font-size:24px}
+.wk .lines div{display:flex;align-items:center;gap:2px}
+.wk .blank{display:inline-block;width:.66in;height:.66in;border:2px solid #111;vertical-align:middle;margin:0 3px}
+.wk .find{display:flex;justify-content:space-between;padding:.04in .1in}
+.wk .pairs{display:grid;grid-template-columns:1fr 1fr;gap:.12in}
+.wk .fill{display:flex;align-items:center;font-size:26px;height:.82in}.wk small{font-size:12px;color:#444;margin-left:.2in}
+.wk .tiles{display:flex;align-items:center;gap:.12in;margin:.1in 0 .06in}.wk .tiles span{border:2px solid #111;border-radius:10px;padding:2px 14px;font-size:24px}
+.wk p{margin:.08in 0 .04in}.wk .draw{height:1.5in;border:2px dashed #999;border-radius:14px}
