@@ -152,7 +152,7 @@
   }
 
   var api = { START: START, levels: levels, forLevel: forLevel, checkFamily: checkFamily, checkSentences: checkSentences,
-    weekOf: weekOf, mondayOf: mondayOf, plan: plan, front: front, back: back };
+    weekOf: weekOf, mondayOf: mondayOf, plan: plan, front: front, back: back, glyph: glyph };
   root.HZWeekly = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

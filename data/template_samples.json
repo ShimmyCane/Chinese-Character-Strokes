@@ -1,0 +1,20 @@
+{
+ "flower": [
+  {"centre": "大", "petals": [["大人", "grown-up"], ["大树", "big tree"], ["大家", "everyone"], ["大小", "size"]]},
+  {"centre": "天", "petals": [["天上", "in the sky"], ["白天", "daytime"], ["春天", "spring"], ["天天", "every day"]]}
+ ],
+ "comic": [
+  {"when": "早上", "en": "In the morning", "words": ["起床", "太阳", "吃饭"]},
+  {"when": "公园里", "en": "In the park", "words": ["大树", "小鸟", "跑"]},
+  {"when": "晚上", "en": "At night", "words": ["月亮", "星星", "妈妈"]}
+ ],
+ "strokes": {"chars": ["人", "山", "马", "鸟", "花", "我"], "pairs": [["天", "太"], ["马", "鸟"], ["吃", "叫"]]},
+ "find": [
+  {"target": "大", "others": ["太", "天", "人"]},
+  {"target": "马", "others": ["鸟", "吗", "妈"]},
+  {"target": "木", "others": ["本", "林", "禾"]}
+ ],
+ "join": [["妈", 3, "mum"], ["好", 3, "good"], ["吃", 3, "eat"], ["她", 3, "she"], ["他", 2, "he"], ["林", 4, "forest"], ["明", 4, "bright"], ["说", 2, "speak"]],
+ "diary": [["星期一", "吃"], ["星期二", "看"], ["星期三", "玩"], ["星期四", "爱"], ["星期五", "高兴"]],
+ "match": [["山", "hill"], ["马", "horse"], ["月", "moon"], ["花", "flower"], ["虫", "insect"], ["雨", "rain"], ["鱼", "fish"], ["树", "tree"]]
+}

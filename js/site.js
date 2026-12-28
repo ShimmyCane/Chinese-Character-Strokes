@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.14.0';
+  var VERSION = '0.14.1';
   var CHANGELOG = [
+  '0.14.1 新模板樣張：詞花、看圖寫話、筆順、找一找、拼一拼、日記條、對對碰',
   '0.14.0 新增複習頁（review.html）：兩個小朋友各有記錄；每週一張部首家族複習卷，可以先看四週、直接列印；學會的字打勾',
   '0.13.0 ⚙️ 每一頁都一樣：說明、介面語言（简体中文預設、繁體中文、English）、讀音的聲音（先用普通話）、家庭登入、改進意見、版本記錄',
   '0.12.0 新首頁：所有頁面分類排好；每一頁都有 ⚙️，可以回首頁和去其他頁面。描紅遊戲搬到 game.html',

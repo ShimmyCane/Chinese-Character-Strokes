@@ -1,6 +1,6 @@
 # New templates: ideas to look at
 
-Status: ideas only. D, E and F have sample pages (`print/templates/ideas/`, built by `tools/templates/build_ideas.py`). Nothing here is in use yet; pick the ones you want and they become real templates with a script and a page in the gallery.
+Status: E was chosen and is now the weekly review sheet (`review.html`). D and F were turned down and replaced by D2 (word flower) and F2 (picture story). D2, F2 and G to K have sample pages (`print/templates/ideas/`, built by `tools/templates/make_ideas.js` from `data/template_samples.json`), waiting for his pick. The list below is the first round of ideas.
 
 ## Built as samples
 
