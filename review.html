@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/sheet.css">
+<link rel="stylesheet" href="css/weekly.css">
+<link rel="stylesheet" href="css/review.css">
+<title>複習 · 會寫字</title>
+</head>
+<body>
+<header class="top">
+  <h1 class="title">複習</h1>
+  <div class="row"><a class="btn quiet" href="./index.html">🏠 首頁</a></div>
+</header>
+<main class="wrap">
+  <div class="row" id="kids">
+    <button class="btn quiet" data-child="a" type="button">A</button>
+    <button class="btn quiet" data-child="b" type="button">B</button>
+  </div>
+
+  <section class="panel">
+    <h3>每週複習卷</h3>
+    <p class="muted">雙面列印，一星期一張。後面幾週會跟著最新的結果改。</p>
+    <div class="row" id="weeks"></div>
+    <div class="row">
+      <button class="btn" id="print" type="button">🖨️ 印這一週</button>
+      <button class="btn quiet" id="printAll" type="button">🖨️ 印四週</button>
+    </div>
+    <div id="preview"></div>
+  </section>
+
+  <section class="panel">
+    <h3>記下結果</h3>
+    <p class="muted">寫完以後，每個字點一下：記得，再點一下：忘了。</p>
+    <div class="marks" id="marks"></div>
+    <div id="skills"></div>
+    <div class="row">
+      <button class="btn ok" id="allOk" type="button">✓ 全部記得</button>
+      <button class="btn" id="save" type="button">儲存結果</button>
+    </div>
+    <div id="pendingBox" hidden>
+      <p class="muted">結果先存在這台裝置。把下面這行傳給 Claude，就會永久記下來。</p>
+      <textarea class="out" id="out" rows="3" readonly></textarea>
+      <button class="btn quiet" id="copy" type="button">複製</button>
+    </div>
+  </section>
+
+  <section class="panel" id="praiseBox" hidden>
+    <h3>🌟 做得好的字</h3>
+    <ul id="praise" class="han"></ul>
+  </section>
+
+  <section class="panel" id="focusBox" hidden>
+    <h3>這次練習的重點</h3>
+    <ul id="focus" class="han"></ul>
+  </section>
+
+  <section class="panel">
+    <h3>學會的字</h3>
+    <p id="count"></p>
+    <p class="muted key">✓ 學會了，★ 記牢了，✗ 上次忘了，虛線：描過，還沒自己寫</p>
+    <div id="groups"></div>
+  </section>
+</main>
+<div id="printArea"></div>
+<script src="data/sheets.js"></script>
+<script src="data/record.js"></script>
+<script src="data/weekly.js"></script>
+<script src="js/review-core.js"></script>
+<script src="js/weekly.js"></script>
+<script src="js/site.js"></script>
+<script src="js/review.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* review.html: the ticks, the marking list and the printed review sheet. Base look comes from sheet.css. */
+.key { font-size: 15px; }
+.group { margin: 10px 0; }
+.group h4 { margin: 0 0 4px; font: 600 15px var(--ui); color: var(--muted); }
+.ticks { display: flex; flex-wrap: wrap; gap: 6px; }
+.tick { min-width: 48px; min-height: 52px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-align: center; font: 26px/1.2 var(--han); padding: 2px 4px; }
+.tick i { display: block; font: 700 14px/1.2 var(--ui); font-style: normal; }
+.tick.ok { background: #c8f0e0; border-color: var(--accent); }
+.tick.kept { background: var(--sun); border: 2.5px solid var(--ink); }
+.tick.forgot { background: #ffe0da; border-color: var(--coral); }
+.tick.traced { border-style: dashed; color: var(--muted); }
+.marks { display: flex; flex-wrap: wrap; gap: 8px; }
+.mark { min-width: 76px; min-height: 68px; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 var(--ink); background: #fff; font: 30px/1.2 var(--han); color: var(--ink); cursor: pointer; }
+.mark small { display: block; font: 700 13px var(--ui); }
+.mark[data-v="ok"] { background: #c8f0e0; }
+.mark[data-v="forgot"] { background: #ffe0da; }
+.out { width: 100%; min-height: 48px; font: 17px var(--ui); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+/* the weekly sheet on screen is shrunk to fit; on paper it prints at full size */
+#preview{display:flex;flex-wrap:wrap;gap:12px}
+#preview .wk{zoom:.55;border:3px solid var(--ink);border-radius:8px}
+@media (max-width:760px){#preview .wk{zoom:.4}}

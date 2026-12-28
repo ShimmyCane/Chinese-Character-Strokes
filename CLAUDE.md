@@ -10,6 +10,13 @@ Purpose: a kids' iPad game for practising the characters on the weekly 中文 wo
 
 How to run: serve the folder (`python3 -m http.server`) and open `index.html` (the homepage; the tracing game is `game.html`). It also works when opened as a file, because the data is in classic scripts.
 
+Review (`review.html`): two children, `a` and `b` (never names). Each has a level in `data/record.js`; sheets use only characters up to it.
+- Weekly sheets are template E: front = one root family, back = fill in, word order, own sentence. The page builds this week and the next three from the latest record; nothing is baked.
+- Content is JSON a small model can write: `data/families/*.json` and `data/sentences.json`. Follow `tools/WEEKLY_CONTENT.md`, then `node tools/build_weekly.js` and `--preview <family>`. Read the Chinese yourself before committing.
+- Ticks: one for each character once written alone, reviews 3, 7, 14, 30 and 60 days later (the Learning Kangaroo spacing); forgot starts again at 3 days. Sentence skills are marked alone / help / not yet.
+- Finished sheets: `node tools/record.js sheet HZ2-01 --child a --chars 人儿子`. Read the characters off the paper, not the current sheet code. Results: the page writes the `review` and `skill` lines. Then `node tools/test_review.js`.
+- Coaching a parent: `research/coaching.md`.
+
 Weekly upload (the one file to edit):
 - Add a batch to `data/batches.json`: `{ "date": "YYYY-MM-DD", "lesson": "第二課", "items": [{ "ch": "字", "py": "pinyin" }] }`. Each upload date becomes its own tab, newest first.
 - Run `python3 tools/build_batches.py path/to/hanzi-writer-data/package` (writes `data/batches.js` and `data/strokes.js`; see its docstring to get the package).
@@ -35,4 +42,5 @@ Project rules:
 - The answer is shown after the set number of misses (default 2). Never leave a child stuck without the right answer.
 - Hints match 汉字数独 3.0 (💡 next stroke, 🙋 stroke name, ▶ 筆順 whole animation).
 - No names, scores or school details in any file (public repo). The worksheet photo is not committed.
+- A child's writing stays on paper: never commit, store or keep a photo, scan or copy of it. The one record allowed is `data/record.js` (level, which characters, when, remembered or forgot, sentence skills, compliments, practice points), for children `a` and `b`, with no names.
 - Bump `VERSION` and add a `CHANGELOG` line in `js/site.js` for each user-visible change.

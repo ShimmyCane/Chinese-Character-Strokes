@@ -1,0 +1,8 @@
+{
+ "part": "口", "py": "kǒu", "en": "mouth", "zh": "嘴巴", "strokes": 3,
+ "tip": "看到口，想到嘴巴。 When you see 口, think of your mouth.",
+ "does": { "title": "嘴巴做的事 Things your mouth does", "chars": [["吃", "eat", "吃饭"], ["喝", "drink", "喝水"], ["叫", "call out", "叫好"], ["唱", "sing", "唱歌"], ["听", "listen", "听话"]] },
+ "sounds": { "title": "说话的小声音 Little sounds we say", "chars": [["呢", "and you?"], ["啊", "wow!"], ["吗", "asks yes or no"], ["吧", "let’s"]],
+  "sentences": [["你好□？", "吗"], ["我很好，你□？", "呢"], ["我们走□！", "吧"], ["好大□！", "啊"]] },
+ "find": ["叫", "树", "喝", "妈", "听", "地", "吃", "马"]
+}

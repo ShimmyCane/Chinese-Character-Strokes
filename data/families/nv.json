@@ -1,0 +1,5 @@
+{
+ "part": "女", "py": "nǚ", "en": "woman, girl", "zh": "女人", "strokes": 3,
+ "does": { "title": "家里的女人 Women and girls in the family", "chars": [["妈", "mum", "妈妈"], ["姐", "big sister", "姐姐"], ["妹", "little sister", "妹妹"], ["奶", "grandma", "奶奶"], ["她", "she", "她们"], ["娃", "baby", "娃娃"]] },
+ "find": ["妈", "树", "姐", "山", "妹", "水", "她", "口"]
+}

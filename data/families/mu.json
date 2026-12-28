@@ -1,0 +1,5 @@
+{
+ "part": "木", "py": "mù", "en": "tree, wood", "zh": "树木", "strokes": 4,
+ "does": { "title": "常见的木字旁 Everyday words with 木", "chars": [["树", "tree", "大树"], ["林", "forest", "树林"], ["校", "school", "学校"], ["机", "machine", "飞机"]] },
+ "find": ["树", "山", "林", "口", "校", "水", "机", "火"]
+}

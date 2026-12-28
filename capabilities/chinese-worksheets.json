@@ -1,7 +1,7 @@
 {
   "$comment": "Capability card for the Chinese worksheet repo (ShimmyCane/Chinese-Character-Strokes). Written in the MCP tool style: each tool has a name, a plain description and an input schema. Keep this in step with the repo; the copy the tutor reads is mirrored from here. Contains no names, scores or private text.",
   "repo": "ShimmyCane/Chinese-Character-Strokes",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "purpose": "Practice worksheets and a tracing game for Chinese characters (简体 and 繁體). Levels 1 to 5 and G1 to G5 come from the Chinese Character Sudoku levels; personal sheets can use any character that has stroke data.",
   "resources": [
     { "uri": "data/levels.json", "description": "Characters per level, with pinyin, a stroke tip, a sample sentence and two words each. The one file to edit for wording." },
@@ -25,6 +25,20 @@
     "Run node tools/test_chapters.js, then look at every page before merging."
   ],
   "tools": [
+    {
+      "name": "build_weekly",
+      "description": "Check the weekly review-sheet content (root families and sentences, template E) and build data/weekly.js; --preview writes a PDF. Content format: tools/WEEKLY_CONTENT.md.",
+      "command": "node tools/build_weekly.js [--preview FAMILY] [--level N] [--week N] [--child a|b]",
+      "inputSchema": { "data/families/*.json": "a root family", "data/sentences.json": "[{ parts, end, blank, en }]" },
+      "needs": "Node; playwright for --preview"
+    },
+    {
+      "name": "record_practice",
+      "description": "Note a finished sheet, a review result or the current practice focus in data/record.js (characters only, no name, no images). review.html shows the ticks and prints the review sheet.",
+      "command": "node tools/record.js review|skill|sheet|level|praise|focus --child a|b …",
+      "inputSchema": { "chars": "the characters on the paper", "ok": "remembered at review", "forgot": "forgotten at review", "date": "YYYY-MM-DD, default today" },
+      "needs": "Node"
+    },
     {
       "name": "make_chapter_sheets",
       "description": "Build the two-sided template A chapter worksheets, their combined PDFs and print/chapters/index.html from data/chapter_chars.json. Stops if a rule fails.",
