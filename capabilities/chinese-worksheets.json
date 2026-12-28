@@ -26,6 +26,13 @@
   ],
   "tools": [
     {
+      "name": "make_review_sheets",
+      "description": "Two-sided weekly review sheets from data/review_weeks.json, only characters already written. Writes print/review/.",
+      "command": "node tools/make_review_sheets.js",
+      "inputSchema": { "data/review_weeks.json": "[{ week, from, front: [[ch, clue]], words: [[word, english]], focus: { chars, zh, en } }]" },
+      "needs": "Node, playwright"
+    },
+    {
       "name": "record_practice",
       "description": "Note a finished sheet, a review result or the current practice focus in data/record.js (characters only, no name, no images). review.html shows the ticks and prints the review sheet.",
       "command": "node tools/record.js sheet CODE --chars 字字 [--traced] | review --ok 字 --forgot 字 | focus \"…\"",

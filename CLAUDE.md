@@ -13,6 +13,7 @@ How to run: serve the folder (`python3 -m http.server`) and open `index.html` (t
 Review (`review.html`): one tick for each character once it has been written alone, then reviews 3, 7, 14, 30 and 60 days later (the Learning Kangaroo spacing); forgot starts again at 3 days.
 - When a finished sheet comes in: `node tools/record.js sheet HZ2-01 --chars 人儿子` (add `--traced` if it was traced). Read the characters off the paper, not the current sheet code: older printouts can hold different characters.
 - Review results: `node tools/record.js review --ok 大小 --forgot 爱` (the page writes this line). Then `node tools/test_review.js`.
+- Weekly review sheets (like the Learning Kangaroo maths review): edit `data/review_weeks.json`, then `node tools/make_review_sheets.js` writes `print/review/`. Only characters already written can be asked.
 - Coaching a parent: `research/coaching.md`.
 
 Weekly upload (the one file to edit):
