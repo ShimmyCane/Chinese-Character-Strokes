@@ -339,5 +339,21 @@
  "自己寫一句話": {"en": "Write your own sentence"},
  "自己會": {"en": "Alone"},
  "要幫忙": {"en": "With help"},
- "還不會": {"en": "Not yet"}
+ "還不會": {"en": "Not yet"},
+ "看每一種版式": {"en": "See every layout"},
+ "印這週的複習卷": {"en": "Print this week's review sheet"},
+ "記下結果、看後面幾週 →": {"en": "Record results and see later weeks →"},
+ "改名字": {"en": "Change name"},
+ "名字": {"en": "Name"},
+ "好": {"en": "OK"},
+ "名字只存在這台裝置。": {"en": "The name stays on this device only."},
+ "✓ 已存在這台裝置，後面幾週會跟著改。": {"en": "✓ Saved on this device. Later weeks change to match."},
+ "已存在這台裝置，後面幾週會跟著改。": {"en": "Saved on this device. Later weeks change to match."},
+ "要永久記下來，傳給 Claude。": {"en": "To keep it for good, send it to Claude."},
+ "傳給 Claude": {"en": "Send to Claude"},
+ "看傳出的內容": {"en": "See what is sent"},
+ "已複製，貼到和 Claude 的對話裡。": {"en": "Copied. Paste it into your chat with Claude."},
+ "級別": {"en": "Level"},
+ "複製不了，請長按下面的內容自己複製。": {"en": "Could not copy. Press and hold the text below to copy it."},
+ "複習卷": {"en": "Review sheet"}
 }

@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.14.1';
+  var VERSION = '0.15.0';
   var CHANGELOG = [
+  '0.15.0 首頁一按印本週複習卷；名字只存在裝置上；記結果更清楚；看筆順在手機上更短',
   '0.14.1 新模板樣張：D 詞花、F 對對碰',
   '0.14.0 新增複習頁（review.html）：兩個小朋友各有記錄；每週一張部首家族複習卷，可以先看四週、直接列印；學會的字打勾',
   '0.13.0 ⚙️ 每一頁都一樣：說明、介面語言（简体中文預設、繁體中文、English）、讀音的聲音（先用普通話）、家庭登入、改進意見、版本記錄',
@@ -39,8 +40,7 @@
       { path: 'groups.html', icon: '✂️', name: '修改分組', note: '挑組、改組、再列印' },
       { path: 'practice.html', icon: '⌨️', name: '打字做練習紙', note: '自己打上要練的字' }] },
     { title: '🧩 模板', pages: [
-      { path: 'print/templates/index.html', icon: '🧩', name: '模板樣張', note: 'A、B、C 三種版式' },
-      { path: 'print/templates/ideas/index.html', icon: '💡', name: '新模板想法', note: '看一看，選喜歡的' }] }
+      { path: 'print/templates/index.html', icon: '🧩', name: '模板樣張', note: '看每一種版式' }] }
   ];
   var HOME = { path: 'index.html', icon: '🏠', name: '首頁' };
 

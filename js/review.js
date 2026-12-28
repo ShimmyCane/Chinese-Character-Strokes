@@ -2,7 +2,7 @@
 // The record is data/record.js. Marks made here wait in this browser until they are added to that file.
 (function () {
   'use strict';
-  var R = window.HZReview, W = window.HZWeekly, data = window.HZ_SHEETS, content = window.HZ_WEEKLY;
+  var K = window.HZKids, W = window.HZWeekly, data = window.HZ_SHEETS, content = window.HZ_WEEKLY;
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, attrs, text) {
     var n = document.createElement(tag);
@@ -13,35 +13,35 @@
   var load = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   var store = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (window.logError) window.logError('could not save on this device', e); } };
   var today = new Date().toLocaleDateString('en-CA');
-  var key = function (r) { return [r.date, r.what || '', r.result || '', r.ok || '', r.forgot || ''].join('|'); };
-  var NOW = Math.max(0, W.weekOf(today));
+  var NOW = K.thisWeek();
   var SKILLS = [['order', '排一排'], ['own', '自己寫一句話']], RESULTS = [['alone', '自己會'], ['help', '要幫忙'], ['notyet', '還不會']];
 
-  var child = load('zhbh.child', 'a') === 'b' ? 'b' : 'a', week = NOW, marks = {}, skill = {}, record, pending, list;
+  var asked = (location.search.match(/[?&]child=([ab])/) || [])[1];
+  var child = asked || (load('zhbh.child', 'a') === 'b' ? 'b' : 'a'), week = NOW, marks = {}, skill = {}, record, pending, list;
   function open() {
     record = window.HZ_RECORD[child];
-    var done = record.reviews.concat(record.skills).map(key);
-    pending = load('zhbh.pending.' + child, []).filter(function (r) { return done.indexOf(key(r)) < 0; });
-    store('zhbh.pending.' + child, pending);
     marks = {}; skill = {};
+    $('nameRow').hidden = true;
+    $('sent').textContent = '';
     refresh();
   }
-  var plan = function (n) { return W.plan(content, data, record, list, n, child === 'b' ? 1 : 0); };
-  var pages = function (p) { var who = child.toUpperCase(); return W.front(data, p, who) + W.back(data, p, who); };
+  var plan = function (n) { return K.plan(child, n); };
+  var pages = function (n) { return K.pages(child, n); };
 
   function refresh() {
-    list = R.status({ sheets: record.sheets, reviews: record.reviews.concat(pending.filter(function (r) { return !r.what; })) });
+    pending = K.pending(child);
+    list = K.ticks(child);
     draw();
   }
   function draw() {
-    Array.prototype.forEach.call(document.querySelectorAll('#kids button'), function (b) { b.classList.toggle('on', b.dataset.child === child); });
+    Array.prototype.forEach.call(document.querySelectorAll('#kids [data-child]'), function (b) { b.classList.toggle('on', b.dataset.child === child); b.textContent = K.name(b.dataset.child); });
     var weeks = $('weeks'), p = plan(week);
     weeks.textContent = '';
     [0, 1, 2, 3].forEach(function (i) {
       var n = NOW + i, b = weeks.appendChild(el('button', { type: 'button', 'class': 'tag' + (n === week ? ' on' : '') }, W.mondayOf(n) + ' · ' + plan(n).fam.part));
       b.addEventListener('click', function () { week = n; marks = {}; skill = {}; draw(); });
     });
-    $('preview').innerHTML = pages(p);
+    $('preview').innerHTML = pages(week);
 
     var m = $('marks');
     m.textContent = '';
@@ -86,17 +86,17 @@
         g.appendChild(el('h4', {}, c.code));
         box[c.code] = g.appendChild(el('div', { 'class': 'ticks han' }));
       }
-      var kind = !c.learned ? 'traced' : c.last === 'forgot' ? 'forgot' : !c.due ? 'kept' : 'ok';
+      var kind = c.last === 'forgot' ? 'forgot' : !c.learned ? 'traced' : !c.due ? 'kept' : 'ok';
       var t = box[c.code].appendChild(el('div', { 'class': 'tick ' + kind }, c.ch));
       t.appendChild(el('i', {}, { traced: '·', forgot: '✗', kept: '★', ok: '✓' }[kind]));
     });
   }
   function print(weeks) {
-    $('printArea').innerHTML = weeks.map(function (n) { return pages(plan(n)); }).join('');
+    $('printArea').innerHTML = weeks.map(function (n) { return pages(n); }).join('');
     window.print();
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('#kids button'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('#kids [data-child]'), function (b) {
     b.addEventListener('click', function () { child = b.dataset.child; store('zhbh.child', child); week = NOW; open(); });
   });
   $('print').addEventListener('click', function () { print([week]); });
@@ -105,15 +105,31 @@
   $('save').addEventListener('click', function () {
     var by = function (v) { return Object.keys(marks).filter(function (c) { return marks[c] === v; }).join(''); };
     var r = { date: today, ok: by('ok'), forgot: by('forgot') };
-    if (r.ok || r.forgot) pending.push(r);
-    SKILLS.forEach(function (s) { if (skill[s[0]]) pending.push({ date: today, what: s[0], result: skill[s[0]] }); });
-    store('zhbh.pending.' + child, pending);
+        var lines = [];
+    if (r.ok || r.forgot) lines.push(r);
+    SKILLS.forEach(function (s) { if (skill[s[0]]) lines.push({ date: today, what: s[0], result: skill[s[0]] }); });
+    K.add(child, lines);
     marks = {}; skill = {};
+    $('sent').textContent = '';
     refresh();
   });
+  // the share sheet on a phone or iPad; elsewhere the text is copied to paste into the chat
   $('copy').addEventListener('click', function () {
-    $('out').select();
-    if (navigator.clipboard) navigator.clipboard.writeText($('out').value).catch(function (e) { if (window.logError) window.logError('could not copy', e); });
+    var text = $('out').value;
+    var copy = function () {
+      var done = function () { $('sent').textContent = '已複製，貼到和 Claude 的對話裡。'; };
+      var failed = function (e) { if (window.logError) window.logError('could not copy', e); $('sent').textContent = '複製不了，請長按下面的內容自己複製。'; $('out').closest('details').open = true; $('out').select(); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, failed); else failed('no clipboard');
+    };
+    if (navigator.share) navigator.share({ text: text }).catch(function (e) { if (e.name !== 'AbortError') copy(); });
+    else copy();
   });
+  $('rename').addEventListener('click', function () {
+    var n = K.name(child);
+    $('nameBox').value = n === child.toUpperCase() ? '' : n;
+    $('nameRow').hidden = false;
+    $('nameBox').focus();
+  });
+  $('nameSave').addEventListener('click', function () { K.setName(child, $('nameBox').value); $('nameRow').hidden = true; draw(); });
   open();
 })();

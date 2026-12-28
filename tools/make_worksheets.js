@@ -111,11 +111,11 @@ function library(byScript) {
 <base href="../">
 <link rel="stylesheet" href="css/sheet.css">
 <link rel="stylesheet" href="css/library.css">
-<title>Learning Chinese strokes as kangaroos · 打印练习纸</title>
+<title>打印练习纸 · 会写字</title>
 </head>
 <body>
 <header class="top">
-  <h1 class="title">Learning Chinese strokes as kangaroos <small>打印练习纸</small></h1>
+  <h1 class="title">打印练习纸 <small>会写字</small></h1>
   <nav class="nav">
     <a class="btn quiet" href="sheet.html">▶ 看笔顺</a>
     <a class="btn quiet" href="game.html">✏️ 描红游戏</a>

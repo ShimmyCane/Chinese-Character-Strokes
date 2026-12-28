@@ -15,8 +15,14 @@
 </header>
 <main class="wrap">
   <div class="row" id="kids">
-    <button class="btn quiet" data-child="a" type="button">A</button>
-    <button class="btn quiet" data-child="b" type="button">B</button>
+    <button class="btn quiet han" data-child="a" type="button">A</button>
+    <button class="btn quiet han" data-child="b" type="button">B</button>
+    <button class="btn quiet" id="rename" type="button">✏️ 改名字</button>
+  </div>
+  <div class="row" id="nameRow" hidden>
+    <input id="nameBox" class="out" maxlength="20" aria-label="名字">
+    <button class="btn" id="nameSave" type="button">好</button>
+    <span class="muted">名字只存在這台裝置。</span>
   </div>
 
   <section class="panel">
@@ -40,9 +46,11 @@
       <button class="btn" id="save" type="button">儲存結果</button>
     </div>
     <div id="pendingBox" hidden>
-      <p class="muted">結果先存在這台裝置。把下面這行傳給 Claude，就會永久記下來。</p>
-      <textarea class="out" id="out" rows="3" readonly></textarea>
-      <button class="btn quiet" id="copy" type="button">複製</button>
+      <p>✓ 已存在這台裝置，後面幾週會跟著改。</p>
+      <p class="muted">要永久記下來，傳給 Claude。</p>
+      <button class="btn" id="copy" type="button">📤 傳給 Claude</button>
+      <span id="sent" aria-live="polite"></span>
+      <details><summary class="muted">看傳出的內容</summary><textarea class="out" id="out" rows="3" readonly></textarea></details>
     </div>
   </section>
 
@@ -69,6 +77,7 @@
 <script src="data/weekly.js"></script>
 <script src="js/review-core.js"></script>
 <script src="js/weekly.js"></script>
+<script src="js/kids.js"></script>
 <script src="js/site.js"></script>
 <script src="js/review.js"></script>
 </body>
