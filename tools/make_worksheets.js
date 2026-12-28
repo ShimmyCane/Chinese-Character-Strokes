@@ -69,8 +69,8 @@ const SITE = 'https://shimmycane.github.io/Chinese-Character-Strokes/';
 const undated = pdf => Buffer.from(pdf.toString('latin1').replace(/(\/(?:CreationDate|ModDate) \(D:)\d{14}/g, '$120260101000000'), 'latin1');
 
 const SETS = [
-  { set: 'graded', title: 'Graded levels', note: '200 characters a level, easiest first.' },
-  { set: undefined, title: 'School levels', note: 'The order of the 汉字数独 game (the school list).' },
+  { set: 'graded', title: '中文小学', note: '200 characters a level, easiest first.' },
+  { set: undefined, title: '小羊上山', note: 'Only level 5 is in book order so far; levels 1 to 4 keep the order of the 汉字数独 game (to do).' },
 ];
 // each script has the same sets; simplified is the default
 const SCRIPTS = [
@@ -101,7 +101,14 @@ function library(byScript) {
       };
     });
   }
-  const catalogue = JSON.stringify({ scripts, groups }).replace(/</g, '\\u003c');
+  const chapters = Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'data', 'chapter_chars.json'), 'utf8')).chapters).map(([dir, c]) => {
+    const id = Number(dir.split('-')[1]);
+    return {
+      id, name: `第${id}章`, count: new Set(c.sheets.flat().join('')).size, pdf: `print/chapters/${dir}/chapter.pdf`,
+      sheets: c.sheets.map((pair, n) => ({ n: n + 1, chars: pair.join(''), print: `print/chapters/${dir}/worksheet-${String(n + 1).padStart(2, '0')}.pdf` })),
+    };
+  });
+  const catalogue = JSON.stringify({ scripts, groups, chapters }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <!-- Written by tools/make_worksheets.js --publish. -->
 <html lang="zh-Hans">

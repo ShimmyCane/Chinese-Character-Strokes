@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.16.0';
+  var VERSION = '0.17.0';
   var CHANGELOG = [
+  '0.17.0 打印頁分類改名：小羊上山、中文小學、插隊落戶；拿掉故事組',
   '0.16.0 練習紙上的字都有一句例句了',
   '0.15.0 練習紙全部改用 Ying 版式（黑白、每面五字、前兩格淡字描寫）；A、B、C 版式收起',
   '0.14.1 新模板樣張：D 詞花、F 對對碰',
@@ -36,7 +37,7 @@
     { title: '🖨️ 印練習紙', pages: [
       { path: 'print/index.html', icon: '📚', name: '全部練習紙', note: '現成的練習紙，按級別找' },
       { path: 'print/index.html#make', icon: '🛠️', name: '自己挑選', note: '選故事組，直接列印' },
-      { path: 'print/chapters/index.html', icon: '🆕', name: '章節練習紙', note: '每章十張，模板 Ying' },
+      { path: 'print/chapters/index.html', icon: '🆕', name: '插隊落戶', note: '每章十張，模板 Ying' },
       { path: 'print/groups/index.html', icon: '🗂️', name: '分組練習紙', note: '每組的 PDF' },
       { path: 'groups.html', icon: '✂️', name: '修改分組', note: '挑組、改組、再列印' },
       { path: 'practice.html', icon: '⌨️', name: '打字做練習紙', note: '自己打上要練的字' }] },

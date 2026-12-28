@@ -112,10 +112,10 @@
     return out;
   }
   const label = id => (String(id)[0] === 'G' ? 'Graded ' + String(id).slice(1) : 'Level ' + id);
-  const cnLabel = id => (String(id)[0] === 'G' ? '分级' + ['零', '一', '二', '三', '四', '五'][Number(String(id).slice(1))] : '第' + ['零', '一', '二', '三', '四', '五'][Number(id)] + '级');
+  const cnLabel = id => (String(id)[0] === 'G' ? '中文小学 · 第' + ['零', '一', '二', '三', '四', '五'][Number(String(id).slice(1))] + '级' : '小羊上山 · 第' + ['零', '一', '二', '三', '四', '五'][Number(id)] + '级');
   const sheetsOf = (data, levelId, script) => {
     const level = data.levels.find(l => l.id === levelId);
-    return toSheets(data, [...level.chars], `HZ${levelId}`, n => `会写字 · ${cnLabel(levelId)} · 第${n}张`, script, level.sheets && level.sheets.map(g => [...g]));
+    return toSheets(data, [...level.chars], `HZ${levelId}`, n => `${cnLabel(levelId)} · 第${n}张`, script, level.sheets && level.sheets.map(g => [...g]));
   };
   // sheets for any characters the data has
   const customSheets = (data, chars, script, code) => {

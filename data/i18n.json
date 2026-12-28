@@ -351,5 +351,11 @@
  "勾选要打印的组，再打印。": {"en": "Tick the groups, then print."},
  "打上要练的字，直接印": {"en": "Type the characters and print"},
  "每一级的字分成若干组。在下面改组名、改字（可以打字或粘贴），每一组的字必须正好各出现一次。勾选要打印的组，再打印。": {"en": "Each level is split into groups. Rename or edit them below (type or paste); every character must appear exactly once. Tick the groups, then print."},
- "選故事組，直接列印": {"en": "Pick story groups and print"}
+ "選故事組，直接列印": {"en": "Pick story groups and print"},
+ "小羊上山": {"en": "小羊上山"},
+ "中文小学": {"en": "中文小学"},
+ "插队落户": {"en": "插队落户"},
+ "插隊落戶": {"en": "插队落户"},
+ "插隊落戶 · 練習紙": {"en": "插队落户 · worksheets"},
+ "顺序还没对好，待补": {"en": "Order not checked yet (to do)"}
 }
