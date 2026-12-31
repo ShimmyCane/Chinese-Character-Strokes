@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.18.0';
+  var VERSION = '0.19.0';
   var CHANGELOG = [
+  '0.19.0 新增「中文小測」（check.html）：聽、說、讀、寫五級，說話任務和上課錄音',
   '0.18.0 首頁更簡單；模板樣張改成點圖打開，加上收起的 A、B、C；「新模板想法」換成 Quick Detail 連結',
   '0.17.0 打印頁分類改名：小羊上山、中文小學、插隊落戶；拿掉故事組',
   '0.16.0 練習紙上的字都有一句例句了',
@@ -34,7 +35,8 @@
     { title: '✏️ 練一練', pages: [
       { path: 'game.html', icon: '✏️', name: '描紅遊戲', note: '用手指或筆，一筆一筆寫' },
       { path: 'sheet.html', icon: '▶️', name: '看筆順', note: '看動畫，也可以印這一張' },
-      { path: 'review.html', icon: '🔁', name: '複習', note: '看看還記不記得' }] },
+      { path: 'review.html', icon: '🔁', name: '複習', note: '看看還記不記得' },
+      { path: 'check.html', icon: '🐼', name: '中文小測', note: '聽說讀寫，還能錄下一堂課' }] },
     { title: '🖨️ 印練習紙', pages: [
       { path: 'print/index.html', icon: '📚', name: '全部練習紙', note: '現成的練習紙，按級別找' },
       { path: 'practice.html', icon: '⌨️', name: '打字做練習紙', note: '自己打上要練的字' }] },

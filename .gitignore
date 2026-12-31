@@ -1,1 +1,11 @@
 out/
+
+# Recordings of people and what tools/lesson/ makes from them: never committed.
+*.webm
+*.m4a
+*.mp4
+*.ogg
+*.wav
+tools/lesson/**/transcript*.txt
+report*.md
+__pycache__/
