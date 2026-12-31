@@ -43,6 +43,9 @@ A kids' iPad game for the characters on the weekly 中文 worksheet. The child s
 ## Feedback notes
 "給我們的改進意見" in ⚙️, built from `02 Refs/Skills/feedback_notes.md`. Each note is saved with the date tab and character it is about. Notes stay on the device and are never sent anywhere.
 
+## Check (check.html, 0.19.0)
+Listening, speaking, reading and writing checks, recorded talk tasks and a lesson recorder. Design: `research/chinese-check.md`.
+
 ## Data storage
 No database. Progress and notes stay on the device.
 

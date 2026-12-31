@@ -1,0 +1,38 @@
+{
+  "learner": "Sample learner",
+  "note": "Invented data, to show the format.",
+  "reports": [
+    {
+      "person": "Sample learner",
+      "subject": "Chinese",
+      "role": "learner",
+      "observed_on": "2000-01-01",
+      "title": "Animals",
+      "data": {
+        "source": "invented",
+        "words": [
+          [
+            "Animals",
+            "well",
+            "猫",
+            "māo",
+            "cat",
+            "invented",
+            0
+          ]
+        ],
+        "ratings": [
+          {
+            "area": "Speaking",
+            "stars": 3,
+            "sure": "invented",
+            "why": "Short sentences."
+          }
+        ],
+        "notes": [
+          "Invented."
+        ]
+      }
+    }
+  ]
+}

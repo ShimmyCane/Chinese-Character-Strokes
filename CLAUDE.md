@@ -10,6 +10,8 @@ Purpose: a kids' iPad game for practising the characters on the weekly 中文 wo
 
 How to run: serve the folder (`python3 -m http.server`) and open `index.html` (the homepage; the tracing game is `game.html`). It also works when opened as a file, because the data is in classic scripts.
 
+Check (`check.html`, 中文小测): a first guess at listening, speaking, reading and writing in five stages, open speaking tasks, and a whole-lesson recorder. Design: `research/chinese-check.md`. Questions: `js/check-items.js`. `tools/lesson/` turns a saved recording into a report on a computer. Recordings, transcripts and reports are about real people: never in this repo. Bump the `?v=` in `check.html` when its files change.
+
 Review (`review.html`): two children, `a` and `b` (never names). Each has a level in `data/record.js`; sheets use only characters up to it.
 - Weekly sheets are template E: front = one root family, back = fill in, word order, own sentence. The page builds this week and the next three from the latest record; nothing is baked.
 - Content is JSON a small model can write: `data/families/*.json` and `data/sentences.json`. Follow `tools/WEEKLY_CONTENT.md`, then `node tools/build_weekly.js` and `--preview <family>`. Read the Chinese yourself before committing.
