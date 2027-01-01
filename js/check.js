@@ -8,7 +8,7 @@
   // errors go to the site's own panel (⚙️ 顯示錯誤)
   const logError = (what) => window.logError(what);
 
-  // saved state: { start, voice, kids: {a|b: {skill: {level, missed:[], date, start}}} }
+  // saved state: { start, voice, kids: {a|b|m|t: {skill: {level, missed:[], date, start}}} }
   const KEY = 'chinese-check.v1';
   let save = { start: 1, voice: 'device', kids: {} };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { logError('saved data could not be read'); }
@@ -72,7 +72,7 @@
         el('span', { class: 'badge' }, s.icon), el('span', { class: 'zh' }, s.zh), el('span', { class: 'small' }, d ? s.en + ' ✓' : s.en),
         el('span', { class: 'stars', 'aria-label': stars + ' of 5 can do' }, ...[0, 1, 2, 3, 4].map((i) => el('i', { class: i < stars ? 'on' : null }, '★'))));
     });
-    show(window.Art.scene(), el('h1', {}, '中文小测'),
+    show(window.Art.scene(window.AbilityMap.emoji), el('h1', {}, '中文小测'),
       el('p', { class: 'small' }, 'A grown-up sits beside the child. One part at a time; stop whenever it stops being fun.'),
       el('div', { class: 'skills' }, ...cards),
       btn('🗺️ 能力地图 Ability map', 'go', openMap),
@@ -130,14 +130,14 @@
       date: new Date().toISOString().slice(0, 10)
     };
     store(); run = null;
-    show(window.Art.cheer(), el('h1', {}, '做完了！'),
+    show(window.Art.cheer(window.AbilityMap.emoji), el('h1', {}, '做完了！'),
       btn('🏠 回去 Back', 'go', home), btn('📋 Results', 'mid', results));
   }
 
   function frame(...body) {
     const dots = window.ITEMS[run.skill][run.stage].map((_, k) => el('i', { class: k <= run.i ? 'on' : null }));
     const s = SKILLS.find((x) => x.id === run.skill);
-    show(el('div', { class: 'qhead k-' + s.id }, window.Art.head(), el('h2', {}, s.icon + ' ' + s.zh), el('div', { class: 'dots' }, ...dots)), ...body,
+    show(el('div', { class: 'qhead k-' + s.id }, window.Art.head(window.AbilityMap.emoji), el('h2', {}, s.icon + ' ' + s.zh), el('div', { class: 'dots' }, ...dots)), ...body,
       el('div', {}, btn('↩︎', '', back), btn('🏠', '', home)));
   }
   // with no device voice, the grown-up reads the words
@@ -234,7 +234,7 @@
 
   // ---- results ----
   function report() {
-    return ['Chinese check ' + window.Site.version + ', child ' + window.AbilityMap.child].concat(SKILLS.map((s) => {
+    return ['Chinese check ' + window.Site.version + ', ' + window.AbilityMap.emoji].concat(SKILLS.map((s) => {
       const d = done()[s.id];
       return d ? `${s.en}: stage ${d.level} of 5 (started at ${d.start}, ${d.date}). Missed: ${d.missed.join(', ') || 'none'}` : `${s.en}: not done`;
     })).join('\n');
@@ -249,7 +249,7 @@
     });
     const box = el('textarea', { readonly: '', 'aria-label': 'Result text' });
     box.value = report();
-    show(el('h1', {}, '📋 结果 · Child ' + window.AbilityMap.child),
+    show(el('h1', {}, '📋 结果 · ' + window.AbilityMap.emoji),
       el('table', {}, el('tr', {}, el('th', {}, 'Skill'), el('th', {}, 'Reached'), el('th', {}, 'To practise')), ...rows),
       el('p', { class: 'small' }, 'A first guess from a few questions on one day, not a grade. A stage below the start stage was not tested; if a child passes nothing, start lower.'),
       box, btn('📄 Copy for the tutor', 'go', () => {

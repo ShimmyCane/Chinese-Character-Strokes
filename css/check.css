@@ -96,10 +96,10 @@ main.wide{max-width:1100px}
 .am-chars .wrote{background:#8fd3a6;border-color:var(--ink)}.am-chars .traced{background:#ffe9a8;border-color:var(--ink)}
 /* header: home upper left; ⚙️ and the child toggle upper right, so neither covers an answer */
 #kidToggle{position:absolute;right:10px;top:10px;display:flex;gap:4px}
-#kidToggle button{width:48px;height:48px;font:inherit;font-weight:700;color:var(--ink);border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer}
-#kidToggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+#kidToggle button{width:48px;height:48px;padding:0;overflow:hidden;font:inherit;font-size:18px;white-space:nowrap;letter-spacing:-5px;text-indent:-2px;color:var(--ink);border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer}
+#kidToggle button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px #7a63c9}
 #kidToggle button:disabled{opacity:.3}
-body .site-gear{position:absolute;top:10px;bottom:auto;right:118px;width:48px;height:48px;font-size:24px}
+body .site-gear{position:absolute;top:10px;bottom:auto;right:222px;width:48px;height:48px;font-size:24px}
 body .site-drawer{position:absolute;top:66px;bottom:auto;right:10px}
 
 /* pictures and colour */
@@ -118,3 +118,5 @@ body{background:linear-gradient(#e8f3fd,var(--paper) 320px) no-repeat,var(--pape
 .art-hop{animation:jump 1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.art-hop{animation:none}}
 .choices{margin-bottom:10px}
+@media (max-width:389px){#kidToggle button{width:40px}body .site-gear{right:188px}}
+.art-cheer{width:min(320px,90%)}
