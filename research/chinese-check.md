@@ -18,6 +18,16 @@ Status: MVP 0.3.0 (2026-12-31). Not yet tried by a child or checked on an iPad.
 
 Five stages per part, three items each, 2 of 3 passes. It starts at the chosen stage, climbs while passing, and steps down if the first stage tried is missed. Each part gets its own stage.
 
+## Ability map (site 0.20.0)
+For the tutor. `js/check-map.js`. Each circle is one skill at one stage (20 circles, the same questions as above).
+- Every answer and every tutor mark is logged with its date, for children `a` and `b`, in the browser (`chinese-check.map.v1`). ↩︎ on a question takes its entry out again.
+- Colour, from the last three entries: can do (three entries scoring 2.5 or more), growing (half or better), not yet, not seen. Faded after 21 days without a new entry.
+- Ask next (ring): in each skill, the lowest circle that is not a fresh can do. ▶ asks its three questions only.
+- Next lesson: warm up (can do), teach (not yet, growing), find out (not seen).
+- Characters: from `data/record.js` (paper worksheets), not from the check.
+- 💾 saves a backup file and 📂 merges one back. Never commit a backup.
+- Limits: three questions is thin evidence and a four-picture question is guessed right one time in four. Maps do not sync between devices.
+
 ## Talk (0.2)
 Five open tasks (chat, say it again, picture story, retell, you teach) recorded as raw audio. The grown-up saves each take as a file. What to listen for: `Index repo: 03 Projects/My Curiosities/planning/chinese_speaking.md`.
 
@@ -33,7 +43,7 @@ Five open tasks (chat, say it again, picture story, retell, you teach) recorded 
 `tools/lesson/lesson.py` turns the file into a transcript with speakers and a report about the child, the adults and the topic. Every line is marked measured, counted or guess. A person confirms who the child is. The analysis runs without models on a typed transcript. Setup and limits: `tools/lesson/README.md`. What to do with a report: `Index repo: 03 Projects/My Curiosities/planning/lesson_loop.md`.
 
 ## Files
-`check.html`, `js/check-items.js` (all questions), `js/check.js`, `js/check-lesson.js` (the lesson recorder), `tools/lesson/`, `css/check.css`, `data/check-strokes.js`.
+`check.html`, `js/check-items.js` (all questions), `js/check.js`, `js/check-map.js`, `tools/test_check_map.js`, `js/check-lesson.js` (the lesson recorder), `tools/lesson/`, `css/check.css`, `data/check-strokes.js`.
 
 ## Limits
 - The lesson recorder has not run on a real iPad or for a full 30 minutes on any device. The report has not been tried on a real child's voice.
