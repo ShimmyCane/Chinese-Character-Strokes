@@ -70,7 +70,7 @@
       saveSession(newSession(j, email));
     } finally { t.done(); }
   }
-  function signOut() { saveSession(null); render(); }
+  function signOut() { saveSession(null); render(); document.dispatchEvent(new Event('family-changed')); }
 
   function render() {
     var status = $('familyStatus');
@@ -127,6 +127,7 @@
         await signIn($('familyEmail').value.trim(), $('familyPassword').value);
         $('familyPassword').value = '';
         render();
+        document.dispatchEvent(new Event('family-changed'));
         await sendAll();
       } catch (e) {
         failure('登入失敗', e);
@@ -143,6 +144,7 @@
   window.Family = {
     signedIn: function () { return !!session; },
     pushNotes: pushNotes,
+    fetch: dbFetch,
     checkDb: checkDb,
   };
 })();

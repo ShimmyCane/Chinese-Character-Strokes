@@ -12,15 +12,11 @@ const { chromium } = require('playwright');
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(url);
-    // results saved by 0.19 move to child a
-    await page.evaluate(() => localStorage.setItem('chinese-check.v1', JSON.stringify({ start: 1, voice: 'adult', done: { read: { level: 2, missed: [], date: '2026-12-31', start: 1 } } })));
-    await page.reload();
-    assert(await page.getByText('看结果').count(), 'old results are kept');
     const node = (id) => page.locator(`[data-node="${id}"]`);
     const dot = (id) => node(id).locator('.am-dot').getAttribute('class');
     const map = () => page.getByRole('button', { name: /Ability map/ }).click();
     await map();
-    assert.strictEqual(await page.locator('.am-cell').count(), 20);
+    assert.strictEqual(await page.locator('.am-cell').count(), 40);
     assert(/fog/.test(await dot('speak:0')));
     // three tutor marks make "can do"; undo takes one back
     await node('speak:0').click();
@@ -62,6 +58,37 @@ const { chromium } = require('playwright');
     await page.reload(); await map();
     assert.strictEqual(await page.getByRole('button', { name: 'Tiger', exact: true }).getAttribute('aria-pressed'), 'true');
     await page.getByRole('button', { name: 'Calf', exact: true }).click();
+    // a round adapts: right answers climb, and the result is a level
+    await page.getByRole('button', { name: 'Tiger', exact: true }).click();
+    await page.getByRole('button', { name: '🏠' }).last().click();
+    await page.evaluate(() => localStorage.setItem('chinese-check.v1', JSON.stringify({ start: 3, voice: 'adult' })));
+    await page.reload();
+    await page.getByRole('button', { name: /New round/ }).click();
+    const rightRead = () => page.evaluate(() => {
+      const shown = document.querySelector('.stagebox.text').textContent;
+      const it = window.ITEMS.read.flat().find((i) => i.text === shown);
+      [...document.querySelectorAll('.choices .card')].find((b) => b.textContent === it.c[0]).click();
+    });
+    for (let i = 0; i < 20 && !(await page.getByRole('button', { name: /Next/ }).count()); i++) {
+      await page.evaluate(() => {
+        const said = window.ITEMS.listen.flat();
+        const words = document.querySelector('details.adult');
+        const it = said.find((x) => words && words.textContent.endsWith(x.say));
+        const cards = [...document.querySelectorAll('.choices .card')];
+        const right = it.c[0];
+        const label = right.t || null;
+        (cards.find((b) => (label ? b.textContent === label : b.textContent === right.p && (!right.at || b.querySelector('.at-' + right.at)) && (!right.m || b.querySelector('.m-' + right.m))))).click();
+      });
+    }
+    assert(await page.getByText(/L(9|10) ·/).count(), 'all right reaches the top');
+    await page.getByRole('button', { name: /Next/ }).click();
+    for (let i = 0; i < 20 && !(await page.getByRole('button', { name: /Next/ }).count()); i++) await rightRead();
+    assert(await page.getByText(/L(9|10) ·/).count());
+    await page.getByRole('button', { name: /Results/ }).click();
+    assert(/Listening: level (9|10) of 10/.test(await page.getByRole('textbox', { name: 'Result text' }).inputValue()));
+    await page.getByRole('button', { name: '🏠' }).last().click();
+    await map();
+    await page.getByRole('button', { name: 'Calf', exact: true }).click();
     // old answers fade
     await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('chinese-check.map.v1'));
@@ -74,6 +101,41 @@ const { chromium } = require('playwright');
     assert(wide <= 0, `page scrolls sideways by ${wide}px at ${width}`);
     if (process.env.SHOT && width === 1180) await page.screenshot({ path: process.env.SHOT, fullPage: true });
     assert.deepStrictEqual(errors, []);
+    await page.close();
+  }
+  {
+    const page = await browser.newPage();
+    const table = new Map();
+    const far = { id: '🐯|2026-12-01T00:00:00.000Z|read|6', who: '🐯', skill: 'read', level: 7, score: 1, source: 'check', item: 'x', removed: false };
+    table.set(far.id, far);
+    await page.route('**/rest/v1/zhbh_answers**', async (route) => {
+      const req = route.request();
+      if (req.method() === 'POST') {
+        const merge = /merge-duplicates/.test(req.headers().prefer);
+        for (const r of req.postDataJSON()) if (merge || !table.has(r.id)) table.set(r.id, r);
+        return route.fulfill({ status: 201, body: '' });
+      }
+      return route.fulfill({ json: [...table.values()] });
+    });
+    await page.route('**/rest/v1/zhbh_notes**', (route) => route.fulfill({ json: [] }));
+    await page.goto(url);
+    await page.evaluate(() => {
+      localStorage.setItem('zhbh.child', '"t"');
+      localStorage.setItem('chinese-check.map.v1', JSON.stringify({ kids: { t: [{ t: '2026-12-02T00:00:00.000Z', s: 'listen', g: 2, v: 0.5, by: 'tutor', q: 'lesson' }] } }));
+    });
+    await page.reload();
+    assert(await page.getByText('stay on this device').count(), 'says when results are not saved');
+    await page.evaluate(() => { localStorage.setItem('zhbh.session', JSON.stringify({ access_token: 'x', refresh_token: 'y', expires_at: 0, email: 'test' })); });
+    await page.reload();
+    await page.getByText('☁️ Saved to the family database').waitFor();
+    assert.strictEqual(table.size, 2, 'the earlier answer on this device was sent');
+    assert([...table.values()].some((r) => r.who === '🐯' && r.level === 3 && r.score === 0.5 && r.source === 'tutor'));
+    await page.getByRole('button', { name: /Ability map/ }).click();
+    assert(/growing/.test(await page.locator('[data-node="read:6"] .am-dot').getAttribute('class')), 'a row from elsewhere arrives');
+    page.on('dialog', (d) => d.accept());
+    await page.getByRole('button', { name: /Clear this map/ }).click();
+    await page.waitForTimeout(2500);
+    assert([...table.values()].every((r) => r.removed), 'clearing marks the rows removed');
     await page.close();
   }
   await browser.close();
