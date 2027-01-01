@@ -56,3 +56,33 @@ a.btn{display:inline-block;text-decoration:none;line-height:30px}
 .back{position:absolute;left:10px;top:10px;min-height:48px;line-height:40px;text-decoration:none;font-size:16px;padding:2px 12px}
 #app{padding-top:70px}
 .site-btn[aria-pressed=true]{background:#3b3248;color:#fff}
+
+/* ability map */
+main.wide{max-width:1100px}
+.am-box{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;margin:12px 0;text-align:left}
+.am-box h2{margin:0 0 6px}.am-box h3{font-size:16px;margin:12px 0 2px}
+.am-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:13px;margin-top:6px}
+.am-key i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;vertical-align:-2px;margin-right:4px}
+.am-plan{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+.am-plan>span{width:13em}
+.am-chip,.am-cell{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.am-chip{min-height:48px;padding:6px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:15px}
+.am-scroll{overflow-x:auto}
+.am-grid{display:grid;grid-template-columns:58px repeat(5,minmax(78px,1fr));row-gap:6px}
+.am-head{text-align:center;font-size:12px;opacity:.7}
+.am-lane{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:22px}.am-lane small{font-size:11px;text-align:center}
+.am-cell{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border:0;border-radius:14px;background:none}
+.am-cell.sel{background:#eee8ff}
+.am-dot{width:58px;height:58px;border:3px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff}
+.secure{background:#8fd3a6}.growing{background:#ffd866}.notyet{background:#ffb08a}
+.am-dot.fog{border-style:dashed;border-color:#b9b2c6;color:#a49db4}
+.stale{opacity:.45}
+.am-dot.next{box-shadow:0 0 0 5px #7a63c9}.am-key i.am-nextkey{background:#7a63c9}
+.am-lab{font-size:12px;line-height:1.25;margin-top:7px;text-align:center}
+.am-pips{display:flex;gap:3px;margin-top:3px}.am-pips b{width:7px;height:7px;border-radius:50%;background:#ded9e8}
+.am-pips .y{background:#3f9c63}.am-pips .h{background:#d9a300}.am-pips .n{background:#d9603a}
+.am-ev{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #eee;padding:5px 0;font-size:14px}
+.am-chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px}
+.am-chars span{height:36px;display:flex;align-items:center;justify-content:center;border:2px solid #d8d2e4;border-radius:9px;font:20px "Kaiti SC",KaiTi,serif}
+.am-chars .wrote{background:#8fd3a6;border-color:var(--ink)}.am-chars .traced{background:#ffe9a8;border-color:var(--ink)}
+.seg{display:flex;justify-content:center;flex-wrap:wrap}

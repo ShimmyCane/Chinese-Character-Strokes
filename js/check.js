@@ -8,11 +8,15 @@
   // errors go to the site's own panel (⚙️ 顯示錯誤)
   const logError = (what) => window.logError(what);
 
-  // saved state: { start, voice, done: {skill: {level, missed:[], date, start}} }
+  // saved state: { start, voice, kids: {a|b: {skill: {level, missed:[], date, start}}} }
   const KEY = 'chinese-check.v1';
-  let save = { start: 1, voice: 'device', done: {} };
+  let save = { start: 1, voice: 'device', kids: {} };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { logError('saved data could not be read'); }
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { logError('storage is blocked: results last until the page closes'); } };
+
+  // results saved before there were two children belong to "a"
+  if (save.done) { save.kids = { a: save.done }; delete save.done; }
+  const done = () => { const c = window.AbilityMap.child; return save.kids[c] || (save.kids[c] = {}); };
 
   // ---- sound ----
   const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -50,10 +54,10 @@
     return el('span', { class: 'pic' + (c.m ? ' m-' + c.m : '') }, c.p);
   }
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const show = (...nodes) => { $('app').replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); };
+  const show = (...nodes) => { $('app').classList.remove('wide'); $('app').replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); };
 
   // ---- the climb ----
-  let run = null; // { skill, stage, i, marks:[[item, score]], history:[] }
+  let run = null; // { skill, stage, i, marks:[[item, score]], history:[], only: one circle from the map }
   let recorder = null;
   const PASS = 2; // of 3 in a stage
   const itemName = (it) => it.say || it.text || it.ch || it.ask;
@@ -62,16 +66,25 @@
     if (!window.Lesson.canLeave()) return;
     stopRecording(); run = null;
     const cards = SKILLS.map((s) => {
-      const d = save.done[s.id];
+      const d = done()[s.id];
       return el('button', { type: 'button', class: 'card', onclick: () => { tick(); begin(s.id); } },
         el('div', {}, s.icon + ' ' + s.zh), el('div', { class: 'small' }, d ? '✓ done' : s.en));
     });
     show(el('h1', {}, '🐼 中文小测'),
       el('p', { class: 'small' }, 'A grown-up sits beside the child. One part at a time; stop whenever it stops being fun.'),
+      window.AbilityMap.childPicker(home),
       el('div', { class: 'skills' }, ...cards),
+      btn('🗺️ 能力地图 Ability map', 'go', openMap),
       btn('🎙️ 说一说 Talk (record)', 'say', () => talk(0)),
       btn('📼 上课 Lesson (record it all)', 'say', () => window.Lesson.open({ el, btn, show, home, logError })),
-      Object.keys(save.done).length ? btn('📋 看结果 Results', 'go', results) : null);
+      Object.keys(done()).length ? btn('📋 看结果 Results', 'mid', results) : null);
+  }
+  const mapHelpers = () => ({ el, btn, show, home, skills: SKILLS, ask: askStage });
+  function openMap() { stopRecording(); run = null; window.AbilityMap.open(mapHelpers()); }
+  // one circle from the map: its three questions, with no climbing
+  function askStage(skill, stage) {
+    run = { skill, stage, i: 0, marks: [], history: [], only: true };
+    ask();
   }
   function begin(skill) {
     run = { skill, stage: save.start - 1, i: 0, marks: [], history: [] };
@@ -81,10 +94,12 @@
 
   function answer(score) { // 1 yes, 0.5 nearly, 0 not yet
     stopRecording();
-    run.history.push({ stage: run.stage, i: run.i, n: run.marks.length });
+    const entry = window.AbilityMap.add(run.skill, run.stage, score, 'check', itemName(current()));
+    run.history.push({ stage: run.stage, i: run.i, n: run.marks.length, entry });
     run.marks.push({ stage: run.stage, item: itemName(current()), score });
     run.i += 1;
     if (run.i < window.ITEMS[run.skill][run.stage].length) return ask();
+    if (run.only) { run = null; return window.AbilityMap.redraw(); }
     const got = run.marks.filter((m) => m.stage === run.stage).reduce((a, m) => a + m.score, 0);
     const top = window.ITEMS[run.skill].length - 1;
     const tested = (s) => run.marks.some((m) => m.stage === s);
@@ -96,7 +111,8 @@
   }
   function back() {
     const last = run.history.pop();
-    if (!last) return home();
+    if (!last) return run.only ? openMap() : home();
+    window.AbilityMap.remove(last.entry);
     run.stage = last.stage; run.i = last.i; run.marks.length = last.n;
     ask();
   }
@@ -106,7 +122,7 @@
       const got = run.marks.filter((m) => m.stage === s).reduce((a, m) => a + m.score, 0);
       if (got >= PASS) passed.push(s + 1);
     }
-    save.done[run.skill] = {
+    done()[run.skill] = {
       level: passed.length ? Math.max(...passed) : 0, start: save.start,
       missed: run.marks.filter((m) => m.score < 1).map((m) => m.item + (m.score ? ' (nearly)' : '')),
       date: new Date().toISOString().slice(0, 10)
@@ -216,29 +232,29 @@
 
   // ---- results ----
   function report() {
-    return ['Chinese check ' + window.Site.version].concat(SKILLS.map((s) => {
-      const d = save.done[s.id];
+    return ['Chinese check ' + window.Site.version + ', child ' + window.AbilityMap.child].concat(SKILLS.map((s) => {
+      const d = done()[s.id];
       return d ? `${s.en}: stage ${d.level} of 5 (started at ${d.start}, ${d.date}). Missed: ${d.missed.join(', ') || 'none'}` : `${s.en}: not done`;
     })).join('\n');
   }
   function results() {
     stopRecording(); run = null;
     const rows = SKILLS.map((s) => {
-      const d = save.done[s.id];
+      const d = done()[s.id];
       return el('tr', {}, el('th', {}, s.icon + ' ' + s.en),
         el('td', {}, d ? (d.level ? '⭐'.repeat(d.level) + ' stage ' + d.level : 'before stage 1') : 'not done'),
         el('td', {}, d ? d.missed.join('、') || 'none' : ''));
     });
     const box = el('textarea', { readonly: '', 'aria-label': 'Result text' });
     box.value = report();
-    show(el('h1', {}, '📋 结果'),
+    show(el('h1', {}, '📋 结果 · Child ' + window.AbilityMap.child),
       el('table', {}, el('tr', {}, el('th', {}, 'Skill'), el('th', {}, 'Reached'), el('th', {}, 'To practise')), ...rows),
       el('p', { class: 'small' }, 'A first guess from a few questions on one day, not a grade. A stage below the start stage was not tested; if a child passes nothing, start lower.'),
       box, btn('📄 Copy for the tutor', 'go', () => {
         box.select();
         if (navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => logError('copy failed: select the text by hand'));
       }),
-      btn('🗑️ Clear (next child)', 'no', () => { if (confirm('Clear these results?')) { save.done = {}; store(); home(); } }),
+      btn('🗑️ Clear results', 'no', () => { if (confirm('Clear these results? The ability map is kept.')) { save.kids[window.AbilityMap.child] = {}; store(); home(); } }),
       btn('🏠', '', home));
   }
 
@@ -263,5 +279,6 @@
   const checkVoice = () => { voiceNote.textContent = zhVoice() ? '' : 'No Mandarin voice found on this device yet. Choose “I read” if it sounds wrong.'; };
   if (hasTTS) speechSynthesis.addEventListener('voiceschanged', checkVoice);
   checkVoice();
+  window.AbilityMap.init(mapHelpers());
   home();
 })();
