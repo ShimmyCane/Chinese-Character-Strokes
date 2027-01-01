@@ -16,7 +16,7 @@ Status: adaptive test 0.22.0 (2027-01-01). Not yet checked on an iPad.
 | 👀 Read | reads characters, taps a picture | the page |
 | ✏️ Write | traces (stages 1 and 2) or writes (3 to 5) in stroke order | the page: 2 mistakes or fewer passes, 5 or fewer is half |
 
-Ten levels per part, anchored to school grades (`chinese-ladder.md`), at least five items a level. The test adapts (`js/check-adapt.js`, a one-parameter item response model): each answer moves the estimate and the next question comes from the nearest level; while every answer is right or wrong it leaps two levels. It stops after 8 to 14 questions (10 at most for speaking and writing) and gives a level with a likely range. Items asked longest ago come first, so a new round brings new questions. 🎯 runs all four parts. Check: `node tools/test_check_adapt.js`.
+Ten levels per part, anchored to school grades (`curriculum/ladder.md`), at least five items a level. The test adapts (`js/check-adapt.js`, a one-parameter item response model): each answer moves the estimate and the next question comes from the nearest level; while every answer is right or wrong it leaps two levels. It stops after 8 to 14 questions (10 at most for speaking and writing) and gives a level with a likely range. Items asked longest ago come first, so a new round brings new questions. 🎯 runs all four parts. Check: `node tools/test_check_adapt.js`.
 
 ## Family database (0.22.0)
 `js/check-sync.js`. When signed in (⚙️ → 家庭登入), answers go to `zhbh_answers` (view `zhbh_levels`) in the Family project: `supabase/002_zhbh_answers.sql`. Emoji, skill, level, score, question and time only. Removed entries are marked `removed`, not deleted. Signed out, results stay on the device and are sent at the next sign-in.
