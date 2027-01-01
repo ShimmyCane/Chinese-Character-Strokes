@@ -38,7 +38,7 @@
   let sel = null;       // 'skill:stage'
   let marked = [];      // tutor marks made since the map was opened, for undo
   let h = null;         // helpers from check.js
-  const valid = (e) => e && typeof e.t === 'string' && !Number.isNaN(Date.parse(e.t)) && LABELS[e.s] && Number.isInteger(e.g) && e.g >= 0 && e.g < TOP && [0, 0.5, 1].includes(e.v);
+  const valid = (e) => e && typeof e.t === 'string' && !Number.isNaN(Date.parse(e.t)) && (LABELS[e.s] || e.s === 'chars') && Number.isInteger(e.g) && e.g >= 0 && e.g < TOP && [0, 0.5, 1].includes(e.v);
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved) data = { kids: Object.fromEntries(IDS.map((c) => [c, (saved.kids[c] || []).filter(valid)])) };
@@ -252,6 +252,7 @@
     get child() { return child; },
     get emoji() { return WHO[child][0]; },
     estimate, askedAt, removedRows, merge,
+    labels: LABELS,
     history: byTime,
     forgetRemoved: (sent) => { const ids = new Set(sent.map((r) => r.id)); keepRemoved(removedRows().filter((r) => !ids.has(r.id))); },
     rows: () => [].concat(...IDS.map((c) => data.kids[c].map((e) => row(c, e)))),

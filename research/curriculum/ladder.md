@@ -52,8 +52,13 @@ The worksheets (levels 1 to 5) hold 310 characters. To read 3000:
 - Teach at the level just above the estimate (the ring on the ability map).
 - The questions were written by an AI and are not calibrated. Have a teacher review them, and once a year use a published graded test to check the ladder.
 
+## In the checker
+- **🔢 认字量** samples six characters from each band of the most common ones (the bands are the Read column above) and stops when no more than one is known. It gives a count with a margin.
+- **📅 计划** shows each person's levels, the phase (from the reading level, or the count), this week's routine, the weekly number of new characters, and which characters to learn next.
+- Character order is by how common a character is (`data/char-ranks.js`, from wordfreq, CC BY-SA 4.0), not by teaching order. A school list by grade would be better.
+
 ## Next to build
-1. A character list for each level to 9, most common first, with what the worksheets already cover.
+1. School character lists by grade, to replace frequency order.
 2. Graded readers matched to each phase.
-3. A progress bar on the ability map: characters read and written against the level's target.
+3. A writing count (dictation), like the reading count.
 4. Teacher review of the questions.

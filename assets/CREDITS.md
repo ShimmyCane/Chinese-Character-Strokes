@@ -11,3 +11,5 @@
 - **Worksheet look** (Kip in `js/sheet-draw.js`, `js/ink.js`, `css/sheet.css`): copied from the Learning Kangaroo repo.
 
 How the files were fetched: `npm pack hanzi-writer-data` and `npm pack lxgw-wenkai-webfont`, then the build tools in `tools/`.
+
+- Character frequency order (`data/char-ranks.js`): counted from [wordfreq](https://github.com/rspeer/wordfreq), data CC BY-SA 4.0.

@@ -73,6 +73,8 @@
       el('p', { class: 'small' }, 'A grown-up sits beside the child. The questions get harder or easier as you answer; stop whenever it stops being fun.'),
       btn('🎯 新一轮 New round (all four)', 'go', () => begin('listen', ['read', 'speak', 'write'])),
       el('div', { class: 'skills' }, ...cards),
+      btn('📅 计划 Plan', 'go', () => window.Plan.open(planHelpers())),
+      btn('🔢 认字量 How many characters', 'say', () => { run = null; window.Plan.count(planHelpers()); }),
       btn('🗺️ 能力地图 Ability map', 'go', openMap),
       btn('🎙️ 说一说 Talk (record)', 'say', () => talk(0)),
       btn('📼 上课 Lesson (record it all)', 'say', () => window.Lesson.open({ el, btn, show, home, logError })),
@@ -82,6 +84,7 @@
   }
   const mapHelpers = () => ({ el, btn, show, home, skills: SKILLS, ask: askStage });
   function openMap() { stopRecording(); run = null; window.AbilityMap.open(mapHelpers()); }
+  const planHelpers = () => ({ el, btn, show, home, skills: SKILLS, map: openMap });
   const lastAsked = (skill) => (it) => window.AbilityMap.askedAt(skill, itemName(it));
   // one circle from the map: three questions of that level, with no adapting
   function askStage(skill, g) {
@@ -130,7 +133,8 @@
       el('h2', {}, `${s.icon} ${s.zh} ${levelText(e)}`),
       el('p', { class: 'small' }, `${asked} questions. Likely between level ${e.low} and ${e.high}.`),
       nextSkill ? btn(`▶ 下一个 Next: ${nextSkill.icon} ${nextSkill.zh}`, 'go', () => begin(nextSkill.id, queue.slice(1))) : null,
-      btn('🏠 回去 Back', nextSkill ? '' : 'go', home), btn('📋 Results', 'mid', results), window.CheckSync.note());
+      nextSkill ? null : btn('📅 计划 Plan', 'go', () => window.Plan.open(planHelpers())),
+      btn('🏠 回去 Back', '', home), btn('📋 Results', 'mid', results), window.CheckSync.note());
   }
 
   function frame(...body) {
@@ -239,7 +243,7 @@
     return ['Chinese check ' + window.Site.version + ', ' + window.AbilityMap.emoji].concat(SKILLS.map((s) => {
       const e = window.AbilityMap.estimate(s.id);
       return e ? `${s.en}: level ${e.level} of 10 (likely ${e.low}-${e.high}, ${e.n} answers). Missed lately: ${missed(s.id).join(', ') || 'none'}` : `${s.en}: not tested`;
-    })).join('\n');
+    })).concat([window.Plan.counted() ? `Characters read: about ${window.Plan.counted().n}` : 'Characters: not counted']).join('\n');
   }
   function results() {
     stopRecording(); run = null;

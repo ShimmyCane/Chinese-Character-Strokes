@@ -138,6 +138,32 @@ const { chromium } = require('playwright');
     assert([...table.values()].every((r) => r.removed), 'clearing marks the rows removed');
     await page.close();
   }
+  {
+    // the character count and the plan
+    const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(url);
+    await page.getByRole('button', { name: /How many characters/ }).click();
+    // knows the first 900: four bands right, then nothing
+    for (let i = 0; i < 40 && await page.locator('#probe').count(); i++) {
+      const known = await page.evaluate(() => window.CHAR_RANKS.indexOf(document.querySelector('#probe').textContent) < 900);
+      await page.getByRole('button', { name: known ? /knows it/ : /not yet/ }).click();
+    }
+    assert(await page.getByText('认识大约 900 个字').count(), 'counts about 900');
+    await page.getByRole('button', { name: /Plan/ }).click();
+    assert(/Reads about 900/.test(await page.getByRole('textbox', { name: 'Plan text' }).inputValue()));
+    assert(await page.getByText('B 识字 Characters').count());
+    assert((await page.locator('.am-chars.next > *').count()) >= 5);
+    await page.getByRole('button', { name: '6', exact: true }).click();
+    assert(await page.getByText('About 7 new characters a week.').count());
+    assert((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, 'plan fits a phone');
+    if (process.env.PLAN) await page.screenshot({ path: process.env.PLAN, fullPage: true });
+    await page.getByRole('button', { name: /Ability map/ }).click();
+    assert.strictEqual(await page.locator('.am-cell').count(), 40);
+    assert.deepStrictEqual(errors, []);
+    await page.close();
+  }
   await browser.close();
   console.log('OK: ability map at 360, 390, 820 and 1180');
 })().catch((e) => { console.error(e.message); process.exit(1); });
