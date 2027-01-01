@@ -67,10 +67,12 @@
     stopRecording(); run = null;
     const cards = SKILLS.map((s) => {
       const d = done()[s.id];
-      return el('button', { type: 'button', class: 'card', onclick: () => { tick(); begin(s.id); } },
-        el('div', {}, s.icon + ' ' + s.zh), el('div', { class: 'small' }, d ? '✓ done' : s.en));
+      const stars = window.AbilityMap.canDo(s.id);
+      return el('button', { type: 'button', class: 'card k-' + s.id, onclick: () => { tick(); begin(s.id); } },
+        el('span', { class: 'badge' }, s.icon), el('span', { class: 'zh' }, s.zh), el('span', { class: 'small' }, d ? s.en + ' ✓' : s.en),
+        el('span', { class: 'stars', 'aria-label': stars + ' of 5 can do' }, ...[0, 1, 2, 3, 4].map((i) => el('i', { class: i < stars ? 'on' : null }, '★'))));
     });
-    show(el('h1', {}, '🐼 中文小测'),
+    show(window.Art.scene(), el('h1', {}, '中文小测'),
       el('p', { class: 'small' }, 'A grown-up sits beside the child. One part at a time; stop whenever it stops being fun.'),
       el('div', { class: 'skills' }, ...cards),
       btn('🗺️ 能力地图 Ability map', 'go', openMap),
@@ -128,14 +130,14 @@
       date: new Date().toISOString().slice(0, 10)
     };
     store(); run = null;
-    show(el('div', { class: 'stagebox' }, el('span', { class: 'pic m-jump' }, '🌟')), el('h1', {}, '做完了！'),
+    show(window.Art.cheer(), el('h1', {}, '做完了！'),
       btn('🏠 回去 Back', 'go', home), btn('📋 Results', 'mid', results));
   }
 
   function frame(...body) {
     const dots = window.ITEMS[run.skill][run.stage].map((_, k) => el('i', { class: k <= run.i ? 'on' : null }));
     const s = SKILLS.find((x) => x.id === run.skill);
-    show(el('h2', {}, s.icon + ' ' + s.zh), el('div', { class: 'dots' }, ...dots), ...body,
+    show(el('div', { class: 'qhead k-' + s.id }, window.Art.head(), el('h2', {}, s.icon + ' ' + s.zh), el('div', { class: 'dots' }, ...dots)), ...body,
       el('div', {}, btn('↩︎', '', back), btn('🏠', '', home)));
   }
   // with no device voice, the grown-up reads the words

@@ -101,25 +101,38 @@
       el('div', { class: 'am-plan' }, el('span', {}, name), ...(list.length ? list.map((n) =>
         el('button', { type: 'button', class: 'am-chip', onclick: () => { sel = n.id; draw(true); } }, n.k.icon + ' ' + n.label)) : ['—']))));
   }
+  // one trail per skill, winding left to right; the panda stands at the first place to ask next
+  const TRAIL = 'M50 40 C100 40 100 60 150 60 S200 40 250 40 S300 60 350 60 S400 40 450 40';
+  function trail() {
+    const t = document.createElement('template');
+    t.innerHTML = `<svg class="am-trail" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"><path d="${TRAIL}"/></svg>`;
+    return t.content.firstChild;
+  }
   function grid(all, next) {
     const { el } = h;
-    const cells = [el('div')].concat([1, 2, 3, 4, 5].map((n) => el('div', { class: 'am-head' }, 'stage ' + n)));
-    h.skills.forEach((k) => {
-      cells.push(el('div', { class: 'am-lane' }, k.icon, el('small', {}, k.zh + ' ' + k.en)));
-      all.filter((n) => n.k === k).forEach((n) => {
-        const pips = [0, 1, 2].map((j) => {
-          const e = n.list.slice(-3)[j];
-          return el('b', { class: e ? { 1: 'y', 0.5: 'h', 0: 'n' }[e.v] : null });
-        });
-        cells.push(el('button', {
-          type: 'button', class: 'am-cell' + (sel === n.id ? ' sel' : ''), 'data-node': n.id,
-          'aria-label': `${k.en} stage ${n.g + 1}, ${n.label}: ${STATES[n.st]}${n.old ? ', faded' : ''}`, 'aria-pressed': String(sel === n.id),
-          onclick: () => { sel = n.id; draw(true); }
-        }, el('span', { class: `am-dot ${n.st}${n.old ? ' stale' : ''}${next.has(n.id) ? ' next' : ''}` }, n.st === 'fog' ? '?' : n.face),
-        el('span', { class: 'am-lab' }, n.label), el('span', { class: 'am-pips' }, ...pips)));
-      });
+    const first = all.find((n) => next.has(n.id));
+    const head = el('div', { class: 'am-row am-headrow' }, el('div'), ...[1, 2, 3, 4, 5].map((n) => el('div', { class: 'am-head' }, 'stage ' + n)));
+    const rows = h.skills.map((k) => {
+      const mine = all.filter((n) => n.k === k);
+      const got = mine.filter((n) => n.st === 'secure').length;
+      return el('div', { class: 'am-row am-land k-' + k.id }, trail(),
+        el('div', { class: 'am-lane' }, el('span', { class: 'badge' }, k.icon), el('small', {}, k.zh + ' ' + got + '/5')),
+        ...mine.map((n) => {
+          const pips = [0, 1, 2].map((j) => {
+            const e = n.list.slice(-3)[j];
+            return el('b', { class: e ? { 1: 'y', 0.5: 'h', 0: 'n' }[e.v] : null });
+          });
+          return el('button', {
+            type: 'button', class: 'am-cell' + (sel === n.id ? ' sel' : ''), 'data-node': n.id,
+            'aria-label': `${k.en} stage ${n.g + 1}, ${n.label}: ${STATES[n.st]}${n.old ? ', faded' : ''}`, 'aria-pressed': String(sel === n.id),
+            onclick: () => { sel = n.id; draw(true); }
+          }, el('span', { class: `am-dot ${n.st}${n.old ? ' stale' : ''}${next.has(n.id) ? ' next' : ''}` }, n.st === 'fog' ? '?' : n.face),
+          n.st === 'secure' && !n.old ? el('span', { class: 'am-star' }, '★') : null,
+          first === n ? window.Art.head() : null,
+          el('span', { class: 'am-lab' }, n.label), el('span', { class: 'am-pips' }, ...pips));
+        }));
     });
-    return el('section', { class: 'am-box am-scroll' }, el('div', { class: 'am-grid' }, ...cells));
+    return el('section', { class: 'am-box am-scroll' }, head, ...rows);
   }
   function detail(n) {
     const { el, btn } = h;
@@ -192,6 +205,7 @@
   window.AbilityMap = {
     add, remove, toggle,
     get child() { return child; },
+    canDo: (skill) => [0, 1, 2, 3, 4].filter((g) => { const list = of(skill, g); return state(list) === 'secure' && !stale(list); }).length,
     open(helpers) { h = helpers; marked = []; draw(); },
     redraw() { draw(); },
     init(helpers) { h = helpers; }

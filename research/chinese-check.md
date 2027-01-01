@@ -44,7 +44,7 @@ Five open tasks (chat, say it again, picture story, retell, you teach) recorded 
 `tools/lesson/lesson.py` turns the file into a transcript with speakers and a report about the child, the adults and the topic. Every line is marked measured, counted or guess. A person confirms who the child is. The analysis runs without models on a typed transcript. Setup and limits: `tools/lesson/README.md`. What to do with a report: `Index repo: 03 Projects/My Curiosities/planning/lesson_loop.md`.
 
 ## Files
-`check.html`, `js/check-items.js` (all questions), `js/check.js`, `js/check-map.js`, `tools/test_check_map.js`, `js/check-lesson.js` (the lesson recorder), `tools/lesson/`, `css/check.css`, `data/check-strokes.js`.
+`check.html`, `js/check-items.js` (all questions), `js/check.js`, `js/check-map.js`, `js/check-art.js` (panda and scenery, our own SVG), `tools/test_check_map.js`, `js/check-lesson.js` (the lesson recorder), `tools/lesson/`, `css/check.css`, `data/check-strokes.js`.
 
 ## Limits
 - The lesson recorder has not run on a real iPad or for a full 30 minutes on any device. The report has not been tried on a real child's voice.
