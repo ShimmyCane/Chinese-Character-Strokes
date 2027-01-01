@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{--ink:#3b3350;--paper:#fff7ea;--sage:#cfe8cf;--peach:#ffd9c2;--mint:#c4ecd9;--sun:#ffe9a8;--sky:#d3e8fb}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Quicksand","PingFang SC","Noto Sans SC",sans-serif;font-size:18px}
-main{max-width:760px;margin:0 auto;padding:16px 14px 110px;text-align:center}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px;text-align:center}
 h1{font-size:30px;margin:8px 0}h2{font-size:20px;margin:8px 0}
 .small{font-size:14px;opacity:.8}
 .btn,.card,.seg button{font:inherit;color:inherit;border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
@@ -85,4 +85,10 @@ main.wide{max-width:1100px}
 .am-chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px}
 .am-chars span{height:36px;display:flex;align-items:center;justify-content:center;border:2px solid #d8d2e4;border-radius:9px;font:20px "Kaiti SC",KaiTi,serif}
 .am-chars .wrote{background:#8fd3a6;border-color:var(--ink)}.am-chars .traced{background:#ffe9a8;border-color:var(--ink)}
-.seg{display:flex;justify-content:center;flex-wrap:wrap}
+/* header: home upper left; ⚙️ and the child toggle upper right, so neither covers an answer */
+#kidToggle{position:absolute;right:10px;top:10px;display:flex;gap:4px}
+#kidToggle button{width:48px;height:48px;font:inherit;font-weight:700;color:var(--ink);border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer}
+#kidToggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+#kidToggle button:disabled{opacity:.3}
+body .site-gear{position:absolute;top:10px;bottom:auto;right:118px;width:48px;height:48px;font-size:24px}
+body .site-drawer{position:absolute;top:66px;bottom:auto;right:10px}

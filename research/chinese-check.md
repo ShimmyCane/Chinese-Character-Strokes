@@ -20,6 +20,7 @@ Five stages per part, three items each, 2 of 3 passes. It starts at the chosen s
 
 ## Ability map (site 0.20.0)
 For the tutor. `js/check-map.js`. Each circle is one skill at one stage (20 circles, the same questions as above).
+- The A / B toggle is upper right on the start, results and map screens (locked during a question), and is the same choice as on `review.html`.
 - Every answer and every tutor mark is logged with its date, for children `a` and `b`, in the browser (`chinese-check.map.v1`). ↩︎ on a question takes its entry out again.
 - Colour, from the last three entries: can do (three entries scoring 2.5 or more), growing (half or better), not yet, not seen. Faded after 21 days without a new entry.
 - Ask next (ring): in each skill, the lowest circle that is not a fresh can do. ▶ asks its three questions only.

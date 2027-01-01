@@ -2,6 +2,11 @@
 
 Notes from building the print library, the generator and the level 5 sheets. Newest first within each part.
 
+## 中文小测 map (2027-01-01)
+
+- **Who is it for goes in the header.** A child picker in the middle of the page was missed. A two-child page needs an A / B toggle upper right, using the same saved choice (`zhbh.child`) as the other pages.
+- **Read this file before building a screen.** The floating ⚙️ covering buttons was already noted here, and the new map repeated it.
+
 ## One template for every sheet (2026-12-28)
 
 - **A sketch is a good spec.** A hand drawing with one colour per part settled the layout in one round. The colours were labels for the parts, not the print colours: ask, or default to black and white for print.

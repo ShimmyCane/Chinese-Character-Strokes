@@ -19,18 +19,22 @@
   const STATES = { fog: 'Not seen yet', secure: 'Can do', growing: 'Growing', notyet: 'Not yet' };
   const MARKS = { 1: '✓ 会', 0.5: '🙂 差一点', 0: '○ 还不会' };
 
-  let data = { child: 'a', kids: { a: [], b: [] } };
+  let data = { kids: { a: [], b: [] } };
+  // which child: shared with review.html, so switching on one page holds on the other
+  const CHILD = 'zhbh.child';
+  let child = 'a';
+  try { child = JSON.parse(localStorage.getItem(CHILD)) === 'b' ? 'b' : 'a'; } catch (e) { /* not chosen yet */ }
   let sel = null;       // 'skill:stage'
   let marked = [];      // tutor marks made since the map was opened, for undo
   let h = null;         // helpers from check.js
   const valid = (e) => e && typeof e.t === 'string' && !Number.isNaN(Date.parse(e.t)) && LABELS[e.s] && Number.isInteger(e.g) && e.g >= 0 && e.g < 5 && [0, 0.5, 1].includes(e.v);
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved) data = { child: saved.child === 'b' ? 'b' : 'a', kids: { a: (saved.kids.a || []).filter(valid), b: (saved.kids.b || []).filter(valid) } };
+    if (saved) data = { kids: { a: (saved.kids.a || []).filter(valid), b: (saved.kids.b || []).filter(valid) } };
   } catch (e) { setTimeout(() => window.logError('the saved ability map could not be read'), 0); }
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { window.logError('storage is blocked: the map lasts until the page closes'); } };
 
-  const log = () => data.kids[data.child];
+  const log = () => data.kids[child];
   function add(s, g, v, by, q) {
     const e = { t: new Date().toISOString(), s, g, v, by, q };
     log().push(e); store();
@@ -57,12 +61,31 @@
   // ask next: in each skill, the lowest circle that is not a fresh "can do"
   const nextIds = (all) => new Set(h.skills.map((k) => all.find((n) => n.k === k && (n.st !== 'secure' || n.old))).filter(Boolean).map((n) => n.id));
 
-  function childPicker(after) {
-    const { el } = h;
-    return el('div', { class: 'seg', role: 'group', 'aria-label': 'Child' }, ...['a', 'b'].map((c) => el('button', {
-      type: 'button', 'aria-pressed': String(data.child === c),
-      onclick: () => { data.child = c; store(); sel = null; marked = []; after(); }
-    }, 'Child ' + c)));
+  // the child toggle, upper right. With nothing to redraw (a question is open) it is locked.
+  let onSwitch = null;
+  function toggle(after) {
+    onSwitch = after || null;
+    let box = document.getElementById('kidToggle');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'kidToggle'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Child');
+      box.append(...['a', 'b'].map((c) => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.dataset.child = c; button.textContent = c.toUpperCase(); button.setAttribute('aria-label', 'Child ' + c);
+        button.addEventListener('click', () => {
+          if (child === c || !onSwitch) return;
+          child = c; sel = null; marked = [];
+          try { localStorage.setItem(CHILD, JSON.stringify(c)); } catch (e) { window.logError('storage is blocked: the child is not remembered'); }
+          onSwitch();
+        });
+        return button;
+      }));
+      document.body.append(box);
+    }
+    box.querySelectorAll('button').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.child === child));
+      button.disabled = !onSwitch && button.dataset.child !== child;
+    });
   }
 
   // ---- the page ----
@@ -114,7 +137,7 @@
   }
   function characters() {
     const { el } = h;
-    const record = (window.HZ_RECORD || {})[data.child];
+    const record = (window.HZ_RECORD || {})[child];
     if (!record || !window.HZ_SHEETS || !window.HZReview) return null;
     const seen = new Map(window.HZReview.status(record).map((c) => [c.ch, c]));
     const chars = window.HZ_SHEETS.levels.filter((l) => l.id <= record.level).map((l) => l.chars).join('');
@@ -155,20 +178,20 @@
     const chosen = all.find((n) => n.id === sel) || all.find((n) => next.has(n.id)) || all[0];
     sel = chosen.id;
     const key = [['secure', 'can do'], ['growing', 'growing'], ['notyet', 'not yet'], ['fog', 'not seen'], ['secure stale', 'faded'], ['am-nextkey', 'ask next']];
-    h.show(el('h1', {}, '🗺️ 能力地图 Ability map'), childPicker(() => draw()),
-      el('div', { class: 'am-key' }, ...key.map(([c, t]) => el('span', {}, el('i', { class: c }), t))),
+    h.show(el('h1', {}, '🗺️ 能力地图 Ability map'), el('div', { class: 'am-key' }, ...key.map(([c, t]) => el('span', {}, el('i', { class: c }), t))),
       plan(all), grid(all, next), detail(chosen), characters(),
       el('p', { class: 'small' }, 'A few answers are a hint, not a grade. Kept on this device only; save a backup to keep it safe.'),
       el('div', {}, btn('💾 Save backup', '', save), btn('📂 Restore', '', restore),
-        btn('🗑️ Clear this map', 'no', () => { if (confirm(`Clear the whole map for child ${data.child}?`)) { data.kids[data.child] = []; marked = []; store(); draw(); } }),
+        btn('🗑️ Clear this map', 'no', () => { if (confirm(`Clear the whole map for child ${child}?`)) { data.kids[child] = []; marked = []; store(); draw(); } }),
         btn('🏠', '', h.home)));
     document.getElementById('app').classList.add('wide');
+    toggle(() => draw());
     if (keepScroll) window.scrollTo(0, y);
   }
 
   window.AbilityMap = {
-    add, remove, childPicker,
-    get child() { return data.child; },
+    add, remove, toggle,
+    get child() { return child; },
     open(helpers) { h = helpers; marked = []; draw(); },
     redraw() { draw(); },
     init(helpers) { h = helpers; }

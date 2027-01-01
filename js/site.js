@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.20.0';
+  var VERSION = '0.20.1';
   var CHANGELOG = [
+  '0.20.1 中文小測：右上角切換小朋友 A、B（和複習頁一致），⚙️ 移到上方，不再擋住按鈕',
   '0.20.0 中文小測新增「能力地圖」：每個回答和老師的記號都按日期保存（小朋友 a、b 分開），看得出會了什麼、下一課教什麼，可以存備份',
   '0.19.0 新增「中文小測」（check.html）：聽、說、讀、寫五級，說話任務和上課錄音',
   '0.18.0 首頁更簡單；模板樣張改成點圖打開，加上收起的 A、B、C；「新模板想法」換成 Quick Detail 連結',
