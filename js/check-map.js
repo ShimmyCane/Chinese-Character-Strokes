@@ -19,18 +19,22 @@
   const STATES = { fog: 'Not seen yet', secure: 'Can do', growing: 'Growing', notyet: 'Not yet' };
   const MARKS = { 1: '✓ 会', 0.5: '🙂 差一点', 0: '○ 还不会' };
 
-  let data = { kids: { a: [], b: [] } };
+  // one map each; the emoji is the family member's own, and picks the drawing
+  const WHO = { a: ['🐮', 'Calf'], b: ['🐶', 'Puppy'], m: ['🐮🎀', 'Ribbon cow'], t: ['🐯', 'Tiger'] };
+  const IDS = Object.keys(WHO);
+  const blank = () => Object.fromEntries(IDS.map((c) => [c, []]));
+  let data = { kids: blank() };
   // which child: shared with review.html, so switching on one page holds on the other
   const CHILD = 'zhbh.child';
   let child = 'a';
-  try { child = JSON.parse(localStorage.getItem(CHILD)) === 'b' ? 'b' : 'a'; } catch (e) { /* not chosen yet */ }
+  try { const c = JSON.parse(localStorage.getItem(CHILD)); if (WHO[c]) child = c; } catch (e) { /* not chosen yet */ }
   let sel = null;       // 'skill:stage'
   let marked = [];      // tutor marks made since the map was opened, for undo
   let h = null;         // helpers from check.js
   const valid = (e) => e && typeof e.t === 'string' && !Number.isNaN(Date.parse(e.t)) && LABELS[e.s] && Number.isInteger(e.g) && e.g >= 0 && e.g < 5 && [0, 0.5, 1].includes(e.v);
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved) data = { kids: { a: (saved.kids.a || []).filter(valid), b: (saved.kids.b || []).filter(valid) } };
+    if (saved) data = { kids: Object.fromEntries(IDS.map((c) => [c, (saved.kids[c] || []).filter(valid)])) };
   } catch (e) { setTimeout(() => window.logError('the saved ability map could not be read'), 0); }
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { window.logError('storage is blocked: the map lasts until the page closes'); } };
 
@@ -68,10 +72,10 @@
     let box = document.getElementById('kidToggle');
     if (!box) {
       box = document.createElement('div');
-      box.id = 'kidToggle'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Child');
-      box.append(...['a', 'b'].map((c) => {
+      box.id = 'kidToggle'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Who');
+      box.append(...IDS.map((c) => {
         const button = document.createElement('button');
-        button.type = 'button'; button.dataset.child = c; button.textContent = c.toUpperCase(); button.setAttribute('aria-label', 'Child ' + c);
+        button.type = 'button'; button.dataset.child = c; button.textContent = WHO[c][0]; button.setAttribute('aria-label', WHO[c][1]);
         button.addEventListener('click', () => {
           if (child === c || !onSwitch) return;
           child = c; sel = null; marked = [];
@@ -101,25 +105,38 @@
       el('div', { class: 'am-plan' }, el('span', {}, name), ...(list.length ? list.map((n) =>
         el('button', { type: 'button', class: 'am-chip', onclick: () => { sel = n.id; draw(true); } }, n.k.icon + ' ' + n.label)) : ['—']))));
   }
+  // one trail per skill, winding left to right; the panda stands at the first place to ask next
+  const TRAIL = 'M50 40 C100 40 100 60 150 60 S200 40 250 40 S300 60 350 60 S400 40 450 40';
+  function trail() {
+    const t = document.createElement('template');
+    t.innerHTML = `<svg class="am-trail" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"><path d="${TRAIL}"/></svg>`;
+    return t.content.firstChild;
+  }
   function grid(all, next) {
     const { el } = h;
-    const cells = [el('div')].concat([1, 2, 3, 4, 5].map((n) => el('div', { class: 'am-head' }, 'stage ' + n)));
-    h.skills.forEach((k) => {
-      cells.push(el('div', { class: 'am-lane' }, k.icon, el('small', {}, k.zh + ' ' + k.en)));
-      all.filter((n) => n.k === k).forEach((n) => {
-        const pips = [0, 1, 2].map((j) => {
-          const e = n.list.slice(-3)[j];
-          return el('b', { class: e ? { 1: 'y', 0.5: 'h', 0: 'n' }[e.v] : null });
-        });
-        cells.push(el('button', {
-          type: 'button', class: 'am-cell' + (sel === n.id ? ' sel' : ''), 'data-node': n.id,
-          'aria-label': `${k.en} stage ${n.g + 1}, ${n.label}: ${STATES[n.st]}${n.old ? ', faded' : ''}`, 'aria-pressed': String(sel === n.id),
-          onclick: () => { sel = n.id; draw(true); }
-        }, el('span', { class: `am-dot ${n.st}${n.old ? ' stale' : ''}${next.has(n.id) ? ' next' : ''}` }, n.st === 'fog' ? '?' : n.face),
-        el('span', { class: 'am-lab' }, n.label), el('span', { class: 'am-pips' }, ...pips)));
-      });
+    const first = all.find((n) => next.has(n.id));
+    const head = el('div', { class: 'am-row am-headrow' }, el('div'), ...[1, 2, 3, 4, 5].map((n) => el('div', { class: 'am-head' }, 'stage ' + n)));
+    const rows = h.skills.map((k) => {
+      const mine = all.filter((n) => n.k === k);
+      const got = mine.filter((n) => n.st === 'secure').length;
+      return el('div', { class: 'am-row am-land k-' + k.id }, trail(),
+        el('div', { class: 'am-lane' }, el('span', { class: 'badge' }, k.icon), el('small', {}, k.zh + ' ' + got + '/5')),
+        ...mine.map((n) => {
+          const pips = [0, 1, 2].map((j) => {
+            const e = n.list.slice(-3)[j];
+            return el('b', { class: e ? { 1: 'y', 0.5: 'h', 0: 'n' }[e.v] : null });
+          });
+          return el('button', {
+            type: 'button', class: 'am-cell' + (sel === n.id ? ' sel' : ''), 'data-node': n.id,
+            'aria-label': `${k.en} stage ${n.g + 1}, ${n.label}: ${STATES[n.st]}${n.old ? ', faded' : ''}`, 'aria-pressed': String(sel === n.id),
+            onclick: () => { sel = n.id; draw(true); }
+          }, el('span', { class: `am-dot ${n.st}${n.old ? ' stale' : ''}${next.has(n.id) ? ' next' : ''}` }, n.st === 'fog' ? '?' : n.face),
+          n.st === 'secure' && !n.old ? el('span', { class: 'am-star' }, '★') : null,
+          first === n ? window.Art.head(WHO[child][0]) : null,
+          el('span', { class: 'am-lab' }, n.label), el('span', { class: 'am-pips' }, ...pips));
+        }));
     });
-    return el('section', { class: 'am-box am-scroll' }, el('div', { class: 'am-grid' }, ...cells));
+    return el('section', { class: 'am-box am-scroll' }, head, ...rows);
   }
   function detail(n) {
     const { el, btn } = h;
@@ -161,7 +178,7 @@
     input.addEventListener('change', async () => {
       try {
         const from = JSON.parse(await input.files[0].text());
-        ['a', 'b'].forEach((c) => {
+        IDS.forEach((c) => {
           const have = new Set(data.kids[c].map((e) => [e.t, e.s, e.g, e.v].join()));
           data.kids[c].push(...(from.kids[c] || []).filter((e) => valid(e) && !have.has([e.t, e.s, e.g, e.v].join())));
         });
@@ -182,7 +199,7 @@
       plan(all), grid(all, next), detail(chosen), characters(),
       el('p', { class: 'small' }, 'A few answers are a hint, not a grade. Kept on this device only; save a backup to keep it safe.'),
       el('div', {}, btn('💾 Save backup', '', save), btn('📂 Restore', '', restore),
-        btn('🗑️ Clear this map', 'no', () => { if (confirm(`Clear the whole map for child ${child}?`)) { data.kids[child] = []; marked = []; store(); draw(); } }),
+        btn('🗑️ Clear this map', 'no', () => { if (confirm(`Clear the whole ${WHO[child][0]} map?`)) { data.kids[child] = []; marked = []; store(); draw(); } }),
         btn('🏠', '', h.home)));
     document.getElementById('app').classList.add('wide');
     toggle(() => draw());
@@ -192,6 +209,8 @@
   window.AbilityMap = {
     add, remove, toggle,
     get child() { return child; },
+    get emoji() { return WHO[child][0]; },
+    canDo: (skill) => [0, 1, 2, 3, 4].filter((g) => { const list = of(skill, g); return state(list) === 'secure' && !stale(list); }).length,
     open(helpers) { h = helpers; marked = []; draw(); },
     redraw() { draw(); },
     init(helpers) { h = helpers; }
