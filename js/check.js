@@ -17,12 +17,40 @@
   // ---- sound ----
   const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   const zhVoice = () => (hasTTS ? window.Site.voice(speechSynthesis.getVoices()) : null);
-  function say(text) {
-    if (!hasTTS || save.voice !== 'device') return;
-    speechSynthesis.cancel();
+  // Some lines are recorded in six takes on one voice (data/voice.js); the rest use the device's voice.
+  // `heard` is the take that played on this screen: answers and flags carry it.
+  const player = new Audio();
+  let take = '', heard = '', queue = [];
+  const newTake = () => { take = '6' + 'abcdef'[Math.floor(Math.random() * 6)]; heard = ''; };
+  function hush() {
+    queue = [];
+    player.pause();
+    if (hasTTS) speechSynthesis.cancel();
+  }
+  function say(...texts) {
+    if (save.voice !== 'device') return;
+    hush();
+    queue = texts;
+    nextLine();
+  }
+  function nextLine() {
+    const text = queue.shift();
+    if (text === undefined) return;
+    const id = (window.VOICE_CLIPS || {})[text];
+    if (!id) { deviceSay(text); return; }
+    heard = heard && heard !== 'device' ? heard : take;
+    player.src = `audio/v/${take}/${id}.mp3`;
+    player.onended = nextLine;
+    player.onerror = () => deviceSay(text);
+    player.play().catch((e) => { if (e.name !== 'AbortError') deviceSay(text); });
+  }
+  function deviceSay(text) {
+    if (!hasTTS) return;
+    heard = heard || 'device';
     const u = new SpeechSynthesisUtterance(text);
     const v = zhVoice();
     u.lang = v ? v.lang : 'zh-CN'; u.rate = 0.8; if (v) u.voice = v;
+    u.onend = nextLine;
     speechSynthesis.speak(u);
   }
   let ctx;
@@ -50,7 +78,17 @@
     return el('span', { class: 'pic' + (c.m ? ' m-' + c.m : '') }, c.p);
   }
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const show = (...nodes) => { window.AbilityMap.toggle(null); $('app').classList.remove('wide'); $('app').replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); };
+  let place = null; // what a flag on this screen is about
+  const show = (...nodes) => {
+    hush(); place = null;
+    window.AbilityMap.toggle(null); $('app').classList.remove('wide'); $('app').replaceChildren(...nodes.filter(Boolean));
+    ($('app').querySelector('.qnav') || $('app')).append(window.Flag.button(flagged)); window.scrollTo(0, 0);
+  };
+  function flagged() {
+    const h = $('app').querySelector('h1, h2');
+    const about = place || { skill: '', level: 0, item: h ? h.textContent : '' };
+    return Object.assign({ who: window.AbilityMap.emoji, voice: place ? heard : '' }, about);
+  }
 
   // ---- the adaptive check ----
   // run: { skill, start, now: {g, item}, asked: [{g, item, v, entry}], only: [levels items] for one circle, queue }
@@ -108,7 +146,7 @@
   function answer(score) { // 1 yes, 0.5 nearly, 0 not yet
     stopRecording();
     const { g, item } = run.now;
-    const entry = window.AbilityMap.add(run.skill, g, score, 'check', itemName(item));
+    const entry = window.AbilityMap.add(run.skill, g, score, 'check', itemName(item), heard);
     run.asked.push({ g, item, v: score, entry });
     run.used.add(item);
     if (run.only) {
@@ -149,10 +187,12 @@
     const count = run.only ? `${run.asked.length + 1} / ${run.only.length}` : `第 ${run.round} 轮`;
     const foot = run.only ? null : el('p', { class: 'roundfoot' }, `第 ${run.asked.length + 1} 题 / 共 ${window.Adapt.ROUND} 题 (question ${run.asked.length + 1} of ${window.Adapt.ROUND})`);
     show(el('div', { class: 'qhead k-' + s.id }, window.Art.head(window.AbilityMap.emoji), el('h2', {}, s.icon + ' ' + s.zh), el('div', { class: 'count' }, count)), ...body,
-      el('div', {}, btn('↩︎', '', back), btn('🏠', '', home)), foot);
+      el('div', { class: 'qnav' }, btn('↩︎', '', back), btn('🏠', '', home)), foot);
+    newTake();
+    place = { skill: run.skill, level: run.now.g + 1, item: itemName(run.now.item) };
   }
   // with no device voice, the grown-up reads the words
-  const reader = (text) => (save.voice !== 'device' || !hasTTS) ? el('details', { class: 'adult' }, el('summary', {}, '大人读 (grown-up reads aloud)'), text) : null;
+  const reader = (text) => (save.voice !== 'device' || (!hasTTS && !(window.VOICE_CLIPS || {})[text])) ? el('details', { class: 'adult' }, el('summary', {}, '大人读 (grown-up reads aloud)'), text) : null;
 
   function ask() {
     const it = current();
@@ -160,7 +200,7 @@
       const right = it.c[0];
       const cards = shuffle(it.c.slice()).map((c) => el('button', { type: 'button', class: 'card' + (c.t ? ' words' : ''), onclick: () => { tick(); answer(c === right ? 1 : 0); } }, c.t || picture(c)));
       // written answers can be heard too, so listening is not a reading test
-      const aloud = it.c[0].t ? btn('🔊 读一读选项', '', () => say(cards.map((n) => n.textContent).join('。'))) : null;
+      const aloud = it.c[0].t ? btn('🔊 读一读选项', '', () => say(...cards.map((n) => n.textContent))) : null;
       frame(btn('🔊 再听一次', 'say', () => say(it.say)), reader(it.say), el('div', { class: 'choices' }, ...cards), aloud, btn('🤷 不知道', '', () => answer(0)));
       say(it.say);
     } else if (run.skill === 'read') {
@@ -245,6 +285,8 @@
       el('p', { class: 'small' }, 'Save before moving on. A recording that is not saved is gone. Saved files stay on this device until you send them; never put one in a repo.'),
       el('div', {}, n > 0 ? btn('⬅️', '', () => talk(n - 1)) : null, btn('🏠', '', home),
         n < window.TALK.length - 1 ? btn('➡️', 'go', () => talk(n + 1)) : null));
+    newTake();
+    place = { skill: 'talk', level: 0, item: t.ask };
   }
 
   // ---- results ----
@@ -272,7 +314,7 @@
         box.select();
         if (navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => logError('copy failed: select the text by hand'));
       }),
-      btn('🗺️ 能力地图 Ability map', '', openMap), btn('🏠', '', home), window.CheckSync.note());
+      btn('🗺️ 能力地图 Ability map', '', openMap), window.Flag.list(), btn('🏠', '', home), window.CheckSync.note());
     window.AbilityMap.toggle(results);
   }
 
@@ -286,7 +328,7 @@
   }
   const startSeg = mk('div', { class: 'seg' }), readSeg = mk('div', { class: 'seg' }), voiceNote = mk('div', { class: 'site-hint' });
   seg(startSeg, [1, 3, 5, 7, 9].map((n) => [n, String(n)]), 'begin');
-  seg(readSeg, [['device', '🔊 Device'], ['adult', '🧑 I read']], 'voice');
+  seg(readSeg, [['device', '🔊 App'], ['adult', '🧑 I read']], 'voice');
   const mine = el('div', { class: 'site-sec chars' },
     mk('div', { class: 'site-label' }, '小测 Check'), mk('div', { class: 'site-hint' }, 'Round 1 starts at level'), startSeg,
     mk('div', { class: 'site-hint' }, 'Who reads the words aloud'), readSeg, voiceNote,

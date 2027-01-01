@@ -166,6 +166,34 @@ const { chromium } = require('playwright');
     assert.deepStrictEqual(errors, []);
     await page.close();
   }
+  {
+    // 🚩 and the recorded voice, with a database that has no voice column or flags table yet
+    const page = await browser.newPage({ viewport: { width: 390, height: 780 } });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(url);
+    await page.getByRole('button', { name: 'Flag a problem' }).click();
+    await page.getByRole('button', { name: /Cancel/ }).click();
+    await page.locator('.card.k-listen').click();
+    await page.getByRole('button', { name: 'Flag a problem' }).click();
+    assert(await page.getByRole('button', { name: /Save/ }).isDisabled());
+    await page.getByRole('button', { name: /Bad audio/ }).click();
+    await page.getByRole('textbox', { name: 'Note' }).fill('test note');
+    await page.getByRole('button', { name: /Save/ }).click();
+    const flags = await page.evaluate(() => window.Flag.unsent());
+    assert.strictEqual(flags.length, 1);
+    assert(flags[0].skill === 'listen' && flags[0].level === 1 && flags[0].item && flags[0].tags === 'audio' && flags[0].note === 'test note');
+    // a recorded line plays from a file in one of the six takes
+    const src = await page.evaluate(() => new Promise((done) => {
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () { done(this.src); HTMLMediaElement.prototype.play = play; return play.call(this); };
+      window.ITEMS.listen[0] = window.ITEMS.listen[0].map((it) => Object.assign({}, it, { say: Object.keys(window.VOICE_CLIPS)[0] }));
+      document.querySelector('.choices .card').click();
+    }));
+    assert(/audio\/v\/6[a-f]\/\w+\.mp3$/.test(src), src);
+    assert.deepStrictEqual(errors, []);
+    await page.close();
+  }
   await browser.close();
   console.log('OK: ability map at 360, 390, 820 and 1180');
 })().catch((e) => { console.error(e.message); process.exit(1); });

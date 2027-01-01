@@ -129,3 +129,11 @@ body{background:linear-gradient(#e8f3fd,var(--paper) 320px) no-repeat,var(--pape
 .am-chars.next a,.am-chars.next span{font-size:28px;text-align:center;color:inherit}
 .am-box ul{text-align:left;padding-left:20px}.am-box li{margin:6px 0}
 .roundfoot{font-weight:700;margin-top:10px}
+.flag{opacity:.85}
+.flag-shade{position:fixed;inset:0;z-index:1000;background:rgba(59,51,80,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.flag-box{background:#fff;border:3px solid #3b3350;border-radius:20px;padding:16px;width:min(560px,100%);max-height:100%;overflow:auto;text-align:center}
+.flag-tags .btn{font-size:1rem}
+.flag-tags .btn[aria-pressed="true"]{background:#ffe6a8}
+.flag-box textarea{width:100%;min-height:90px;font:inherit;border:3px solid #3b3350;border-radius:14px;padding:10px;box-sizing:border-box;margin:8px 0}
+.flag-box .btn:disabled{opacity:.4}
+.flag-tags .btn{margin:3px;min-height:44px;padding:6px 12px}

@@ -1,7 +1,8 @@
 'use strict';
 // Keeps the ability map in the family database (table zhbh_answers) when signed in, so results can be
 // read there and follow the family between devices. Signed out, everything stays on this device.
-// Only the emoji, skill, level, score, question and time are sent: never names, writing or recordings.
+// Only the emoji, skill, level, score, question, voice and time are sent (and flags with their note):
+// never names, writing or recordings.
 (() => {
   const TABLE = '/rest/v1/zhbh_answers';
   let timer = null, busy = false, again = false, status = 'out';
@@ -26,7 +27,13 @@
     try {
       const map = window.AbilityMap;
       const send = async (rows, prefer) => {
-        for (let i = 0; i < rows.length; i += 200) await family.fetch('POST', TABLE, rows.slice(i, i + 200), prefer);
+        for (let i = 0; i < rows.length; i += 200) {
+          const part = rows.slice(i, i + 200);
+          try { await family.fetch('POST', TABLE, part, prefer); } catch (e) {
+            // a database without the voice column yet (supabase/005) still takes the answers
+            await family.fetch('POST', TABLE, part.map(({ voice, ...rest }) => rest), prefer);
+          }
+        }
       };
       const gone = map.removedRows();
       await send(gone, 'resolution=merge-duplicates');
@@ -39,6 +46,12 @@
         if (page.length < 1000) break;
       }
       if (map.merge(all)) document.dispatchEvent(new Event('check-synced'));
+      const flags = window.Flag.unsent();
+      if (flags.length) {
+        await family.fetch('POST', '/rest/v1/zhbh_flags', flags.map((f) => ({ id: f.id, who: f.who, skill: f.skill, level: f.level, item: f.item,
+          voice: f.voice, tags: f.tags, note: f.note, version: f.version, flagged_at: f.t })), 'resolution=ignore-duplicates');
+        window.Flag.sent(flags.map((f) => f.id));
+      }
       set('ok');
     } catch (e) {
       set('fail'); window.logError('family database: ' + e.message);
