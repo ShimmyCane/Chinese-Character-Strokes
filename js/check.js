@@ -8,15 +8,11 @@
   // errors go to the site's own panel (⚙️ 顯示錯誤)
   const logError = (what) => window.logError(what);
 
-  // saved state: { start, voice, kids: {a|b|m|t: {skill: {level, missed:[], date, start}}} }
+  // settings: { start, voice }. Answers live in the ability map (js/check-map.js).
   const KEY = 'chinese-check.v1';
-  let save = { start: 1, voice: 'device', kids: {} };
+  let save = { start: 3, voice: 'device' };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { logError('saved data could not be read'); }
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { logError('storage is blocked: results last until the page closes'); } };
-
-  // results saved before there were two children belong to "a"
-  if (save.done) { save.kids = { a: save.done }; delete save.done; }
-  const done = () => { const c = window.AbilityMap.child; return save.kids[c] || (save.kids[c] = {}); };
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { logError('storage is blocked: settings last until the page closes'); } };
 
   // ---- sound ----
   const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -56,88 +52,91 @@
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const show = (...nodes) => { window.AbilityMap.toggle(null); $('app').classList.remove('wide'); $('app').replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); };
 
-  // ---- the climb ----
-  let run = null; // { skill, stage, i, marks:[[item, score]], history:[], only: one circle from the map }
+  // ---- the adaptive check ----
+  // run: { skill, start, now: {g, item}, asked: [{g, item, v, entry}], only: [levels items] for one circle, queue }
+  let run = null;
   let recorder = null;
-  const PASS = 2; // of 3 in a stage
   const itemName = (it) => it.say || it.text || it.ch || it.ask;
+  const levelText = (e) => (e ? 'L' + e.level + ' · ' + window.Adapt.name(e.level) : 'not tested');
 
   function home() {
     if (!window.Lesson.canLeave()) return;
     stopRecording(); run = null;
     const cards = SKILLS.map((s) => {
-      const d = done()[s.id];
-      const stars = window.AbilityMap.canDo(s.id);
-      return el('button', { type: 'button', class: 'card k-' + s.id, onclick: () => { tick(); begin(s.id); } },
-        el('span', { class: 'badge' }, s.icon), el('span', { class: 'zh' }, s.zh), el('span', { class: 'small' }, d ? s.en + ' ✓' : s.en),
-        el('span', { class: 'stars', 'aria-label': stars + ' of 5 can do' }, ...[0, 1, 2, 3, 4].map((i) => el('i', { class: i < stars ? 'on' : null }, '★'))));
+      const e = window.AbilityMap.estimate(s.id);
+      return el('button', { type: 'button', class: 'card k-' + s.id, onclick: () => { tick(); begin(s.id, []); } },
+        el('span', { class: 'badge' }, s.icon), el('span', { class: 'zh' }, s.zh), el('span', { class: 'small' }, s.en),
+        el('span', { class: 'level' }, levelText(e)));
     });
+    const tested = SKILLS.some((s) => window.AbilityMap.estimate(s.id));
     show(window.Art.scene(window.AbilityMap.emoji), el('h1', {}, '中文小测'),
-      el('p', { class: 'small' }, 'A grown-up sits beside the child. One part at a time; stop whenever it stops being fun.'),
+      el('p', { class: 'small' }, 'A grown-up sits beside the child. The questions get harder or easier as you answer; stop whenever it stops being fun.'),
+      btn('🎯 新一轮 New round (all four)', 'go', () => begin('listen', ['read', 'speak', 'write'])),
       el('div', { class: 'skills' }, ...cards),
       btn('🗺️ 能力地图 Ability map', 'go', openMap),
       btn('🎙️ 说一说 Talk (record)', 'say', () => talk(0)),
       btn('📼 上课 Lesson (record it all)', 'say', () => window.Lesson.open({ el, btn, show, home, logError })),
-      Object.keys(done()).length ? btn('📋 看结果 Results', 'mid', results) : null);
+      tested ? btn('📋 看结果 Results', 'mid', results) : null,
+      window.CheckSync.note());
     window.AbilityMap.toggle(home);
   }
   const mapHelpers = () => ({ el, btn, show, home, skills: SKILLS, ask: askStage });
   function openMap() { stopRecording(); run = null; window.AbilityMap.open(mapHelpers()); }
-  // one circle from the map: its three questions, with no climbing
-  function askStage(skill, stage) {
-    run = { skill, stage, i: 0, marks: [], history: [], only: true };
+  const lastAsked = (skill) => (it) => window.AbilityMap.askedAt(skill, itemName(it));
+  // one circle from the map: three questions of that level, with no adapting
+  function askStage(skill, g) {
+    const only = window.ITEMS[skill][g].slice().sort((a, b) => lastAsked(skill)(a) - lastAsked(skill)(b) || Math.random() - 0.5).slice(0, 3);
+    run = { skill, asked: [], only, now: { g, item: only[0] } };
     ask();
   }
-  function begin(skill) {
-    run = { skill, stage: save.start - 1, i: 0, marks: [], history: [] };
+  function begin(skill, queue) {
+    const before = window.AbilityMap.estimate(skill);
+    run = { skill, queue, start: before ? before.theta : save.start, asked: [] };
+    next();
+  }
+  const answers = () => run.asked.map((a) => ({ g: a.g, v: a.v }));
+  function next() {
+    run.now = window.Adapt.pick(window.ITEMS[run.skill], window.Adapt.aim(answers(), run.skill, run.start), new Set(run.asked.map((a) => a.item)), lastAsked(run.skill));
+    if (!run.now) return finish();
     ask();
   }
-  const current = () => window.ITEMS[run.skill][run.stage][run.i];
+  const current = () => run.now.item;
 
   function answer(score) { // 1 yes, 0.5 nearly, 0 not yet
     stopRecording();
-    const entry = window.AbilityMap.add(run.skill, run.stage, score, 'check', itemName(current()));
-    run.history.push({ stage: run.stage, i: run.i, n: run.marks.length, entry });
-    run.marks.push({ stage: run.stage, item: itemName(current()), score });
-    run.i += 1;
-    if (run.i < window.ITEMS[run.skill][run.stage].length) return ask();
-    if (run.only) { run = null; return window.AbilityMap.redraw(); }
-    const got = run.marks.filter((m) => m.stage === run.stage).reduce((a, m) => a + m.score, 0);
-    const top = window.ITEMS[run.skill].length - 1;
-    const tested = (s) => run.marks.some((m) => m.stage === s);
-    let next = null;
-    if (got >= PASS) { if (run.stage < top && !tested(run.stage + 1)) next = run.stage + 1; }
-    else if (run.stage > 0 && !tested(run.stage - 1)) next = run.stage - 1; // missed the first stage tried: go easier
-    if (next !== null) { run.stage = next; run.i = 0; return ask(); }
-    finish();
+    const { g, item } = run.now;
+    const entry = window.AbilityMap.add(run.skill, g, score, 'check', itemName(item));
+    run.asked.push({ g, item, v: score, entry });
+    if (run.only) {
+      if (run.asked.length < run.only.length) { run.now = { g, item: run.only[run.asked.length] }; return ask(); }
+      run = null; return window.AbilityMap.redraw();
+    }
+    if (window.Adapt.finished(answers(), run.skill, run.start)) return finish();
+    next();
   }
   function back() {
-    const last = run.history.pop();
+    const last = run.asked.pop();
     if (!last) return run.only ? openMap() : home();
     window.AbilityMap.remove(last.entry);
-    run.stage = last.stage; run.i = last.i; run.marks.length = last.n;
+    run.now = { g: last.g, item: last.item };
     ask();
   }
   function finish() {
-    const passed = [];
-    for (let s = 0; s < window.ITEMS[run.skill].length; s++) {
-      const got = run.marks.filter((m) => m.stage === s).reduce((a, m) => a + m.score, 0);
-      if (got >= PASS) passed.push(s + 1);
-    }
-    done()[run.skill] = {
-      level: passed.length ? Math.max(...passed) : 0, start: save.start,
-      missed: run.marks.filter((m) => m.score < 1).map((m) => m.item + (m.score ? ' (nearly)' : '')),
-      date: new Date().toISOString().slice(0, 10)
-    };
-    store(); run = null;
+    const e = window.Adapt.estimate(answers(), run.skill, run.start);
+    const s = SKILLS.find((x) => x.id === run.skill), queue = run.queue || [], asked = run.asked.length;
+    run = null;
+    const nextSkill = SKILLS.find((x) => x.id === queue[0]);
     show(window.Art.cheer(window.AbilityMap.emoji), el('h1', {}, '做完了！'),
-      btn('🏠 回去 Back', 'go', home), btn('📋 Results', 'mid', results));
+      el('h2', {}, `${s.icon} ${s.zh} ${levelText(e)}`),
+      el('p', { class: 'small' }, `${asked} questions. Likely between level ${e.low} and ${e.high}.`),
+      nextSkill ? btn(`▶ 下一个 Next: ${nextSkill.icon} ${nextSkill.zh}`, 'go', () => begin(nextSkill.id, queue.slice(1))) : null,
+      btn('🏠 回去 Back', nextSkill ? '' : 'go', home), btn('📋 Results', 'mid', results), window.CheckSync.note());
   }
 
   function frame(...body) {
-    const dots = window.ITEMS[run.skill][run.stage].map((_, k) => el('i', { class: k <= run.i ? 'on' : null }));
     const s = SKILLS.find((x) => x.id === run.skill);
-    show(el('div', { class: 'qhead k-' + s.id }, window.Art.head(window.AbilityMap.emoji), el('h2', {}, s.icon + ' ' + s.zh), el('div', { class: 'dots' }, ...dots)), ...body,
+    const count = run.only ? `${run.asked.length + 1} / ${run.only.length}` : `第 ${run.asked.length + 1} 题`;
+    show(el('div', { class: 'qhead k-' + s.id }, window.Art.head(window.AbilityMap.emoji), el('h2', {}, s.icon + ' ' + s.zh), el('div', { class: 'count' }, count)), ...body,
       el('div', {}, btn('↩︎', '', back), btn('🏠', '', home)));
   }
   // with no device voice, the grown-up reads the words
@@ -147,13 +146,14 @@
     const it = current();
     if (run.skill === 'listen') {
       const right = it.c[0];
-      const cards = shuffle(it.c.slice()).map((c) => el('button', { type: 'button', class: 'card', onclick: () => { tick(); answer(c === right ? 1 : 0); } }, picture(c)));
+      const cards = shuffle(it.c.slice()).map((c) => el('button', { type: 'button', class: 'card' + (c.t ? ' words' : ''), onclick: () => { tick(); answer(c === right ? 1 : 0); } }, c.t || picture(c)));
       frame(btn('🔊 再听一次', 'say', () => say(it.say)), reader(it.say), el('div', { class: 'choices' }, ...cards), btn('🤷 不知道', '', () => answer(0)));
       say(it.say);
     } else if (run.skill === 'read') {
       const right = it.c[0];
-      const cards = shuffle(it.c.slice()).map((c) => el('button', { type: 'button', class: 'card', onclick: () => { tick(); answer(c === right ? 1 : 0); } }, el('span', { class: 'pic' }, c)));
-      frame(el('div', { class: 'stagebox text' }, it.text), el('div', { class: 'choices' }, ...cards), btn('🤷 不知道', '', () => answer(0)));
+      const words = /[A-Za-z]/.test(right);
+      const cards = shuffle(it.c.slice()).map((c) => el('button', { type: 'button', class: 'card' + (words ? ' words' : ''), onclick: () => { tick(); answer(c === right ? 1 : 0); } }, words ? c : el('span', { class: 'pic' }, c)));
+      frame(el('div', { class: 'stagebox text' + (it.text.length > 10 ? ' long' : '') }, it.text), it.q ? el('p', {}, it.q) : null, el('div', { class: 'choices' }, ...cards), btn('🤷 不知道', '', () => answer(0)));
     } else if (run.skill === 'speak') {
       frame(el('div', { class: 'stagebox' }, picture(it.show)), btn('🔊 ' + it.ask, 'say', () => say(it.ask)), recorderBox(),
         el('div', { class: 'adult' }, el('div', {}, '大人打分 (grown-up marks). Hoped for: ' + it.hope),
@@ -163,23 +163,24 @@
   }
 
   function writeItem(it) {
-    const stage = run.stage;
+    const trace = run.now.g < 2;
     const pad = el('div', { id: 'pad' });
-    frame(el('p', {}, stage < 2 ? '照着写 (trace)' : '自己写 (write it)'), btn('🔊 听一听', 'say', () => say(it.ch)), reader(it.ch), pad,
-      stage < 2 ? null : el('p', { class: 'small' }, 'Show the child the word aloud only. A hint appears after three misses.'),
+    const word = it.cue || it.ch;
+    frame(el('p', {}, trace ? '照着写 (trace)' : '自己写 (write it)'), btn('🔊 听一听', 'say', () => say(word)), reader(word), pad,
+      trace ? null : el('p', { class: 'small' }, 'Listen for the word. A hint appears after three misses.'),
       btn('🤷 不会', '', () => answer(0)));
-    say(it.ch);
+    say(word);
     if (!window.HanziWriter || !window.CHECK_STROKES || !window.CHECK_STROKES[it.ch]) { logError('no stroke data for ' + it.ch); return; }
     const writer = window.HanziWriter.create(pad, it.ch, {
-      width: 274, height: 274, padding: 16, showCharacter: false, showOutline: stage < 2, drawingWidth: 22,
+      width: 274, height: 274, padding: 16, showCharacter: false, showOutline: trace, drawingWidth: 22,
       charDataLoader: (c) => window.CHECK_STROKES[c], strokeColor: '#3b3350', drawingColor: '#7a63c9'
     });
-    const mine = run.marks.length;
+    const now = run.now;
     writer.quiz({
       showHintAfterMisses: 3,
       onComplete: ({ totalMistakes }) => setTimeout(() => {
         // ignore if the child already left this item
-        if (run && run.skill === 'write' && run.marks.length === mine && pad.isConnected) answer(totalMistakes <= 2 ? 1 : totalMistakes <= 5 ? 0.5 : 0);
+        if (run && run.now === now && pad.isConnected) answer(totalMistakes <= 2 ? 1 : totalMistakes <= 5 ? 0.5 : 0);
       }, 700)
     });
   }
@@ -233,31 +234,31 @@
   }
 
   // ---- results ----
+  const missed = (skill) => window.AbilityMap.history(skill).slice(-14).filter((e) => e.v < 1).map((e) => e.q + (e.v ? ' (nearly)' : ''));
   function report() {
     return ['Chinese check ' + window.Site.version + ', ' + window.AbilityMap.emoji].concat(SKILLS.map((s) => {
-      const d = done()[s.id];
-      return d ? `${s.en}: stage ${d.level} of 5 (started at ${d.start}, ${d.date}). Missed: ${d.missed.join(', ') || 'none'}` : `${s.en}: not done`;
+      const e = window.AbilityMap.estimate(s.id);
+      return e ? `${s.en}: level ${e.level} of 10 (likely ${e.low}-${e.high}, ${e.n} answers). Missed lately: ${missed(s.id).join(', ') || 'none'}` : `${s.en}: not tested`;
     })).join('\n');
   }
   function results() {
     stopRecording(); run = null;
     const rows = SKILLS.map((s) => {
-      const d = done()[s.id];
+      const e = window.AbilityMap.estimate(s.id);
       return el('tr', {}, el('th', {}, s.icon + ' ' + s.en),
-        el('td', {}, d ? (d.level ? '⭐'.repeat(d.level) + ' stage ' + d.level : 'before stage 1') : 'not done'),
-        el('td', {}, d ? d.missed.join('、') || 'none' : ''));
+        el('td', {}, levelText(e), e ? el('div', { class: 'small' }, `likely ${e.low} to ${e.high}`) : null),
+        el('td', {}, e ? missed(s.id).join('、') || 'none' : ''));
     });
     const box = el('textarea', { readonly: '', 'aria-label': 'Result text' });
     box.value = report();
     show(el('h1', {}, '📋 结果 · ' + window.AbilityMap.emoji),
-      el('table', {}, el('tr', {}, el('th', {}, 'Skill'), el('th', {}, 'Reached'), el('th', {}, 'To practise')), ...rows),
-      el('p', { class: 'small' }, 'A first guess from a few questions on one day, not a grade. A stage below the start stage was not tested; if a child passes nothing, start lower.'),
+      el('table', {}, el('tr', {}, el('th', {}, 'Skill'), el('th', {}, 'Level'), el('th', {}, 'To practise')), ...rows),
+      el('p', { class: 'small' }, 'A first guess, not a grade. The goal on this ladder is level 9, the end of primary school.'),
       box, btn('📄 Copy for the tutor', 'go', () => {
         box.select();
         if (navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => logError('copy failed: select the text by hand'));
       }),
-      btn('🗑️ Clear results', 'no', () => { if (confirm('Clear these results? The ability map is kept.')) { save.kids[window.AbilityMap.child] = {}; store(); home(); } }),
-      btn('🏠', '', home));
+      btn('🗺️ 能力地图 Ability map', '', openMap), btn('🏠', '', home), window.CheckSync.note());
     window.AbilityMap.toggle(results);
   }
 
@@ -270,18 +271,19 @@
     }, label)));
   }
   const startSeg = mk('div', { class: 'seg' }), readSeg = mk('div', { class: 'seg' }), voiceNote = mk('div', { class: 'site-hint' });
-  seg(startSeg, [1, 2, 3, 4, 5].map((n) => [n, String(n)]), 'start');
+  seg(startSeg, [1, 3, 5, 7, 9].map((n) => [n, String(n)]), 'start');
   seg(readSeg, [['device', '🔊 Device'], ['adult', '🧑 I read']], 'voice');
   const mine = el('div', { class: 'site-sec chars' },
-    mk('div', { class: 'site-label' }, '小测 Check'), mk('div', { class: 'site-hint' }, 'Start at stage'), startSeg,
+    mk('div', { class: 'site-label' }, '小测 Check'), mk('div', { class: 'site-hint' }, 'First test starts at level'), startSeg,
     mk('div', { class: 'site-hint' }, 'Who reads the words aloud'), readSeg, voiceNote,
     el('button', { type: 'button', class: 'site-btn', onclick: () => { document.getElementById('siteDrawer').hidden = true; home(); } }, '↺ Start again'),
-    mk('div', { class: 'site-hint' }, 'Answers stay on this device. Nothing is sent. A recording is kept only when you save it. A lesson also keeps a backup here until you clear it.'));
+    mk('div', { class: 'site-hint' }, 'Signed in, answers are saved to the family database; recordings never are. A recording is kept only when you save it. A lesson also keeps a backup here until you clear it.'));
   const drawer = document.getElementById('siteDrawer');
   drawer.insertBefore(mine, drawer.children[1]);
   const checkVoice = () => { voiceNote.textContent = zhVoice() ? '' : 'No Mandarin voice found on this device yet. Choose “I read” if it sounds wrong.'; };
   if (hasTTS) speechSynthesis.addEventListener('voiceschanged', checkVoice);
   checkVoice();
   window.AbilityMap.init(mapHelpers());
+  document.addEventListener('check-synced', () => { if (!run && document.querySelector('.skills')) home(); });
   home();
 })();

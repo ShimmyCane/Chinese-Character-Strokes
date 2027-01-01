@@ -1,15 +1,22 @@
 'use strict';
-// The ability map: every answer and tutor mark is kept with its date, for children "a" and "b", on this device only.
-// One circle is one skill at one stage. Its colour comes from the last three answers.
+// The ability map: every answer and tutor mark is kept with its date, on this device and, when signed in,
+// in the family database (js/check-sync.js). One circle is one skill at one level. Its colour comes from
+// the last three answers; the skill's level is estimated from its last 30 (js/check-adapt.js).
 (() => {
   const KEY = 'chinese-check.map.v1';
   const STALE_DAYS = 21;
+  // [what the level asks, the face on its circle]
   const LABELS = {
-    listen: [['Single words', '🐶'], ['How many, and', '🔢'], ['Who is doing what', '🏃'], ['On, under, in', '📦'], ['Short stories', '📖']],
-    speak: [['Names a thing', '🍌'], ['Counts, colours', '🔴'], ['Says an action', '🐸'], ['Says where, why', '❓'], ['Tells a story', '💬']],
-    read: [['人 口 三', '人'], ['山 火 月', '山'], ['Two-character words', '小鸟'], ['Short sentences', '。'], ['Longer sentences', '📜']],
-    write: [['一 二 十', '一'], ['人 口 大', '大'], ['山 月 水', '水'], ['木 手 羊', '羊'], ['我 爱 家', '家']]
+    listen: [['Single words', '🐶'], ['How many, and', '🔢'], ['Who is doing what', '🏃'], ['Where, who is taller', '📦'], ['Short stories', '📖'],
+      ['Cause and order', '⏱️'], ['Unsaid meaning', '💡'], ['The main point', '🎯'], ['Argument', '⚖️'], ['Nuance', '🎭']],
+    speak: [['Names a thing', '🍌'], ['Counts, colours', '🔴'], ['Says an action', '🐸'], ['Says where', '❓'], ['Tells what happens', '💬'],
+      ['Explains how', '🍳'], ['Tells a story', '📖'], ['Gives reasons', '🤔'], ['Makes a speech', '🎤'], ['Debates', '⚖️']],
+    read: [['大 日 人', '人'], ['水 木 火', '火'], ['Two-character words', '小鸟'], ['Short sentences', '。'], ['Longer sentences', '📜'],
+      ['Paragraph lines', '段'], ['Idioms and poems', '诗'], ['Meaning between lines', '意'], ['Judges writing', '评'], ['Classical lines', '古']],
+    write: [['一 二 十', '一'], ['人 口 大', '大'], ['山 月 水', '水'], ['木 手 羊', '羊'], ['我 爱 家', '家'],
+      ['朋 洗 想', '想'], ['植 湖 静', '静'], ['慕 豫 避', '避'], ['融 嘱 瞻', '融'], ['譬 蹈 赢', '赢']]
   };
+  const TOP = window.Adapt.TOP;
   const HOME_IDEA = {
     listen: 'Hide a toy. Say where it is; the child finds it.',
     speak: 'Look at one picture together. Ask 然后呢？ and wait.',
@@ -31,7 +38,7 @@
   let sel = null;       // 'skill:stage'
   let marked = [];      // tutor marks made since the map was opened, for undo
   let h = null;         // helpers from check.js
-  const valid = (e) => e && typeof e.t === 'string' && !Number.isNaN(Date.parse(e.t)) && LABELS[e.s] && Number.isInteger(e.g) && e.g >= 0 && e.g < 5 && [0, 0.5, 1].includes(e.v);
+  const valid = (e) => e && typeof e.t === 'string' && !Number.isNaN(Date.parse(e.t)) && LABELS[e.s] && Number.isInteger(e.g) && e.g >= 0 && e.g < TOP && [0, 0.5, 1].includes(e.v);
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved) data = { kids: Object.fromEntries(IDS.map((c) => [c, (saved.kids[c] || []).filter(valid)])) };
@@ -39,14 +46,40 @@
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { window.logError('storage is blocked: the map lasts until the page closes'); } };
 
   const log = () => data.kids[child];
+  const sync = () => { if (window.CheckSync) window.CheckSync.later(); };
   function add(s, g, v, by, q) {
     const e = { t: new Date().toISOString(), s, g, v, by, q };
-    log().push(e); store();
+    log().push(e); store(); sync();
     return e;
   }
+  // an entry taken out is remembered until the database has been told
+  const GONE = 'chinese-check.removed.v1';
+  const removedRows = () => { try { return JSON.parse(localStorage.getItem(GONE) || '[]'); } catch (e) { return []; } };
+  const keepRemoved = (rows) => { try { localStorage.setItem(GONE, JSON.stringify(rows)); } catch (e) { window.logError('storage is blocked'); } };
+  const idOf = (c, e) => [WHO[c][0], e.t, e.s, e.g].join('|');
+  const row = (c, e) => ({
+    id: idOf(c, e), who: WHO[c][0], skill: e.s, level: e.g + 1, score: e.v, source: e.by === 'tutor' ? 'tutor' : 'check',
+    item: String(e.q || ''), removed: false, version: window.Site.version, answered_at: e.t
+  });
+  const tombstone = (c, list) => { keepRemoved(removedRows().concat(list.map((e) => Object.assign(row(c, e), { removed: true })))); sync(); };
   function remove(e) {
     const i = log().indexOf(e);
-    if (i >= 0) { log().splice(i, 1); store(); }
+    if (i >= 0) { log().splice(i, 1); store(); tombstone(child, [e]); }
+  }
+  // take in the database's rows: add what is new here, drop what was removed elsewhere
+  function merge(rows) {
+    const waiting = new Set(removedRows().map((r) => r.id));
+    let changed = false;
+    rows.forEach((r) => {
+      const c = IDS.find((k) => WHO[k][0] === r.who);
+      if (!c) return;
+      const i = data.kids[c].findIndex((e) => idOf(c, e) === r.id);
+      if (r.removed) { if (i >= 0) { data.kids[c].splice(i, 1); changed = true; } return; }
+      const e = { t: r.id.split('|')[1], s: r.skill, g: r.level - 1, v: Number(r.score), by: r.source, q: r.item };
+      if (i < 0 && !waiting.has(r.id) && valid(e)) { data.kids[c].push(e); changed = true; }
+    });
+    if (changed) store();
+    return changed;
   }
 
   const of = (s, g) => log().filter((e) => e.s === s && e.g === g).sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
@@ -63,7 +96,15 @@
     return { id: k.id + ':' + g, k, g, label, face, list, st: state(list), old: stale(list) };
   })));
   // ask next: in each skill, the lowest circle that is not a fresh "can do"
-  const nextIds = (all) => new Set(h.skills.map((k) => all.find((n) => n.k === k && (n.st !== 'secure' || n.old))).filter(Boolean).map((n) => n.id));
+  const byTime = (skill) => log().filter((e) => e.s === skill).sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
+  const estimate = (skill) => { const list = byTime(skill).slice(-30); return list.length ? Object.assign(window.Adapt.estimate(list, skill), { n: list.length }) : null; };
+  // when each question was last asked, so a new round brings new ones
+  const askedAt = (skill, name) => log().reduce((a, e) => (e.s === skill && e.q === name ? Math.max(a, Date.parse(e.t)) : a), 0);
+  // ask next: just above the estimated level, skipping fresh "can do"
+  const nextIds = (all) => new Set(h.skills.map((k) => {
+    const est = estimate(k.id), from = est ? Math.min(est.level, TOP - 1) : 0;
+    return all.find((n) => n.k === k && n.g >= from && (n.st !== 'secure' || n.old));
+  }).filter(Boolean).map((n) => n.id));
 
   // the child toggle, upper right. With nothing to redraw (a question is open) it is locked.
   let onSwitch = null;
@@ -106,21 +147,21 @@
         el('button', { type: 'button', class: 'am-chip', onclick: () => { sel = n.id; draw(true); } }, n.k.icon + ' ' + n.label)) : ['—']))));
   }
   // one trail per skill, winding left to right; the panda stands at the first place to ask next
-  const TRAIL = 'M50 40 C100 40 100 60 150 60 S200 40 250 40 S300 60 350 60 S400 40 450 40';
+  const TRAIL = 'M50 40 C100 40 100 60 150 60 S200 40 250 40 S300 60 350 60 S400 40 450 40 S500 60 550 60 S600 40 650 40 S700 60 750 60 S800 40 850 40 S900 60 950 60';
   function trail() {
     const t = document.createElement('template');
-    t.innerHTML = `<svg class="am-trail" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"><path d="${TRAIL}"/></svg>`;
+    t.innerHTML = `<svg class="am-trail" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="${TRAIL}"/></svg>`;
     return t.content.firstChild;
   }
   function grid(all, next) {
     const { el } = h;
     const first = all.find((n) => next.has(n.id));
-    const head = el('div', { class: 'am-row am-headrow' }, el('div'), ...[1, 2, 3, 4, 5].map((n) => el('div', { class: 'am-head' }, 'stage ' + n)));
+    const head = el('div', { class: 'am-row am-headrow' }, el('div'), ...Array.from({ length: TOP }, (_, i) => el('div', { class: 'am-head' }, 'L' + (i + 1) + ' ' + window.Adapt.name(i + 1).split(' ')[0])));
     const rows = h.skills.map((k) => {
       const mine = all.filter((n) => n.k === k);
-      const got = mine.filter((n) => n.st === 'secure').length;
+      const est = estimate(k.id);
       return el('div', { class: 'am-row am-land k-' + k.id }, trail(),
-        el('div', { class: 'am-lane' }, el('span', { class: 'badge' }, k.icon), el('small', {}, k.zh + ' ' + got + '/5')),
+        el('div', { class: 'am-lane' }, el('span', { class: 'badge' }, k.icon), el('small', {}, k.zh + ' ' + (est ? 'L' + est.level : '?'))),
         ...mine.map((n) => {
           const pips = [0, 1, 2].map((j) => {
             const e = n.list.slice(-3)[j];
@@ -128,7 +169,7 @@
           });
           return el('button', {
             type: 'button', class: 'am-cell' + (sel === n.id ? ' sel' : ''), 'data-node': n.id,
-            'aria-label': `${k.en} stage ${n.g + 1}, ${n.label}: ${STATES[n.st]}${n.old ? ', faded' : ''}`, 'aria-pressed': String(sel === n.id),
+            'aria-label': `${k.en} level ${n.g + 1}, ${n.label}: ${STATES[n.st]}${n.old ? ', faded' : ''}`, 'aria-pressed': String(sel === n.id),
             onclick: () => { sel = n.id; draw(true); }
           }, el('span', { class: `am-dot ${n.st}${n.old ? ' stale' : ''}${next.has(n.id) ? ' next' : ''}` }, n.st === 'fog' ? '?' : n.face),
           n.st === 'secure' && !n.old ? el('span', { class: 'am-star' }, '★') : null,
@@ -143,7 +184,7 @@
     const ago = (e) => { const d = days(e.t); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
     const mark = (v) => btn(MARKS[v], v === 1 ? 'go' : v ? 'mid' : 'no', () => { marked.push(add(n.k.id, n.g, v, 'tutor', 'lesson')); draw(true); });
     return el('section', { class: 'am-box', id: 'am-detail' },
-      el('h2', {}, `${n.k.icon} ${n.k.zh} stage ${n.g + 1} · ${n.label}`),
+      el('h2', {}, `${n.k.icon} ${n.k.zh} L${n.g + 1} ${window.Adapt.name(n.g + 1)} · ${n.label}`),
       el('p', {}, el('strong', {}, STATES[n.st]), n.old ? ' · faded: check again' : ''),
       ...(n.list.length ? n.list.slice(-6).reverse().map((e) => el('div', { class: 'am-ev' },
         el('span', {}, `${e.by === 'tutor' ? 'Tutor mark' : e.q} · ${ago(e)}`), el('span', {}, MARKS[e.v]))) : [el('p', { class: 'small' }, 'No answers yet.')]),
@@ -197,9 +238,9 @@
     const key = [['secure', 'can do'], ['growing', 'growing'], ['notyet', 'not yet'], ['fog', 'not seen'], ['secure stale', 'faded'], ['am-nextkey', 'ask next']];
     h.show(el('h1', {}, '🗺️ 能力地图 Ability map'), el('div', { class: 'am-key' }, ...key.map(([c, t]) => el('span', {}, el('i', { class: c }), t))),
       plan(all), grid(all, next), detail(chosen), characters(),
-      el('p', { class: 'small' }, 'A few answers are a hint, not a grade. Kept on this device only; save a backup to keep it safe.'),
+      el('p', { class: 'small' }, 'A few answers are a hint, not a grade.'), window.CheckSync.note(),
       el('div', {}, btn('💾 Save backup', '', save), btn('📂 Restore', '', restore),
-        btn('🗑️ Clear this map', 'no', () => { if (confirm(`Clear the whole ${WHO[child][0]} map?`)) { data.kids[child] = []; marked = []; store(); draw(); } }),
+        btn('🗑️ Clear this map', 'no', () => { if (confirm(`Clear the whole ${WHO[child][0]} map?`)) { tombstone(child, log()); data.kids[child] = []; marked = []; store(); draw(); } }),
         btn('🏠', '', h.home)));
     document.getElementById('app').classList.add('wide');
     toggle(() => draw());
@@ -210,7 +251,10 @@
     add, remove, toggle,
     get child() { return child; },
     get emoji() { return WHO[child][0]; },
-    canDo: (skill) => [0, 1, 2, 3, 4].filter((g) => { const list = of(skill, g); return state(list) === 'secure' && !stale(list); }).length,
+    estimate, askedAt, removedRows, merge,
+    history: byTime,
+    forgetRemoved: (sent) => { const ids = new Set(sent.map((r) => r.id)); keepRemoved(removedRows().filter((r) => !ids.has(r.id))); },
+    rows: () => [].concat(...IDS.map((c) => data.kids[c].map((e) => row(c, e)))),
     open(helpers) { h = helpers; marked = []; draw(); },
     redraw() { draw(); },
     init(helpers) { h = helpers; }

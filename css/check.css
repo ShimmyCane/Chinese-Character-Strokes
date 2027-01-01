@@ -68,7 +68,7 @@ main.wide{max-width:1100px}
 .am-chip,.am-cell{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .am-chip{min-height:48px;padding:6px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:15px}
 .am-scroll{overflow-x:auto}
-.am-row{display:grid;grid-template-columns:62px repeat(5,minmax(78px,1fr));min-width:452px}
+.am-row{display:grid;grid-template-columns:62px repeat(10,minmax(78px,1fr));min-width:842px}
 .am-head{text-align:center;font-size:12px;opacity:.7}
 .am-land{position:relative;background:var(--tint);border-radius:18px;margin-top:8px}
 .am-trail{position:absolute;left:62px;top:0;width:calc(100% - 62px);height:100px;pointer-events:none}
@@ -120,3 +120,7 @@ body{background:linear-gradient(#e8f3fd,var(--paper) 320px) no-repeat,var(--pape
 .choices{margin-bottom:10px}
 @media (max-width:389px){#kidToggle button{width:40px}body .site-gear{right:188px}}
 .art-cheer{width:min(320px,90%)}
+.level{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.choices .card.words{font-size:18px;line-height:1.35;padding:12px;min-height:110px}
+.stagebox.text.long{font-size:28px;line-height:1.6;padding:16px}
+.count{font-weight:700}
