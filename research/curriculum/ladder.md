@@ -14,7 +14,11 @@ Levels are the checker's (`js/check-items.js`). "Read" means recognised in text;
 | 7 四年级 | grade 4 | 2500 | 1600 | about grade 9 (unconfirmed) |
 | 8 五年级 | grade 5 | 2800 | 2100 | grade 10 or later |
 | 9 六年级 (goal) | grade 6 | 3000 | 2500 | beyond the course |
-| 10 初一 | middle school | over 3000 | over 2500 | beyond the course |
+| 10 初一 | grade 7 | over 3000 | over 2500 | beyond the course |
+| 11 初二初三 | grades 8-9 | about 3500 | about 3000 | beyond the course |
+| 12 高中 | high school | 3500 or more | 3000 or more | beyond the course |
+
+Levels 11 and 12 are for grown-ups and older learners; their figures and questions are unconfirmed (the high-school standard has not been read).
 
 ## One choice to make: handwriting
 Reading 3000 characters is the heart of the goal. Writing 2500 from memory is what Chinese schools ask, with years of daily copying and dictation. The top of the international scale asks for 1200.

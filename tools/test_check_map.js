@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
     const dot = (id) => node(id).locator('.am-dot').getAttribute('class');
     const map = () => page.getByRole('button', { name: /Ability map/ }).click();
     await map();
-    assert.strictEqual(await page.locator('.am-cell').count(), 40);
+    assert.strictEqual(await page.locator('.am-cell').count(), 48);
     assert(/fog/.test(await dot('speak:0')));
     // three tutor marks make "can do"; undo takes one back
     await node('speak:0').click();
@@ -61,9 +61,9 @@ const { chromium } = require('playwright');
     // a round adapts: right answers climb, and the result is a level
     await page.getByRole('button', { name: 'Tiger', exact: true }).click();
     await page.getByRole('button', { name: '🏠' }).last().click();
-    await page.evaluate(() => localStorage.setItem('chinese-check.v1', JSON.stringify({ start: 3, voice: 'adult' })));
+    await page.evaluate(() => localStorage.setItem('chinese-check.v1', JSON.stringify({ begin: 1, voice: 'adult' })));
     await page.reload();
-    await page.getByRole('button', { name: /New round/ }).click();
+    await page.getByRole('button', { name: /All four skills/ }).click();
     const rightRead = () => page.evaluate(() => {
       const shown = document.querySelector('.stagebox.text').textContent;
       const it = window.ITEMS.read.flat().find((i) => i.text === shown);
@@ -73,19 +73,21 @@ const { chromium } = require('playwright');
       await page.evaluate(() => {
         const said = window.ITEMS.listen.flat();
         const words = document.querySelector('details.adult');
-        const it = said.find((x) => words && words.textContent.endsWith(x.say));
+        const it = said.find((x) => words && words.lastChild.textContent === x.say);
         const cards = [...document.querySelectorAll('.choices .card')];
         const right = it.c[0];
         const label = right.t || null;
-        (cards.find((b) => (label ? b.textContent === label : b.textContent === right.p && (!right.at || b.querySelector('.at-' + right.at)) && (!right.m || b.querySelector('.m-' + right.m))))).click();
+        (cards.find((b) => (label ? b.textContent === label : b.querySelector('.box') ? right.at && b.querySelector('.at-' + right.at) : b.textContent === right.p && (!right.m || b.querySelector('.m-' + right.m))))).click();
       });
     }
-    assert(await page.getByText(/L(9|10) ·/).count(), 'all right reaches the top');
+    assert(await page.getByText(/L(9|10|11) ·/).count(), 'ten right answers climb to about level 10');
+    assert(await page.getByRole('button', { name: /Round 2/ }).count());
     await page.getByRole('button', { name: /Next/ }).click();
+    assert(await page.getByText(/第 1 题 \/ 共 10 题/).count(), 'the count is at the bottom');
     for (let i = 0; i < 20 && !(await page.getByRole('button', { name: /Next/ }).count()); i++) await rightRead();
-    assert(await page.getByText(/L(9|10) ·/).count());
+    assert(await page.getByText(/L(9|10|11) ·/).count());
     await page.getByRole('button', { name: /Results/ }).click();
-    assert(/Listening: level (9|10) of 10/.test(await page.getByRole('textbox', { name: 'Result text' }).inputValue()));
+    assert(/Listening: level (9|10|11) of 12/.test(await page.getByRole('textbox', { name: 'Result text' }).inputValue()));
     await page.getByRole('button', { name: '🏠' }).last().click();
     await map();
     await page.getByRole('button', { name: 'Calf', exact: true }).click();
@@ -160,7 +162,7 @@ const { chromium } = require('playwright');
     assert((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, 'plan fits a phone');
     if (process.env.PLAN) await page.screenshot({ path: process.env.PLAN, fullPage: true });
     await page.getByRole('button', { name: /Ability map/ }).click();
-    assert.strictEqual(await page.locator('.am-cell').count(), 40);
+    assert.strictEqual(await page.locator('.am-cell').count(), 48);
     assert.deepStrictEqual(errors, []);
     await page.close();
   }

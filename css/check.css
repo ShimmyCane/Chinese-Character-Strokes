@@ -68,7 +68,7 @@ main.wide{max-width:1100px}
 .am-chip,.am-cell{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .am-chip{min-height:48px;padding:6px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:15px}
 .am-scroll{overflow-x:auto}
-.am-row{display:grid;grid-template-columns:62px repeat(10,minmax(78px,1fr));min-width:842px}
+.am-row{display:grid;grid-template-columns:62px repeat(12,minmax(78px,1fr));min-width:998px}
 .am-head{text-align:center;font-size:12px;opacity:.7}
 .am-land{position:relative;background:var(--tint);border-radius:18px;margin-top:8px}
 .am-trail{position:absolute;left:62px;top:0;width:calc(100% - 62px);height:100px;pointer-events:none}
@@ -128,3 +128,4 @@ body{background:linear-gradient(#e8f3fd,var(--paper) 320px) no-repeat,var(--pape
 .bar{height:16px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}.bar i{display:block;height:100%;background:#8fd3a6}
 .am-chars.next a,.am-chars.next span{font-size:28px;text-align:center;color:inherit}
 .am-box ul{text-align:left;padding-left:20px}.am-box li{margin:6px 0}
+.roundfoot{font-weight:700;margin-top:10px}

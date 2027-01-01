@@ -10,7 +10,7 @@
 
   // settings: { start, voice }. Answers live in the ability map (js/check-map.js).
   const KEY = 'chinese-check.v1';
-  let save = { start: 3, voice: 'device' };
+  let save = { begin: 1, voice: 'device' };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { logError('saved data could not be read'); }
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { logError('storage is blocked: settings last until the page closes'); } };
 
@@ -70,8 +70,8 @@
     });
     const tested = SKILLS.some((s) => window.AbilityMap.estimate(s.id));
     show(window.Art.scene(window.AbilityMap.emoji), el('h1', {}, '中文小测'),
-      el('p', { class: 'small' }, 'A grown-up sits beside the child. The questions get harder or easier as you answer; stop whenever it stops being fun.'),
-      btn('🎯 新一轮 New round (all four)', 'go', () => begin('listen', ['read', 'speak', 'write'])),
+      el('p', { class: 'small' }, 'Ten questions a round, from the basics up: harder after a yes, easier after a no. Do as many rounds as you like.'),
+      btn('🎯 测一测 All four skills', 'go', () => begin('listen', ['read', 'speak', 'write'])),
       el('div', { class: 'skills' }, ...cards),
       btn('📅 计划 Plan', 'go', () => window.Plan.open(planHelpers())),
       btn('🔢 认字量 How many characters', 'say', () => { run = null; window.Plan.count(planHelpers()); }),
@@ -89,17 +89,17 @@
   // one circle from the map: three questions of that level, with no adapting
   function askStage(skill, g) {
     const only = window.ITEMS[skill][g].slice().sort((a, b) => lastAsked(skill)(a) - lastAsked(skill)(b) || Math.random() - 0.5).slice(0, 3);
-    run = { skill, asked: [], only, now: { g, item: only[0] } };
+    run = { skill, asked: [], only, used: new Set(), now: { g, item: only[0] } };
     ask();
   }
-  function begin(skill, queue) {
-    const before = window.AbilityMap.estimate(skill);
-    run = { skill, queue, start: before ? before.theta : save.start, asked: [] };
+  // a round is ten questions. Round 1 starts at the basics; a later round carries on where the last one ended.
+  function begin(skill, queue, round, at) {
+    run = { skill, queue, round: round || 1, at: at === undefined ? save.begin - 1 : at, asked: [], used: new Set() };
     next();
   }
   const answers = () => run.asked.map((a) => ({ g: a.g, v: a.v }));
   function next() {
-    run.now = window.Adapt.pick(window.ITEMS[run.skill], window.Adapt.aim(answers(), run.skill, run.start), new Set(run.asked.map((a) => a.item)), lastAsked(run.skill));
+    run.now = window.Adapt.pick(window.ITEMS[run.skill], run.at + 1, run.used, lastAsked(run.skill));
     if (!run.now) return finish();
     ask();
   }
@@ -110,38 +110,46 @@
     const { g, item } = run.now;
     const entry = window.AbilityMap.add(run.skill, g, score, 'check', itemName(item));
     run.asked.push({ g, item, v: score, entry });
+    run.used.add(item);
     if (run.only) {
       if (run.asked.length < run.only.length) { run.now = { g, item: run.only[run.asked.length] }; return ask(); }
       run = null; return window.AbilityMap.redraw();
     }
-    if (window.Adapt.finished(answers(), run.skill, run.start)) return finish();
+    run.at = window.Adapt.step(g, score);
+    if (run.asked.length >= window.Adapt.ROUND) return finish();
     next();
   }
   function back() {
     const last = run.asked.pop();
     if (!last) return run.only ? openMap() : home();
     window.AbilityMap.remove(last.entry);
+    run.used.delete(last.item);
     run.now = { g: last.g, item: last.item };
     ask();
   }
   function finish() {
-    const e = window.Adapt.estimate(answers(), run.skill, run.start);
-    const s = SKILLS.find((x) => x.id === run.skill), queue = run.queue || [], asked = run.asked.length;
+    const { skill, at, round } = run;
+    const s = SKILLS.find((x) => x.id === skill), queue = run.queue || [];
+    const got = run.asked.reduce((a, x) => a + x.v, 0), asked = run.asked.length;
+    const highest = run.asked.reduce((a, x) => (x.v === 1 ? Math.max(a, x.g + 1) : a), 0);
+    const e = window.AbilityMap.estimate(skill);
     run = null;
     const nextSkill = SKILLS.find((x) => x.id === queue[0]);
-    show(window.Art.cheer(window.AbilityMap.emoji), el('h1', {}, '做完了！'),
+    show(window.Art.cheer(window.AbilityMap.emoji), el('h1', {}, `第 ${round} 轮做完了！`),
       el('h2', {}, `${s.icon} ${s.zh} ${levelText(e)}`),
-      el('p', { class: 'small' }, `${asked} questions. Likely between level ${e.low} and ${e.high}.`),
+      el('p', { class: 'small' }, `${got} of ${asked} in this round. Highest right: level ${highest || '-'}. Likely between ${e.low} and ${e.high}.`),
+      btn(`▶ 第 ${round + 1} 轮 Round ${round + 1} (10 more)`, 'go', () => begin(skill, queue, round + 1, at)),
       nextSkill ? btn(`▶ 下一个 Next: ${nextSkill.icon} ${nextSkill.zh}`, 'go', () => begin(nextSkill.id, queue.slice(1))) : null,
-      nextSkill ? null : btn('📅 计划 Plan', 'go', () => window.Plan.open(planHelpers())),
+      nextSkill ? null : btn('📅 计划 Plan', 'mid', () => window.Plan.open(planHelpers())),
       btn('🏠 回去 Back', '', home), btn('📋 Results', 'mid', results), window.CheckSync.note());
   }
 
   function frame(...body) {
     const s = SKILLS.find((x) => x.id === run.skill);
-    const count = run.only ? `${run.asked.length + 1} / ${run.only.length}` : `第 ${run.asked.length + 1} 题`;
+    const count = run.only ? `${run.asked.length + 1} / ${run.only.length}` : `第 ${run.round} 轮`;
+    const foot = run.only ? null : el('p', { class: 'roundfoot' }, `第 ${run.asked.length + 1} 题 / 共 ${window.Adapt.ROUND} 题 (question ${run.asked.length + 1} of ${window.Adapt.ROUND})`);
     show(el('div', { class: 'qhead k-' + s.id }, window.Art.head(window.AbilityMap.emoji), el('h2', {}, s.icon + ' ' + s.zh), el('div', { class: 'count' }, count)), ...body,
-      el('div', {}, btn('↩︎', '', back), btn('🏠', '', home)));
+      el('div', {}, btn('↩︎', '', back), btn('🏠', '', home)), foot);
   }
   // with no device voice, the grown-up reads the words
   const reader = (text) => (save.voice !== 'device' || !hasTTS) ? el('details', { class: 'adult' }, el('summary', {}, '大人读 (grown-up reads aloud)'), text) : null;
@@ -151,11 +159,13 @@
     if (run.skill === 'listen') {
       const right = it.c[0];
       const cards = shuffle(it.c.slice()).map((c) => el('button', { type: 'button', class: 'card' + (c.t ? ' words' : ''), onclick: () => { tick(); answer(c === right ? 1 : 0); } }, c.t || picture(c)));
-      frame(btn('🔊 再听一次', 'say', () => say(it.say)), reader(it.say), el('div', { class: 'choices' }, ...cards), btn('🤷 不知道', '', () => answer(0)));
+      // written answers can be heard too, so listening is not a reading test
+      const aloud = it.c[0].t ? btn('🔊 读一读选项', '', () => say(cards.map((n) => n.textContent).join('。'))) : null;
+      frame(btn('🔊 再听一次', 'say', () => say(it.say)), reader(it.say), el('div', { class: 'choices' }, ...cards), aloud, btn('🤷 不知道', '', () => answer(0)));
       say(it.say);
     } else if (run.skill === 'read') {
       const right = it.c[0];
-      const words = /[A-Za-z]/.test(right);
+      const words = /[\u4e00-\u9fff]/.test(right);
       const cards = shuffle(it.c.slice()).map((c) => el('button', { type: 'button', class: 'card' + (words ? ' words' : ''), onclick: () => { tick(); answer(c === right ? 1 : 0); } }, words ? c : el('span', { class: 'pic' }, c)));
       frame(el('div', { class: 'stagebox text' + (it.text.length > 10 ? ' long' : '') }, it.text), it.q ? el('p', {}, it.q) : null, el('div', { class: 'choices' }, ...cards), btn('🤷 不知道', '', () => answer(0)));
     } else if (run.skill === 'speak') {
@@ -242,7 +252,7 @@
   function report() {
     return ['Chinese check ' + window.Site.version + ', ' + window.AbilityMap.emoji].concat(SKILLS.map((s) => {
       const e = window.AbilityMap.estimate(s.id);
-      return e ? `${s.en}: level ${e.level} of 10 (likely ${e.low}-${e.high}, ${e.n} answers). Missed lately: ${missed(s.id).join(', ') || 'none'}` : `${s.en}: not tested`;
+      return e ? `${s.en}: level ${e.level} of 12 (likely ${e.low}-${e.high}, ${e.n} answers). Missed lately: ${missed(s.id).join(', ') || 'none'}` : `${s.en}: not tested`;
     })).concat([window.Plan.counted() ? `Characters read: about ${window.Plan.counted().n}` : 'Characters: not counted']).join('\n');
   }
   function results() {
@@ -257,7 +267,7 @@
     box.value = report();
     show(el('h1', {}, '📋 结果 · ' + window.AbilityMap.emoji),
       el('table', {}, el('tr', {}, el('th', {}, 'Skill'), el('th', {}, 'Level'), el('th', {}, 'To practise')), ...rows),
-      el('p', { class: 'small' }, 'A first guess, not a grade. The goal on this ladder is level 9, the end of primary school.'),
+      el('p', { class: 'small' }, 'A first guess, not a grade. Level 9 is the end of primary school; 12 is high school.'),
       box, btn('📄 Copy for the tutor', 'go', () => {
         box.select();
         if (navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => logError('copy failed: select the text by hand'));
@@ -275,10 +285,10 @@
     }, label)));
   }
   const startSeg = mk('div', { class: 'seg' }), readSeg = mk('div', { class: 'seg' }), voiceNote = mk('div', { class: 'site-hint' });
-  seg(startSeg, [1, 3, 5, 7, 9].map((n) => [n, String(n)]), 'start');
+  seg(startSeg, [1, 3, 5, 7, 9].map((n) => [n, String(n)]), 'begin');
   seg(readSeg, [['device', '🔊 Device'], ['adult', '🧑 I read']], 'voice');
   const mine = el('div', { class: 'site-sec chars' },
-    mk('div', { class: 'site-label' }, '小测 Check'), mk('div', { class: 'site-hint' }, 'First test starts at level'), startSeg,
+    mk('div', { class: 'site-label' }, '小测 Check'), mk('div', { class: 'site-hint' }, 'Round 1 starts at level'), startSeg,
     mk('div', { class: 'site-hint' }, 'Who reads the words aloud'), readSeg, voiceNote,
     el('button', { type: 'button', class: 'site-btn', onclick: () => { document.getElementById('siteDrawer').hidden = true; home(); } }, '↺ Start again'),
     mk('div', { class: 'site-hint' }, 'Signed in, answers are saved to the family database; recordings never are. A recording is kept only when you save it. A lesson also keeps a backup here until you clear it.'));

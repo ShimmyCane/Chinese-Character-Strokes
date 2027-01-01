@@ -5,7 +5,7 @@ create table if not exists public.zhbh_answers (
   id text primary key,
   who text not null check (who in ('🐮', '🐶', '🐮🎀', '🐯')),
   skill text not null check (skill in ('listen', 'speak', 'read', 'write')),
-  level int not null check (level between 1 and 10),
+  level int not null check (level between 1 and 13),
   score numeric not null check (score in (0, 0.5, 1)),
   source text not null default 'check' check (source in ('check', 'tutor')),
   item text not null default '',

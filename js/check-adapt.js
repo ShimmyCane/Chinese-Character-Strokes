@@ -1,19 +1,20 @@
 'use strict';
-// Adaptive testing: a one-parameter item response model. An item's difficulty is its level (1 to 10);
+// Adaptive testing: a one-parameter item response model. An item's difficulty is its level (1 to 12);
 // the child's ability is estimated on the same scale from every answer, and the next question is asked
-// at the level nearest the estimate. Four-picture questions allow for a lucky guess.
+// one level up after a yes and one down after a no. Four-picture questions allow for a lucky guess.
 (() => {
-  const TOP = 10;
+  const TOP = 12;
+  const ROUND = 10; // questions in a round
   const SLOPE = 1.8;
   const GUESS = { listen: 0.25, read: 0.25, speak: 0, write: 0 };
   const NAMES = ['启蒙 Starter', '幼儿园 Preschool', '学前 Kindergarten', '一年级 Grade 1', '二年级 Grade 2', '三年级 Grade 3',
-    '四年级 Grade 4', '五年级 Grade 5', '六年级 Grade 6', '初一 Middle school'];
+    '四年级 Grade 4', '五年级 Grade 5', '六年级 Grade 6', '初一 Grade 7', '初二初三 Grades 8-9', '高中 High school'];
   const name = (level) => (level < 1 ? '启蒙前 Before level 1' : NAMES[Math.min(level, TOP) - 1]);
 
   // answers: [{g: level - 1, v: 0 | 0.5 | 1}]; prior: where to start looking
   function estimate(answers, skill, prior) {
     const c = GUESS[skill], grid = [], mean = prior || 3;
-    for (let x = 0; x <= 11.001; x += 0.1) grid.push(x);
+    for (let x = 0; x <= 13.001; x += 0.1) grid.push(x);
     let logs = grid.map((x) => -((x - mean) ** 2) / (2 * 4 * 4));
     answers.forEach(({ g, v }) => {
       logs = logs.map((l, i) => {
@@ -23,27 +24,13 @@
     });
     const top = Math.max(...logs), w = logs.map((l) => Math.exp(l - top)), sum = w.reduce((a, b) => a + b, 0);
     const theta = grid.reduce((a, x, i) => a + x * w[i], 0) / sum;
-    const at = (q) => { let acc = 0; for (let i = 0; i < grid.length; i++) { acc += w[i] / sum; if (acc >= q) return grid[i]; } return 11; };
+    const at = (q) => { let acc = 0; for (let i = 0; i < grid.length; i++) { acc += w[i] / sum; if (acc >= q) return grid[i]; } return 13; };
     const level = (x) => Math.max(0, Math.min(TOP, Math.floor(x + 1e-9)));
     return { theta, level: level(theta), low: level(at(0.1)), high: level(at(0.9)), width: at(0.9) - at(0.1) };
   }
 
-  // enough when the likely range is narrow, or after the most questions we dare ask
-  function finished(answers, skill, prior) {
-    const most = skill === 'speak' || skill === 'write' ? 10 : 14;
-    if (answers.length >= most) return true;
-    if (answers.length < 8) return false;
-    return estimate(answers, skill, prior).width <= 2.2;
-  }
-
-  // where to look next. While every answer is right (or every one wrong), leap two levels to find the edge.
-  function aim(answers, skill, prior) {
-    if (!answers.length) return prior;
-    const theta = estimate(answers, skill, prior).theta;
-    if (answers.every((a) => a.v === 1)) return Math.max(theta, Math.max(...answers.map((a) => a.g)) + 3);
-    if (answers.every((a) => a.v === 0)) return Math.min(theta, Math.min(...answers.map((a) => a.g)) - 1);
-    return theta;
-  }
+  // The climb: start at the basics, one level up after a yes, one down after a no.
+  const step = (g, v) => Math.max(0, Math.min(TOP - 1, g + (v === 1 ? 1 : v === 0 ? -1 : 0)));
 
   // the next item: from the level nearest the estimate, the one asked longest ago (or never)
   function pick(bank, theta, used, lastAsked, random) {
@@ -58,7 +45,7 @@
     return null;
   }
 
-  const api = { estimate, finished, aim, pick, name, TOP };
+  const api = { estimate, step, pick, name, TOP, ROUND };
   if (typeof window !== 'undefined') window.Adapt = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

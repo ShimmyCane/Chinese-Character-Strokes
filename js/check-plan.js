@@ -12,7 +12,7 @@
     { id: 'A', name: '开口 Talk first', upTo: 3, week: ['Every day: a story and talk in Chinese; give two-step instructions; ask the child to tell it back.', 'Read along with picture books; point at the characters you know.', 'Twice a week: one worksheet, saying each stroke aloud.'] },
     { id: 'B', name: '识字 Characters', upTo: 5, week: ['Every day: 15 minutes of talk (ask why and how), 15 minutes reading aloud, 10 minutes of characters.', 'Twice a week: a root-family sheet, and review what is due (3, 7, 14, 30, 60 days).', 'One long story, film or game in Chinese.'] },
     { id: 'C', name: '阅读 Reading', upTo: 7, week: ['Every day: silent reading from a chapter book; retell one part aloud.', 'Twice a week: a paragraph, growing to 300 characters; look words up.', 'Learn a poem or idiom a week by heart; give an opinion with two reasons.'] },
-    { id: 'D', name: '表达 Expression', upTo: 10, week: ['A novel-length book a term; news once a week.', 'A composition of 400 characters or more a week.', 'A short speech or a debate, taking both sides.'] }
+    { id: 'D', name: '表达 Expression', upTo: 13, week: ['A novel-length book a term; news once a week.', 'A composition of 400 characters or more a week.', 'A short speech or a debate, taking both sides.'] }
   ];
   const ranks = () => Array.from(window.CHAR_RANKS || '');
   const bands = () => TARGETS.map(([upTo], i) => ranks().slice(i ? TARGETS[i - 1][0] : 0, upTo).filter((c) => !SKIP.includes(c)));
@@ -115,7 +115,7 @@
     const choose = (key, list) => el('div', { class: 'seg' }, ...list.map(([v, t]) =>
       el('button', { type: 'button', class: 'site-btn', 'aria-pressed': String(f.o[key] === v), onclick: () => { keep(Object.assign(f.o, { [key]: v })); plan(); } }, t)));
     const rows = f.skills.map(({ s, e }) => {
-      const next = e ? Math.min(e.level, 9) : null;
+      const next = e ? Math.min(e.level, window.Adapt.TOP - 1) : null;
       return el('tr', {}, el('th', {}, s.icon + ' ' + s.zh), el('td', {}, e ? `L${e.level} ${window.Adapt.name(e.level)}` : 'not tested'),
         el('td', {}, e ? `${labels[s.id][next][0]} (L${next + 1})` : 'take a round'));
     });

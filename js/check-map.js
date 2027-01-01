@@ -8,13 +8,13 @@
   // [what the level asks, the face on its circle]
   const LABELS = {
     listen: [['Single words', '🐶'], ['How many, and', '🔢'], ['Who is doing what', '🏃'], ['Where, who is taller', '📦'], ['Short stories', '📖'],
-      ['Cause and order', '⏱️'], ['Unsaid meaning', '💡'], ['The main point', '🎯'], ['Argument', '⚖️'], ['Nuance', '🎭']],
+      ['Cause and order', '⏱️'], ['Unsaid meaning', '💡'], ['The main point', '🎯'], ['Argument', '⚖️'], ['Nuance', '🎭'], ['Reasoning', '🧠'], ['Classical ideas', '📜']],
     speak: [['Names a thing', '🍌'], ['Counts, colours', '🔴'], ['Says an action', '🐸'], ['Says where', '❓'], ['Tells what happens', '💬'],
-      ['Explains how', '🍳'], ['Tells a story', '📖'], ['Gives reasons', '🤔'], ['Makes a speech', '🎤'], ['Debates', '⚖️']],
+      ['Explains how', '🍳'], ['Tells a story', '📖'], ['Gives reasons', '🤔'], ['Makes a speech', '🎤'], ['Debates', '⚖️'], ['Weighs a case', '🧑‍⚖️'], ['Argues and negotiates', '🤝']],
     read: [['大 日 人', '人'], ['水 木 火', '火'], ['Two-character words', '小鸟'], ['Short sentences', '。'], ['Longer sentences', '📜'],
-      ['Paragraph lines', '段'], ['Idioms and poems', '诗'], ['Meaning between lines', '意'], ['Judges writing', '评'], ['Classical lines', '古']],
+      ['Paragraph lines', '段'], ['Idioms and poems', '诗'], ['Meaning between lines', '意'], ['Judges writing', '评'], ['Classical lines', '古'], ['Classical prose', '文'], ['Poetry and irony', '讽']],
     write: [['一 二 十', '一'], ['人 口 大', '大'], ['山 月 水', '水'], ['木 手 羊', '羊'], ['我 爱 家', '家'],
-      ['朋 洗 想', '想'], ['植 湖 静', '静'], ['慕 豫 避', '避'], ['融 嘱 瞻', '融'], ['譬 蹈 赢', '赢']]
+      ['朋 洗 想', '想'], ['植 湖 静', '静'], ['慕 豫 避', '避'], ['融 嘱 瞻', '融'], ['譬 蹈 赢', '赢'], ['憬 髓 瑕', '髓'], ['耄 饕 尬', '尬']]
   };
   const TOP = window.Adapt.TOP;
   const HOME_IDEA = {
@@ -147,10 +147,10 @@
         el('button', { type: 'button', class: 'am-chip', onclick: () => { sel = n.id; draw(true); } }, n.k.icon + ' ' + n.label)) : ['—']))));
   }
   // one trail per skill, winding left to right; the panda stands at the first place to ask next
-  const TRAIL = 'M50 40 C100 40 100 60 150 60 S200 40 250 40 S300 60 350 60 S400 40 450 40 S500 60 550 60 S600 40 650 40 S700 60 750 60 S800 40 850 40 S900 60 950 60';
+  const TRAIL = 'M50 40 C100 40 100 60 150 60 S200 40 250 40 S300 60 350 60 S400 40 450 40 S500 60 550 60 S600 40 650 40 S700 60 750 60 S800 40 850 40 S900 60 950 60 S1000 40 1050 40 S1100 60 1150 60';
   function trail() {
     const t = document.createElement('template');
-    t.innerHTML = `<svg class="am-trail" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="${TRAIL}"/></svg>`;
+    t.innerHTML = `<svg class="am-trail" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="${TRAIL}"/></svg>`;
     return t.content.firstChild;
   }
   function grid(all, next) {
