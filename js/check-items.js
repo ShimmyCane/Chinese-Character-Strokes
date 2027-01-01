@@ -1,5 +1,5 @@
 // The questions, apart from the engine. Simplified characters.
-// Each skill has ten levels, anchored to school grades (research/chinese-ladder.md). js/check-adapt.js picks
+// Each skill has ten levels, anchored to school grades (research/curriculum/ladder.md). js/check-adapt.js picks
 // the next question from the level nearest the current estimate. Items are a first draft, not validated.
 // listen: hear `say`, tap the first choice (choices are shuffled). A choice is {p: picture, m: motion, at: place}.
 // speak:  show a picture and ask aloud; a grown-up marks the answer.
