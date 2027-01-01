@@ -47,8 +47,8 @@
 
   const log = () => data.kids[child];
   const sync = () => { if (window.CheckSync) window.CheckSync.later(); };
-  function add(s, g, v, by, q) {
-    const e = { t: new Date().toISOString(), s, g, v, by, q };
+  function add(s, g, v, by, q, vo) {
+    const e = { t: new Date().toISOString(), s, g, v, by, q, vo };
     log().push(e); store(); sync();
     return e;
   }
@@ -59,7 +59,7 @@
   const idOf = (c, e) => [WHO[c][0], e.t, e.s, e.g].join('|');
   const row = (c, e) => ({
     id: idOf(c, e), who: WHO[c][0], skill: e.s, level: e.g + 1, score: e.v, source: e.by === 'tutor' ? 'tutor' : 'check',
-    item: String(e.q || ''), removed: false, version: window.Site.version, answered_at: e.t
+    item: String(e.q || ''), voice: e.vo || null, removed: false, version: window.Site.version, answered_at: e.t
   });
   const tombstone = (c, list) => { keepRemoved(removedRows().concat(list.map((e) => Object.assign(row(c, e), { removed: true })))); sync(); };
   function remove(e) {
@@ -75,7 +75,7 @@
       if (!c) return;
       const i = data.kids[c].findIndex((e) => idOf(c, e) === r.id);
       if (r.removed) { if (i >= 0) { data.kids[c].splice(i, 1); changed = true; } return; }
-      const e = { t: r.id.split('|')[1], s: r.skill, g: r.level - 1, v: Number(r.score), by: r.source, q: r.item };
+      const e = { t: r.id.split('|')[1], s: r.skill, g: r.level - 1, v: Number(r.score), by: r.source, q: r.item, vo: r.voice || undefined };
       if (i < 0 && !waiting.has(r.id) && valid(e)) { data.kids[c].push(e); changed = true; }
     });
     if (changed) store();

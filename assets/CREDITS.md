@@ -13,3 +13,5 @@
 How the files were fetched: `npm pack hanzi-writer-data` and `npm pack lxgw-wenkai-webfont`, then the build tools in `tools/`.
 
 - Character frequency order (`data/char-ranks.js`): counted from [wordfreq](https://github.com/rspeer/wordfreq), data CC BY-SA 4.0.
+
+Recorded lines (`audio/v/`, `research/voice/audio/`): made with [MeloTTS](https://github.com/myshell-ai/MeloTTS) Chinese (MIT), run with sherpa-onnx.
