@@ -54,7 +54,7 @@
     return el('span', { class: 'pic' + (c.m ? ' m-' + c.m : '') }, c.p);
   }
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const show = (...nodes) => { $('app').classList.remove('wide'); $('app').replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); };
+  const show = (...nodes) => { window.AbilityMap.toggle(null); $('app').classList.remove('wide'); $('app').replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); };
 
   // ---- the climb ----
   let run = null; // { skill, stage, i, marks:[[item, score]], history:[], only: one circle from the map }
@@ -72,12 +72,12 @@
     });
     show(el('h1', {}, '🐼 中文小测'),
       el('p', { class: 'small' }, 'A grown-up sits beside the child. One part at a time; stop whenever it stops being fun.'),
-      window.AbilityMap.childPicker(home),
       el('div', { class: 'skills' }, ...cards),
       btn('🗺️ 能力地图 Ability map', 'go', openMap),
       btn('🎙️ 说一说 Talk (record)', 'say', () => talk(0)),
       btn('📼 上课 Lesson (record it all)', 'say', () => window.Lesson.open({ el, btn, show, home, logError })),
       Object.keys(done()).length ? btn('📋 看结果 Results', 'mid', results) : null);
+    window.AbilityMap.toggle(home);
   }
   const mapHelpers = () => ({ el, btn, show, home, skills: SKILLS, ask: askStage });
   function openMap() { stopRecording(); run = null; window.AbilityMap.open(mapHelpers()); }
@@ -256,6 +256,7 @@
       }),
       btn('🗑️ Clear results', 'no', () => { if (confirm('Clear these results? The ability map is kept.')) { save.kids[window.AbilityMap.child] = {}; store(); home(); } }),
       btn('🏠', '', home));
+    window.AbilityMap.toggle(results);
   }
 
   // ---- settings: one section inside the site's ⚙️ ----

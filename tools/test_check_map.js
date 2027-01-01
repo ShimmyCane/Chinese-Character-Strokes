@@ -36,11 +36,23 @@ const { chromium } = require('playwright');
     for (let i = 0; i < 3; i++) await page.getByRole('button', { name: '✓ 会' }).click();
     assert(/secure/.test(await dot('speak:1')), 'the three answers colour the circle');
     // child b has a separate map, and it survives a reload
-    await page.getByRole('button', { name: 'Child b' }).click();
+    await page.getByRole('button', { name: 'Child b', exact: true }).click();
     assert(/fog/.test(await dot('speak:1')));
-    await page.getByRole('button', { name: 'Child a' }).click();
+    await page.getByRole('button', { name: 'Child a', exact: true }).click();
     await page.reload(); await map();
     assert(/secure/.test(await dot('speak:1')));
+    // the toggle is upper right, shares the review page's choice and is locked during a question
+    const box = await page.locator('#kidToggle').boundingBox();
+    assert(box.x + box.width > width - 20 && box.y < 20, 'toggle is upper right');
+    const gear = await page.locator('.site-gear').boundingBox(), back = await page.locator('a.back').boundingBox();
+    assert(back.x + back.width < gear.x && gear.x + gear.width < box.x, 'header buttons do not overlap');
+    await page.getByRole('button', { name: 'Child b', exact: true }).click();
+    assert.strictEqual(await page.evaluate(() => localStorage.getItem('zhbh.child')), '"b"');
+    await page.getByRole('button', { name: 'Child a', exact: true }).click();
+    await node('speak:1').click();
+    await page.getByRole('button', { name: /Ask these three/ }).click();
+    assert(await page.getByRole('button', { name: 'Child b', exact: true }).isDisabled());
+    await page.getByRole('button', { name: '↩︎' }).click();
     // old answers fade
     await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('chinese-check.map.v1'));
