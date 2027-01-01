@@ -124,3 +124,7 @@ body{background:linear-gradient(#e8f3fd,var(--paper) 320px) no-repeat,var(--pape
 .choices .card.words{font-size:18px;line-height:1.35;padding:12px;min-height:110px}
 .stagebox.text.long{font-size:28px;line-height:1.6;padding:16px}
 .count{font-weight:700}
+.stagebox.one{font-size:120px;line-height:1.3;padding:20px}
+.bar{height:16px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}.bar i{display:block;height:100%;background:#8fd3a6}
+.am-chars.next a,.am-chars.next span{font-size:28px;text-align:center;color:inherit}
+.am-box ul{text-align:left;padding-left:20px}.am-box li{margin:6px 0}
