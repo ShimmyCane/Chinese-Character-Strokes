@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Record part of what the checker says, in six takes on one voice. One command:
 
-    python3 tools/build_voice.py [--work DIR] [--share 0.1]
+    python3 tools/build_voice.py [--work DIR] [--share 1.0]
 
 - reads the lines from js/check-items.js (questions, speaking prompts, writing cues, talk tasks)
-- picks a share of the questions, spread evenly over the levels (with their written choices);
-  short phrases and every other line are read by the device's own voice
+- records all of them (--share 0.1 would take a tenth, spread over the levels; the device's voice reads the rest).
+  This voice is weak on single words: research/voice/doubtful.json lists what the recogniser could not make out
 - records only what is missing, removes recordings nothing uses any more
 - writes audio/v/<take>/<id>.mp3 and data/voice.js (line -> id)
 - plays each new recording back to a speech recogniser and lists doubtful ones in research/voice/doubtful.json
@@ -33,7 +33,6 @@ TAKES = {
     '6e': dict(pace=0.9, noise=0.35, rhythm=0.4, pitch=1.0),    # steadier
     '6f': dict(pace=0.9, noise=0.667, rhythm=0.8, pitch=0.93),  # lower voice
 }
-SHORTEST = 6
 DELIVERY = {'urgent': 1.25, 'quick': 1.15, 'slow': 0.85, 'gentle': 0.9}  # times the take's pace
 SAMPLES = ['苹果。', '长大。', '请把书放在盒子下面。书应该在哪里？', '爸爸在银行工作，他长得很高。', '我比弟弟高，可是比姐姐矮。谁最高？',
            '守株待兔。', '尽管天气预报说会下雨，他们还是去爬山了。', '非淡泊无以明志，非宁静无以致远。']
@@ -57,8 +56,6 @@ I.speak.flat().forEach(i=>add('speak',i.ask,i.how));I.write.flat().forEach(i=>ad
         if n % every != min(2, every - 1):
             continue
         for text, how in [(x['text'], x['how'])] + [(c, '') for c in x['extra']]:
-            if sum('\u4e00' <= c <= '\u9fff' for c in text) < SHORTEST:
-                continue  # this voice garbles single words and very short phrases
             seen.setdefault(text, clip(text, how))
     return list(seen.values())
 
@@ -135,7 +132,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--work', default=os.path.expanduser('~/.cache/zh-voices'))
     ap.add_argument('--no-check', action='store_true')
-    ap.add_argument('--share', type=float, default=0.1)
+    ap.add_argument('--share', type=float, default=1.0)
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
     all_lines = lines(a.share)
