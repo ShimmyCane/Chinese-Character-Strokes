@@ -167,7 +167,7 @@
 
   // ---------- choosing ----------
   function renderPicker() {
-    $('levels').innerHTML = data.levels.map(l => `<button class="btn${l.id === S.level ? '' : ' quiet'}" data-level="${l.id}" type="button">${Draw.label(l.id)} · ${l.name}</button>`).join('');
+    $('levels').innerHTML = data.levels.map(l => `<option value="${l.id}"${l.id === S.level ? ' selected' : ''}>${Draw.label(l.id)} · ${l.name}</option>`).join('');
     const chars = [...data.levels.find(l => l.id === S.level).chars];
     const here = sheets()[S.sheet].chars;
     $('chars').innerHTML = chars.map(ch => `<button type="button" data-ch="${ch}" class="${ch === S.ch ? 'on' : ''}${here.includes(ch) ? ' here' : ''}">${glyph(ch)}</button>`).join('');
@@ -218,9 +218,8 @@
   })();
 
   // ---------- wiring ----------
-  $('levels').addEventListener('click', e => {
-    const b = e.target.closest('[data-level]'); if (!b) return;
-    const level = data.levels.find(l => String(l.id) === b.dataset.level);
+  $('levels').addEventListener('change', () => {
+    const level = data.levels.find(l => String(l.id) === $('levels').value);
     select([...level.chars][0], false, level.id);
   });
   $('chars').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) select(b.dataset.ch, false, S.level); });

@@ -72,7 +72,7 @@ a.btn{display:inline-flex;justify-content:center;align-items:center;min-height:4
 a.btn.main{background:#ffe29a;font-weight:700}
 </style></head><body>
 <header>
-  <a href="../templates/index.html">← 回到模板樣張</a>
+  <a href="../templates/index.html" style="display:inline-block;min-height:44px;line-height:44px">← 回到模板樣張</a>
   <h1>插隊落戶</h1>
   <p>${sheetCount} 張（雙面，長邊翻頁）· 模板 Ying</p>
   <p><a class="btn main" href="all.pdf" target="_blank" rel="noopener">🖨️ 全部打印（${sheetCount * 2} 頁）</a></p>
