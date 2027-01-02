@@ -2,8 +2,9 @@
 // Every page loads this one file. A page that already has its own ⚙️ (the game) gets the links inside it.
 (function () {
   'use strict';
-  var VERSION = '0.27.0';
+  var VERSION = '0.28.0';
   var CHANGELOG = [
+  '0.28.0 首頁和 ⚙️ 加入「讀懂故事」：讀故事的六個層次',
   '0.27.0 首頁一按印本週複習卷；名字只存在裝置上；記結果更清楚；看筆順在手機上更短',
     '0.26.0 中文小測：所有念出來的句子都用預先錄好的聲音（六種變化）；聽起來怪的請按 🚩',
     '0.25.0 中文小測：每個畫面有 🚩 可以記問題；部分句子用預先錄好的聲音（六種變化，隨機播放）',
@@ -45,7 +46,8 @@
       { path: 'game.html', icon: '✏️', name: '描紅遊戲', note: '用手指或筆，一筆一筆寫' },
       { path: 'sheet.html', icon: '▶️', name: '看筆順', note: '看動畫，也可以印這一張' },
       { path: 'review.html', icon: '🔁', name: '複習', note: '看看還記不記得' },
-      { path: 'check.html', icon: '📝', name: '中文小測', note: '聽說讀寫，還能錄下一堂課' }] },
+      { path: 'check.html', icon: '📝', name: '中文小測', note: '聽說讀寫，還能錄下一堂課' },
+      { path: 'https://shimmycane.github.io/Index/03%20Projects/My%20Curiosities/reading/levels.html', icon: '🪜', name: '讀懂故事', note: '讀故事的六個層次' }] },
     { title: '🖨️ 印練習紙', pages: [
       { path: 'print/index.html', icon: '📚', name: '全部練習紙', note: '現成的練習紙，按級別找' },
       { path: 'practice.html', icon: '⌨️', name: '打字做練習紙', note: '自己打上要練的字' }] },
