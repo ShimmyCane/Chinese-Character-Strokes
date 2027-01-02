@@ -14,6 +14,11 @@ assert.strictEqual(of('工').due, null);
 t.reviews.push({ date: '2026-01-04', ok: '大', forgot: '小' });
 assert.strictEqual(of('大').due, '2026-01-11');
 assert.strictEqual(of('小').due, '2026-01-07');
+// no finished worksheet on record: a result from a weekly sheet still counts
+const w = R.status({ sheets: [], reviews: [{ date: '2026-01-04', ok: '云', forgot: '饭' }] });
+assert.strictEqual(w.find(c => c.ch === '云').due, '2026-01-07');
+assert.strictEqual(w.find(c => c.ch === '饭').last, 'forgot');
+assert.strictEqual(w.find(c => c.ch === '饭').learned, null);
 assert.strictEqual(R.pick(R.status(t), 1)[0].ch, '小');   // forgotten comes first
 for (const d of ['01-11', '01-25', '02-24', '04-25']) t.reviews.push({ date: '2026-' + d, ok: '大' });
 assert.strictEqual(of('大').due, null);                    // kept after five

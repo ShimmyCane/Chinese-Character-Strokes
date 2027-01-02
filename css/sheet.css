@@ -79,6 +79,8 @@ select { min-height: 44px; font: 15px var(--ui); border: 1px solid var(--line); 
 }
 
 /* ---------- printing: only the sheets, one per Letter portrait page ---------- */
+.pick { min-height: 52px; padding: 0 14px; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); font: 700 18px var(--ui); }
+@media (max-width: 760px) { .chars { max-height: 100px; } }
 @page { size: letter portrait; margin: 0; }
 @media print {
   body, .print-view { background: #fff; }

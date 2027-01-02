@@ -22,7 +22,9 @@
     record.reviews.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).forEach(function (r) {
       var mark = function (ch, ok) {
         var c = map.get(ch);
-        if (!c) return;
+        // written from a weekly sheet with no finished worksheet on record: it counts all the same
+        if (!c) map.set(ch, c = { ch: ch, code: '複習卷', learned: null, stage: 0, last: null, due: null });
+        if (!c.learned && !ok && c.code === '複習卷') c.last = 'forgot';
         if (!c.learned) { if (!ok) return; c.learned = r.date; c.stage = 0; }   // a traced character written from memory earns its tick
         else c.stage = ok ? c.stage + 1 : 0;
         c.last = ok ? 'ok' : 'forgot';

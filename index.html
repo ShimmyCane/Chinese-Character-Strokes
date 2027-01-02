@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>中文筆畫 · 首頁</title>
+<link rel="stylesheet" href="css/weekly.css">
 <style>
   body { margin: 0; font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; background: #fbf7ef; color: #22262b; }
   header { padding: 22px 20px 6px; text-align: center; }
@@ -21,6 +22,17 @@
   section:nth-of-type(1) .card { background: #d6f0df; }
   section:nth-of-type(2) .card { background: #ffe3d1; }
   section:nth-of-type(3) .card { background: #e8e0fb; }
+  @font-face { font-family: "WenKai Sub"; src: url("assets/fonts/wenkai-subset.woff2") format("woff2"); }
+  @font-face { font-family: "Playpen Sans"; font-weight: 400; src: url("assets/fonts/playpen-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+  @font-face { font-family: "Playpen Sans"; font-weight: 400; src: url("assets/fonts/playpen-sans-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA; }
+  .week { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+  .week .cards { grid-template-columns: 1fr 1fr; }
+  .week button { min-height: 76px; border: 3px solid #3b3248; border-radius: 18px; box-shadow: 0 4px 0 #3b3248; background: #ffe29a; font-family: inherit; font-size: 19px; font-weight: 700; color: #22262b; cursor: pointer; }
+  .week button:disabled { opacity: .5; }
+  .week a { display: inline-block; min-height: 44px; line-height: 44px; margin-top: 6px; color: #22262b; }
+  #printArea { display: none; }
+  @page { size: letter portrait; margin: 0; }
+  @media print { header, main, .week, noscript { display: none !important; } body { background: #fff; } #printArea { display: block; } }
 </style>
 </head>
 <body data-home>
@@ -29,10 +41,36 @@
   <p>想做什麼？</p>
   <p data-lang-slot></p>
 </header>
+<div class="week">
+  <h2>🖨️ 印這週的複習卷</h2>
+  <div class="cards">
+    <button type="button" data-print="a" disabled><span class="han"></span></button>
+    <button type="button" data-print="b" disabled><span class="han"></span></button>
+  </div>
+  <a href="review.html">記下結果、看後面幾週 →</a>
+</div>
 <main id="home"></main>
+<div id="printArea"></div>
 <noscript><p><a href="game.html">描紅遊戲</a> · <a href="print/index.html">全部練習紙</a></p></noscript>
 <script src="js/site.js"></script>
 <script>
+  // the weekly data is large, so it loads after the page shows; the buttons wake up when it is here
+  ['data/sheets.js', 'data/record.js', 'data/weekly.js', 'js/review-core.js', 'js/weekly.js', 'js/kids.js'].forEach(function (src, i, all) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false;
+    if (i === all.length - 1) s.onload = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function (b) {
+        var child = b.getAttribute('data-print');
+        b.firstChild.textContent = '🖨️ ' + HZKids.name(child);
+        b.disabled = false;
+        b.addEventListener('click', function () {
+          document.getElementById('printArea').innerHTML = HZKids.pages(child, HZKids.thisWeek());
+          window.print();
+        });
+      });
+    };
+    document.body.appendChild(s);
+  });
   Site.groups.forEach(function (g) {
     var section = document.createElement('section');
     section.innerHTML = '<h2></h2><div class="cards"></div>';

@@ -17,6 +17,7 @@ Review (`review.html`): two children, `a` and `b` (never names). Each has a leve
 - Content is JSON a small model can write: `data/families/*.json` and `data/sentences.json`. Follow `tools/WEEKLY_CONTENT.md`, then `node tools/build_weekly.js` and `--preview <family>`. Read the Chinese yourself before committing.
 - Ticks: one for each character once written alone, reviews 3, 7, 14, 30 and 60 days later (the Learning Kangaroo spacing); forgot starts again at 3 days. Sentence skills are marked alone / help / not yet.
 - Finished sheets: `node tools/record.js sheet HZ2-01 --child a --chars 人儿子`. Read the characters off the paper, not the current sheet code. Results: the page writes the `review` and `skill` lines. Then `node tools/test_review.js`.
+- The home page prints this week for either child in one tap. Both pages use `js/kids.js`; names typed there stay in the browser (localStorage), never in a file.
 - Coaching a parent: `research/coaching.md`.
 
 Weekly upload (the one file to edit):
